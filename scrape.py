@@ -184,18 +184,122 @@ def _sanity_check_slug(provider: str, exam: str, fetcher: HttpFetcher, total_pag
     return False
 
 
-def _fetch_questions(links: list, fetcher: HttpFetcher) -> list:
+def _fetch_questions(links: list, fetcher: HttpFetcher, into: list) -> None:
+    """Fetch and parse each link, appending to `into` as it goes, so a caller
+    interrupted part-way (SIGTERM) still has everything fetched so far."""
     from tqdm import tqdm
-    questions = []
     for url in tqdm(links, desc="Fetching Questions", unit="q"):
         try:
             html = fetcher.fetch_html(url)
-            q = parse_question_page(html, url=url)
-            questions.append(q)
+            into.append(parse_question_page(html, url=url))
         except Exception as e:
             tqdm.write(f"  [WARN] Failed {url}: {e}")
         time.sleep(random.uniform(1.5, 3.0))
-    return questions
+
+
+def _link_key(url: str) -> str:
+    """Stable identity for a discussion link: its numeric id (/view/<id>-...).
+    The readable slug after the id is rebuilt from link text and can vary."""
+    m = re.search(r"/view/(\d+)", url or "")
+    return m.group(1) if m else (url or "").rstrip("/").lower()
+
+
+def _slim(q: dict) -> dict:
+    return {
+        "question": q["question"],
+        "options": q["options"],
+        "most_voted": q.get("most_voted", ""),
+        "url": q.get("url", ""),
+    }
+
+
+def _merge(existing: list, fetched: list) -> tuple:
+    """Merge fetched questions into `existing` in place, matching on question text.
+    New questions are appended; a known question without a url gets the url filled in.
+    Returns (added, linked)."""
+    by_text = {q.get("question"): q for q in existing}
+    added = linked = 0
+    for q in fetched:
+        s = _slim(q)
+        match = by_text.get(s["question"])
+        if match is None:
+            existing.append(s)
+            by_text[s["question"]] = s
+            added += 1
+        elif not match.get("url") and s["url"]:
+            match["url"] = s["url"]
+            linked += 1
+    return added, linked
+
+
+def _known_links(out_file: Path) -> set:
+    if not out_file.exists():
+        return set()
+    return {_link_key(q["url"]) for q in json.loads(out_file.read_text()) if q.get("url")}
+
+
+def _exam_priority(out_file: Path) -> int:
+    """Processing order within a provider: new exams, then exams whose links are
+    recorded (cheap re-check), then older files that need a one-off full fetch."""
+    if not out_file.exists():
+        return 0
+    return 1 if _known_links(out_file) else 2
+
+
+def _process_exam(
+    provider: str, exam: str, links: list, fetcher: HttpFetcher,
+    output_dir: Path, checklog: "CheckLog", commit: bool,
+) -> bool:
+    """Fetch only question links not already in the exam's JSON and merge them in.
+    Returns True if new questions were added."""
+    out_file = output_dir / f"{exam}.json"
+    existing = json.loads(out_file.read_text()) if out_file.exists() else []
+    known = {_link_key(q["url"]) for q in existing if q.get("url")}
+    todo = [link for link in links if _link_key(link) not in known]
+
+    if out_file.exists():
+        if not todo:
+            print(f"  {exam}: no new questions ({len(links)} links, all known)")
+            checklog.mark(exam)
+            return False
+        if not known:
+            # Saved before links were recorded, so every link looks new. Fetch them
+            # all once to record links — at most once a week per exam.
+            age = _exam_age(out_file, checklog, exam)
+            if age < SEVEN_DAYS:
+                print(f"  Skipping {exam} (needs a full fetch to record links; checked {age / 86400:.0f}d ago)")
+                return False
+            print(f"\n[{provider}/{exam}] Fetching all {len(todo)} questions once to record their links...")
+        else:
+            print(f"\n[{provider}/{exam}] {len(todo)} new question link(s) of {len(links)}, fetching...")
+    else:
+        print(f"\n[{provider}/{exam}] New exam: {len(todo)} questions, fetching...")
+
+    fetched: list = []
+    completed = False
+    try:
+        _fetch_questions(todo, fetcher, into=fetched)
+        completed = True
+    finally:
+        # Also runs on SIGTERM, so a long fetch that gets cut off keeps what it got.
+        added, linked = _merge(existing, fetched)
+        if completed and fetched:
+            # If every fetch failed (e.g. blocked), leave it unchecked so it's retried.
+            checklog.mark(exam)
+        if added or linked:
+            write_questions_to_json(str(out_file), existing)
+            print(f"  {exam}: {added} new question(s), {linked} existing question(s) linked")
+            if commit:
+                msg = f"data: {provider}/{exam}" if added else f"chore: record question links for {provider}/{exam}"
+                if not completed:
+                    msg += " (partial)"
+                if _git_commit_paths([output_dir], msg):
+                    print(f"  Committed and pushed {provider}/{exam}")
+                checklog.committed()
+
+    if not fetched:
+        print(f"  No questions parsed for {exam}; will retry next run")
+    return added > 0
 
 
 def _scrape_provider_single_pass(
@@ -238,57 +342,16 @@ def _scrape_provider_single_pass(
     did_work = False
     checklog = CheckLog(output_dir, provider, commit)
 
+    ordered = sorted(
+        exam_links.items(),
+        key=lambda kv: (_exam_priority(output_dir / f"{kv[0]}.json"), kv[0]),
+    )
     try:
-        for exam, links in sorted(exam_links.items()):
-            out_file = output_dir / f"{exam}.json"
-
-            if out_file.exists():
-                age = _exam_age(out_file, checklog, exam)
-                if age < SEVEN_DAYS:
-                    print(f"  Skipping {exam} (checked {age / 86400:.0f}d ago, fresh)")
-                    continue
-                print(f"\n[{provider}/{exam}] Re-scraping ({len(links)} questions in discussions)...")
-                questions = _fetch_questions(links, fetcher)
-                if not questions:
-                    # Every fetch failed (e.g. blocked) — don't mark checked, so it's retried.
-                    print(f"  No questions parsed for {exam}; will retry next run")
-                    continue
-                checklog.mark(exam)
-                slim = [
-                    {"question": q["question"], "options": q["options"], "most_voted": q.get("most_voted", "")}
-                    for q in questions
-                ]
-                existing = json.loads(out_file.read_text())
-                existing_texts = {q["question"] for q in existing}
-                new_qs = [q for q in slim if q["question"] not in existing_texts]
-                if new_qs:
-                    print(f"  {len(new_qs)} new questions found, merging")
-                    write_questions_to_json(str(out_file), existing + new_qs)
-                    if commit:
-                        git_commit(provider, exam, output_dir)
-                        checklog.committed()
-                    did_work = True
-                else:
-                    print(f"  No new questions for {exam}")
-                    if commit:
-                        checklog.maybe_flush()
-                continue
-
-            print(f"\n[{provider}/{exam}] {len(links)} questions found, fetching...")
-            questions = _fetch_questions(links, fetcher)
-            if questions:
-                checklog.mark(exam)
-                slim = [
-                    {"question": q["question"], "options": q["options"], "most_voted": q.get("most_voted", "")}
-                    for q in questions
-                ]
-                write_questions_to_json(str(out_file), slim)
-                if commit:
-                    git_commit(provider, exam, output_dir)
-                    checklog.committed()
+        for exam, links in ordered:
+            if _process_exam(provider, exam, links, fetcher, output_dir, checklog, commit):
                 did_work = True
-            else:
-                print(f"  No questions parsed for {exam}")
+            if commit:
+                checklog.maybe_flush()
     finally:
         # Runs on normal completion and on SIGTERM from `timeout`, so a cut-off
         # run still records which exams it already checked.
@@ -303,7 +366,8 @@ def _scrape_provider_single_pass(
     return did_work
 
 
-def scrape_exam(provider: str, exam: str, fetcher: HttpFetcher, cache: HtmlCache) -> list:
+def find_exam_links(provider: str, exam: str, fetcher: HttpFetcher) -> list:
+    """Per-exam discussion scan (legacy / --exam path). Returns sorted question links."""
     scanner = FastDiscussionScanner(provider, fetcher, delay_range=DEFAULT_DELAY_RANGE)
     try:
         total_pages = scanner.get_num_pages()
@@ -323,26 +387,8 @@ def scrape_exam(provider: str, exam: str, fetcher: HttpFetcher, cache: HtmlCache
         return []
 
     links = sorted(links, key=extract_topic_question)
-    print(f"  Found {len(links)} questions, fetching...")
-
-    from tqdm import tqdm
-    questions = []
-    for url in tqdm(links, desc="Fetching Questions", unit="q"):
-        try:
-            html = fetcher.fetch_html(url)
-            q = parse_question_page(html, url=url)
-            questions.append(q)
-        except Exception as e:
-            tqdm.write(f"  [WARN] Failed {url}: {e}")
-        time.sleep(random.uniform(1.5, 3.0))
-
-    return questions
-
-
-def git_commit(provider: str, exam: str, output_dir: Path) -> None:
-    # Stages the whole provider folder, so .checked.json goes out with the data.
-    if _git_commit_paths([output_dir], f"data: {provider}/{exam}"):
-        print(f"  Committed and pushed {provider}/{exam}")
+    print(f"  Found {len(links)} question links")
+    return links
 
 
 def main():
@@ -437,55 +483,18 @@ def main():
         print(f"Found {len(exams)} exams: {exams}\n")
 
     checklog = CheckLog(output_dir, provider, args.commit)
+    # New exams first, then exams with recorded links, then ones needing a full fetch.
+    exams = sorted(exams, key=lambda e: (_exam_priority(output_dir / f"{e}.json"), e))
     try:
         for exam in exams:
-            out_file = output_dir / f"{exam}.json"
-            if out_file.exists():
-                age = _exam_age(out_file, checklog, exam)
-                if age < SEVEN_DAYS:
-                    print(f"Skipping {exam} (checked {age / 86400:.0f}d ago, fresh)")
-                    continue
-                print(f"\n[{provider}/{exam}] Re-scraping (checked {age / 86400:.0f}d ago)")
-                questions = scrape_exam(provider, exam, fetcher, cache)
-                if not questions:
-                    print(f"  No questions parsed for {exam}; will retry next run")
-                    continue
-                checklog.mark(exam)
-                slim = [
-                    {"question": q["question"], "options": q["options"], "most_voted": q.get("most_voted", "")}
-                    for q in questions
-                ]
-                existing = json.loads(out_file.read_text())
-                existing_texts = {q["question"] for q in existing}
-                new_qs = [q for q in slim if q["question"] not in existing_texts]
-                if new_qs:
-                    print(f"  {len(new_qs)} new questions found, merging")
-                    write_questions_to_json(str(out_file), existing + new_qs)
-                    if args.commit:
-                        git_commit(provider, exam, output_dir)
-                        checklog.committed()
-                    did_work = True
-                else:
-                    print(f"  No new questions")
-                    if args.commit:
-                        checklog.maybe_flush()
-                continue
-
             print(f"\n[{provider}/{exam}]")
-            questions = scrape_exam(provider, exam, fetcher, cache)
-            if questions:
-                checklog.mark(exam)
-                slim = [
-                    {"question": q["question"], "options": q["options"], "most_voted": q.get("most_voted", "")}
-                    for q in questions
-                ]
-                write_questions_to_json(str(out_file), slim)
-                if args.commit:
-                    git_commit(provider, exam, output_dir)
-                    checklog.committed()
+            links = find_exam_links(provider, exam, fetcher)
+            if not links:
+                continue
+            if _process_exam(provider, exam, links, fetcher, output_dir, checklog, args.commit):
                 did_work = True
-            else:
-                print(f"  No data for {exam}")
+            if args.commit:
+                checklog.maybe_flush()
     finally:
         checklog.flush()
 
