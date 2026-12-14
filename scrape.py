@@ -2,12 +2,16 @@ import argparse
 import json
 import random
 import re
+import signal
 import subprocess
 import sys
 import time
 from pathlib import Path
+from typing import Iterable, Optional
 
 SEVEN_DAYS = 7 * 24 * 60 * 60
+CHECK_COMMIT_INTERVAL = 10 * 60  # push check-state at most every 10 min (plus on exit)
+MIN_DISCOVERED_PROVIDERS = 50    # fewer than this from /exams/ means the page didn't load properly
 
 
 def _file_age_seconds(path: Path) -> float:
@@ -19,6 +23,85 @@ def _file_age_seconds(path: Path) -> float:
     if commit_ts:
         return time.time() - int(commit_ts)
     return time.time() - path.stat().st_mtime
+
+
+def _git_commit_paths(paths: Iterable[Path], message: str) -> bool:
+    """Stage `paths`, commit, rebase onto origin/main and push. Returns True if a commit was pushed."""
+    try:
+        subprocess.run(["git", "add", "--", *map(str, paths)], check=True)
+        if subprocess.run(["git", "diff", "--staged", "--quiet"]).returncode == 0:
+            return False
+        subprocess.run(["git", "commit", "-q", "-m", message], check=True)
+        subprocess.run(["git", "pull", "-q", "--rebase", "--autostash", "origin", "main"], check=True)
+        subprocess.run(["git", "push", "-q"], check=True)
+        return True
+    except Exception as e:
+        print(f"  [WARN] Git commit failed ({message}): {e}")
+        return False
+
+
+class CheckLog:
+    """
+    Records when each exam was last checked, in data/<provider>/.checked.json.
+
+    Freshness used to come only from the last commit touching the exam's JSON,
+    so a re-scrape that found nothing new left the exam looking stale and it
+    was re-fetched on every run. Recording the check fixes that.
+    """
+
+    def __init__(self, output_dir: Path, provider: str, commit: bool):
+        self.dir = output_dir
+        self.path = output_dir / ".checked.json"
+        self.provider = provider
+        self.commit_enabled = commit
+        self.dirty = False
+        self.last_commit = time.time()
+        self.data = {}
+        if self.path.exists():
+            try:
+                self.data = json.loads(self.path.read_text())
+            except (ValueError, OSError):
+                self.data = {}
+
+    def age(self, exam: str) -> Optional[float]:
+        ts = self.data.get(exam)
+        return time.time() - ts if ts else None
+
+    def mark(self, exam: str) -> None:
+        self.data[exam] = int(time.time())
+        self.path.write_text(json.dumps(self.data, indent=2, sort_keys=True) + "\n")
+        self.dirty = True
+
+    def committed(self) -> None:
+        """Call after a commit that staged this provider's folder (so it included this file)."""
+        self.dirty = False
+        self.last_commit = time.time()
+
+    def maybe_flush(self) -> None:
+        if time.time() - self.last_commit >= CHECK_COMMIT_INTERVAL:
+            self.flush()
+
+    def flush(self) -> None:
+        if not (self.commit_enabled and self.dirty):
+            return
+        _git_commit_paths([self.dir], f"chore: {self.provider} check state")
+        self.committed()
+
+
+def _exam_age(out_file: Path, checklog: CheckLog, exam: str) -> float:
+    """Seconds since this exam's data was last written or last checked, whichever is newer."""
+    ages = [_file_age_seconds(out_file)]
+    checked = checklog.age(exam)
+    if checked is not None:
+        ages.append(checked)
+    return min(ages)
+
+
+def _on_sigterm(signum, frame):
+    # `timeout` sends SIGTERM; turn it into SystemExit so `finally` blocks can
+    # push the check state before the process dies.
+    print("\n  [WARN] Received SIGTERM — saving progress and exiting")
+    raise SystemExit(124)
 
 from examtopics.browser_scraper import CamoufoxScraper
 from examtopics.cache import HtmlCache
@@ -36,6 +119,14 @@ from examtopics.settings import (
 )
 
 BASE_URL = "https://www.examtopics.com"
+
+
+def discover_providers(fetcher: HttpFetcher) -> list:
+    """Every provider slug listed on examtopics.com/exams/, sorted."""
+    html = fetcher.fetch_html(f"{BASE_URL}/exams/")
+    # Provider links look like .../exams/<provider>/" ; exam links have a second path segment.
+    slugs = re.findall(r'/exams/([a-z0-9][a-z0-9-]*)/["\']', html, re.I)
+    return sorted({s.lower() for s in slugs})
 
 
 def get_exam_slugs(provider: str, fetcher: HttpFetcher) -> list:
@@ -93,18 +184,122 @@ def _sanity_check_slug(provider: str, exam: str, fetcher: HttpFetcher, total_pag
     return False
 
 
-def _fetch_questions(links: list, fetcher: HttpFetcher) -> list:
+def _fetch_questions(links: list, fetcher: HttpFetcher, into: list) -> None:
+    """Fetch and parse each link, appending to `into` as it goes, so a caller
+    interrupted part-way (SIGTERM) still has everything fetched so far."""
     from tqdm import tqdm
-    questions = []
     for url in tqdm(links, desc="Fetching Questions", unit="q"):
         try:
             html = fetcher.fetch_html(url)
-            q = parse_question_page(html, url=url)
-            questions.append(q)
+            into.append(parse_question_page(html, url=url))
         except Exception as e:
             tqdm.write(f"  [WARN] Failed {url}: {e}")
         time.sleep(random.uniform(1.5, 3.0))
-    return questions
+
+
+def _link_key(url: str) -> str:
+    """Stable identity for a discussion link: its numeric id (/view/<id>-...).
+    The readable slug after the id is rebuilt from link text and can vary."""
+    m = re.search(r"/view/(\d+)", url or "")
+    return m.group(1) if m else (url or "").rstrip("/").lower()
+
+
+def _slim(q: dict) -> dict:
+    return {
+        "question": q["question"],
+        "options": q["options"],
+        "most_voted": q.get("most_voted", ""),
+        "url": q.get("url", ""),
+    }
+
+
+def _merge(existing: list, fetched: list) -> tuple:
+    """Merge fetched questions into `existing` in place, matching on question text.
+    New questions are appended; a known question without a url gets the url filled in.
+    Returns (added, linked)."""
+    by_text = {q.get("question"): q for q in existing}
+    added = linked = 0
+    for q in fetched:
+        s = _slim(q)
+        match = by_text.get(s["question"])
+        if match is None:
+            existing.append(s)
+            by_text[s["question"]] = s
+            added += 1
+        elif not match.get("url") and s["url"]:
+            match["url"] = s["url"]
+            linked += 1
+    return added, linked
+
+
+def _known_links(out_file: Path) -> set:
+    if not out_file.exists():
+        return set()
+    return {_link_key(q["url"]) for q in json.loads(out_file.read_text()) if q.get("url")}
+
+
+def _exam_priority(out_file: Path) -> int:
+    """Processing order within a provider: new exams, then exams whose links are
+    recorded (cheap re-check), then older files that need a one-off full fetch."""
+    if not out_file.exists():
+        return 0
+    return 1 if _known_links(out_file) else 2
+
+
+def _process_exam(
+    provider: str, exam: str, links: list, fetcher: HttpFetcher,
+    output_dir: Path, checklog: "CheckLog", commit: bool,
+) -> bool:
+    """Fetch only question links not already in the exam's JSON and merge them in.
+    Returns True if new questions were added."""
+    out_file = output_dir / f"{exam}.json"
+    existing = json.loads(out_file.read_text()) if out_file.exists() else []
+    known = {_link_key(q["url"]) for q in existing if q.get("url")}
+    todo = [link for link in links if _link_key(link) not in known]
+
+    if out_file.exists():
+        if not todo:
+            print(f"  {exam}: no new questions ({len(links)} links, all known)")
+            checklog.mark(exam)
+            return False
+        if not known:
+            # Saved before links were recorded, so every link looks new. Fetch them
+            # all once to record links — at most once a week per exam.
+            age = _exam_age(out_file, checklog, exam)
+            if age < SEVEN_DAYS:
+                print(f"  Skipping {exam} (needs a full fetch to record links; checked {age / 86400:.0f}d ago)")
+                return False
+            print(f"\n[{provider}/{exam}] Fetching all {len(todo)} questions once to record their links...")
+        else:
+            print(f"\n[{provider}/{exam}] {len(todo)} new question link(s) of {len(links)}, fetching...")
+    else:
+        print(f"\n[{provider}/{exam}] New exam: {len(todo)} questions, fetching...")
+
+    fetched: list = []
+    completed = False
+    try:
+        _fetch_questions(todo, fetcher, into=fetched)
+        completed = True
+    finally:
+        # Also runs on SIGTERM, so a long fetch that gets cut off keeps what it got.
+        added, linked = _merge(existing, fetched)
+        if completed and fetched:
+            # If every fetch failed (e.g. blocked), leave it unchecked so it's retried.
+            checklog.mark(exam)
+        if added or linked:
+            write_questions_to_json(str(out_file), existing)
+            print(f"  {exam}: {added} new question(s), {linked} existing question(s) linked")
+            if commit:
+                msg = f"data: {provider}/{exam}" if added else f"chore: record question links for {provider}/{exam}"
+                if not completed:
+                    msg += " (partial)"
+                if _git_commit_paths([output_dir], msg):
+                    print(f"  Committed and pushed {provider}/{exam}")
+                checklog.committed()
+
+    if not fetched:
+        print(f"  No questions parsed for {exam}; will retry next run")
+    return added > 0
 
 
 def _scrape_provider_single_pass(
@@ -140,80 +335,39 @@ def _scrape_provider_single_pass(
         sentinel = output_dir / ".no-questions"
         sentinel.write_text(str(int(time.time())))
         if commit:
-            try:
-                subprocess.run(["git", "add", str(sentinel)], check=True)
-                r = subprocess.run(["git", "diff", "--staged", "--quiet"])
-                if r.returncode != 0:
-                    subprocess.run(["git", "commit", "-m", f"skip: {provider} no questions found (7d cooldown)"], check=True)
-                    subprocess.run(["git", "pull", "--rebase", "origin", "main"], check=True)
-                    subprocess.run(["git", "push"], check=True)
-            except Exception as e:
-                print(f"  [WARN] Could not commit sentinel: {e}")
+            _git_commit_paths([sentinel], f"skip: {provider} no questions found (7d cooldown)")
         return False
 
     print(f"  Found {len(exam_links)} exams with discussions")
     did_work = False
+    checklog = CheckLog(output_dir, provider, commit)
 
-    for exam, links in sorted(exam_links.items()):
-        out_file = output_dir / f"{exam}.json"
-
-        if out_file.exists():
-            age = _file_age_seconds(out_file)
-            if age < SEVEN_DAYS:
-                print(f"  Skipping {exam} (data is {age / 86400:.0f}d old, fresh)")
-                continue
-            print(f"\n[{provider}/{exam}] Re-scraping ({len(links)} questions in discussions)...")
-            questions = _fetch_questions(links, fetcher)
-            if questions:
-                slim = [
-                    {"question": q["question"], "options": q["options"], "most_voted": q.get("most_voted", "")}
-                    for q in questions
-                ]
-                existing = json.loads(out_file.read_text())
-                existing_texts = {q["question"] for q in existing}
-                new_qs = [q for q in slim if q["question"] not in existing_texts]
-                if new_qs:
-                    print(f"  {len(new_qs)} new questions found, merging")
-                    write_questions_to_json(str(out_file), existing + new_qs)
-                    if commit:
-                        git_commit(provider, exam)
-                    did_work = True
-                else:
-                    print(f"  No new questions for {exam}")
-            continue
-
-        print(f"\n[{provider}/{exam}] {len(links)} questions found, fetching...")
-        questions = _fetch_questions(links, fetcher)
-        if questions:
-            slim = [
-                {"question": q["question"], "options": q["options"], "most_voted": q.get("most_voted", "")}
-                for q in questions
-            ]
-            write_questions_to_json(str(out_file), slim)
+    ordered = sorted(
+        exam_links.items(),
+        key=lambda kv: (_exam_priority(output_dir / f"{kv[0]}.json"), kv[0]),
+    )
+    try:
+        for exam, links in ordered:
+            if _process_exam(provider, exam, links, fetcher, output_dir, checklog, commit):
+                did_work = True
             if commit:
-                git_commit(provider, exam)
-            did_work = True
-        else:
-            print(f"  No questions parsed for {exam}")
+                checklog.maybe_flush()
+    finally:
+        # Runs on normal completion and on SIGTERM from `timeout`, so a cut-off
+        # run still records which exams it already checked.
+        checklog.flush()
 
     # Mark provider as fully processed so the next run skips the discussion scan
     scraped_sentinel = output_dir / ".scraped"
     scraped_sentinel.write_text(str(int(time.time())))
     if commit:
-        try:
-            subprocess.run(["git", "add", str(scraped_sentinel)], check=True)
-            r = subprocess.run(["git", "diff", "--staged", "--quiet"])
-            if r.returncode != 0:
-                subprocess.run(["git", "commit", "-m", f"chore: mark {provider} scraped"], check=True)
-                subprocess.run(["git", "pull", "--rebase", "origin", "main"], check=True)
-                subprocess.run(["git", "push"], check=True)
-        except Exception as e:
-            print(f"  [WARN] Could not commit .scraped sentinel: {e}")
+        _git_commit_paths([output_dir], f"chore: mark {provider} scraped")
 
     return did_work
 
 
-def scrape_exam(provider: str, exam: str, fetcher: HttpFetcher, cache: HtmlCache) -> list:
+def find_exam_links(provider: str, exam: str, fetcher: HttpFetcher) -> list:
+    """Per-exam discussion scan (legacy / --exam path). Returns sorted question links."""
     scanner = FastDiscussionScanner(provider, fetcher, delay_range=DEFAULT_DELAY_RANGE)
     try:
         total_pages = scanner.get_num_pages()
@@ -233,51 +387,23 @@ def scrape_exam(provider: str, exam: str, fetcher: HttpFetcher, cache: HtmlCache
         return []
 
     links = sorted(links, key=extract_topic_question)
-    print(f"  Found {len(links)} questions, fetching...")
-
-    from tqdm import tqdm
-    questions = []
-    for url in tqdm(links, desc="Fetching Questions", unit="q"):
-        try:
-            html = fetcher.fetch_html(url)
-            q = parse_question_page(html, url=url)
-            questions.append(q)
-        except Exception as e:
-            tqdm.write(f"  [WARN] Failed {url}: {e}")
-        time.sleep(random.uniform(1.5, 3.0))
-
-    return questions
-
-
-def git_commit(provider: str, exam: str) -> None:
-    try:
-        subprocess.run(["git", "add", "data/"], check=True)
-        result = subprocess.run(["git", "diff", "--staged", "--quiet"])
-        if result.returncode != 0:
-            subprocess.run(
-                ["git", "commit", "-m", f"data: {provider}/{exam}"],
-                check=True,
-            )
-            subprocess.run(["git", "pull", "--rebase", "origin", "main"], check=True)
-            subprocess.run(["git", "push"], check=True)
-            print(f"  Committed and pushed {provider}/{exam}")
-    except Exception as e:
-        print(f"  [WARN] Git commit failed: {e}")
+    print(f"  Found {len(links)} question links")
+    return links
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--provider", required=True)
+    parser.add_argument("--provider")
     parser.add_argument("--exam", default=None)
     parser.add_argument("--output", default="data")
     parser.add_argument("--commit", action="store_true", help="Commit and push after each exam")
     parser.add_argument("--legacy", action="store_true", help="Use old per-exam scan (fallback)")
     parser.add_argument("--debug-html", action="store_true", help="Save first discussion page HTML for inspection")
+    parser.add_argument(
+        "--list-providers", action="store_true",
+        help="Print every provider slug listed on examtopics.com/exams/, one per line, and exit",
+    )
     args = parser.parse_args()
-
-    provider = normalize_provider(args.provider)
-    output_dir = Path(args.output) / provider
-    output_dir.mkdir(parents=True, exist_ok=True)
 
     cache = HtmlCache(Path(DEFAULT_CACHE_DIR), DEFAULT_CACHE_TTL_SECONDS)
     fetcher = HttpFetcher(
@@ -286,6 +412,27 @@ def main():
         cache=cache,
         refresh_cache=False,
     )
+
+    if args.list_providers:
+        try:
+            providers = discover_providers(fetcher)
+        except Exception as e:
+            print(f"[ERROR] Provider discovery failed: {e}", file=sys.stderr)
+            sys.exit(1)
+        if len(providers) < MIN_DISCOVERED_PROVIDERS:
+            print(f"[ERROR] Only {len(providers)} providers found on /exams/ — page likely incomplete", file=sys.stderr)
+            sys.exit(1)
+        print("\n".join(providers))
+        return
+
+    if not args.provider:
+        parser.error("--provider is required (unless using --list-providers)")
+
+    signal.signal(signal.SIGTERM, _on_sigterm)
+
+    provider = normalize_provider(args.provider)
+    output_dir = Path(args.output) / provider
+    output_dir.mkdir(parents=True, exist_ok=True)
 
     did_work = False
 
@@ -335,46 +482,21 @@ def main():
             sys.exit(2)
         print(f"Found {len(exams)} exams: {exams}\n")
 
-    for exam in exams:
-        out_file = output_dir / f"{exam}.json"
-        if out_file.exists():
-            age = _file_age_seconds(out_file)
-            if age < SEVEN_DAYS:
-                print(f"Skipping {exam} (data is {age / 86400:.0f}d old, fresh)")
+    checklog = CheckLog(output_dir, provider, args.commit)
+    # New exams first, then exams with recorded links, then ones needing a full fetch.
+    exams = sorted(exams, key=lambda e: (_exam_priority(output_dir / f"{e}.json"), e))
+    try:
+        for exam in exams:
+            print(f"\n[{provider}/{exam}]")
+            links = find_exam_links(provider, exam, fetcher)
+            if not links:
                 continue
-            print(f"\n[{provider}/{exam}] Re-scraping (data is {age / 86400:.0f}d old)")
-            questions = scrape_exam(provider, exam, fetcher, cache)
-            if questions:
-                slim = [
-                    {"question": q["question"], "options": q["options"], "most_voted": q.get("most_voted", "")}
-                    for q in questions
-                ]
-                existing = json.loads(out_file.read_text())
-                existing_texts = {q["question"] for q in existing}
-                new_qs = [q for q in slim if q["question"] not in existing_texts]
-                if new_qs:
-                    print(f"  {len(new_qs)} new questions found, merging")
-                    write_questions_to_json(str(out_file), existing + new_qs)
-                    if args.commit:
-                        git_commit(provider, exam)
-                    did_work = True
-                else:
-                    print(f"  No new questions")
-            continue
-
-        print(f"\n[{provider}/{exam}]")
-        questions = scrape_exam(provider, exam, fetcher, cache)
-        if questions:
-            slim = [
-                {"question": q["question"], "options": q["options"], "most_voted": q.get("most_voted", "")}
-                for q in questions
-            ]
-            write_questions_to_json(str(out_file), slim)
+            if _process_exam(provider, exam, links, fetcher, output_dir, checklog, args.commit):
+                did_work = True
             if args.commit:
-                git_commit(provider, exam)
-            did_work = True
-        else:
-            print(f"  No data for {exam}")
+                checklog.maybe_flush()
+    finally:
+        checklog.flush()
 
     if not did_work:
         sys.exit(2)  # signal to caller: nothing new scraped
