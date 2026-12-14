@@ -37,6 +37,10 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Install Camoufox browser (fallback for blocked pages)
+        env:
+          # camoufox reads GITHUB_TOKEN for its release lookups; without it the
+          # anonymous GitHub API rate limit intermittently fails this step.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python -m camoufox fetch
 
       - name: Install Playwright Firefox
@@ -69,13 +73,32 @@ jobs:
             exit 0
           fi
 
-          # Auto-pick: round-robin through providers.txt using a cursor file so
-          # each run continues where the previous one left off.
+          # Auto-pick: round-robin through every provider on examtopics.com/exams/
+          # using a cursor file so each run continues where the previous one left off.
+          # Each provider's data goes to data/<provider>/.
           CURSOR_FILE=".scrape-cursor"
 
-          # Build provider list (strip comments and blank lines)
-          mapfile -t ALL_PROVIDERS < <(grep -v '^#' providers.txt | grep -v '^[[:space:]]*$')
+          # Discover providers live; fall back to providers.txt if discovery fails.
+          if python scrape.py --list-providers > /tmp/providers-discovered.txt; then
+            mapfile -t ALL_PROVIDERS < /tmp/providers-discovered.txt
+            echo "Discovered ${#ALL_PROVIDERS[@]} providers on examtopics.com"
+          else
+            echo "::warning::Provider discovery failed — falling back to providers.txt"
+            mapfile -t ALL_PROVIDERS < <(grep -v '^#' providers.txt | grep -v '^[[:space:]]*$')
+          fi
           N=${#ALL_PROVIDERS[@]}
+
+          # Commit + push the cursor immediately, so a run that gets cut off
+          # still resumes from the right place next time.
+          save_cursor() {
+            echo "$1" > "$CURSOR_FILE"
+            git add "$CURSOR_FILE"
+            if ! git diff --staged --quiet; then
+              git commit -q -m "chore: scrape cursor → $1" || return 0
+              { git pull -q --rebase --autostash origin main && git push -q; } \
+                || echo "::warning::Could not push scrape cursor ($1)"
+            fi
+          }
 
           # Find start index from cursor
           START_IDX=0
@@ -93,23 +116,36 @@ jobs:
 
           COUNT=0
           START=$(date +%s)
-          MAX_SECONDS=$((5 * 60 * 60))
+          # Job limit is 360 min. Stop all scraping by 320 min so setup, the
+          # SIGTERM grace period and the final cursor push always fit.
+          DEADLINE=$(( START + 320 * 60 ))
+          PER_PROVIDER_MAX=5400   # 90 min
+          MIN_SLOT=600            # don't start a provider with <10 min left
           LAST_PROVIDER=""
 
           for (( offset=0; offset<N; offset++ )); do
             IDX=$(( (START_IDX + offset) % N ))
             provider="${ALL_PROVIDERS[$IDX]}"
 
-            ELAPSED=$(( $(date +%s) - START ))
-            if [ "$ELAPSED" -ge "$MAX_SECONDS" ]; then
-              echo "Time limit reached (${ELAPSED}s elapsed), stopping after $COUNT providers."
+            REMAINING=$(( DEADLINE - $(date +%s) ))
+            if [ "$REMAINING" -lt "$MIN_SLOT" ]; then
+              echo "Time budget reached, stopping after $COUNT providers."
               break
             fi
+            SLOT=$(( REMAINING < PER_PROVIDER_MAX ? REMAINING : PER_PROVIDER_MAX ))
 
-            echo "Checking provider: $provider"
+            echo "Checking provider: $provider (up to ${SLOT}s)"
             EXIT_CODE=0
-            timeout 5400 python scrape.py --provider "$provider" --commit || EXIT_CODE=$?
+            T0=$(date +%s)
+            # SIGTERM at $SLOT lets scrape.py push its check state; SIGKILL 60s later if it hangs.
+            timeout -k 60 "$SLOT" python scrape.py --provider "$provider" --commit || EXIT_CODE=$?
             LAST_PROVIDER="$provider"
+
+            # Quick skips (already fresh) don't need a cursor commit each; anything
+            # that took real time does, so a cut-off run doesn't redo it.
+            if [ $(( $(date +%s) - T0 )) -ge 60 ]; then
+              save_cursor "$provider"
+            fi
 
             if [ "$EXIT_CODE" -eq 0 ]; then
               COUNT=$((COUNT + 1))
@@ -118,8 +154,8 @@ jobs:
               fi
               echo "Cooling down 60s before next provider..."
               sleep 60
-            elif [ "$EXIT_CODE" -eq 124 ]; then
-              echo "Timed out scraping $provider (>90min) — partial progress committed, will resume next cycle"
+            elif [ "$EXIT_CODE" -eq 124 ] || [ "$EXIT_CODE" -eq 137 ]; then
+              echo "Time slot ended for $provider — checked exams were saved, the rest resume next cycle"
             elif [ "$EXIT_CODE" -ne 2 ]; then
               echo "Scrape failed for $provider (exit $EXIT_CODE)"
             fi
@@ -127,13 +163,7 @@ jobs:
 
           # Persist cursor so the next run starts after the last provider we touched
           if [ -n "$LAST_PROVIDER" ]; then
-            echo "$LAST_PROVIDER" > "$CURSOR_FILE"
-            git add "$CURSOR_FILE"
-            if ! git diff --staged --quiet; then
-              git commit -m "chore: scrape cursor → $LAST_PROVIDER"
-              git pull --rebase origin main
-              git push
-            fi
+            save_cursor "$LAST_PROVIDER"
           fi
 
           if [ "$COUNT" -eq 0 ]; then
