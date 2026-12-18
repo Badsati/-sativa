@@ -2194,30 +2194,35 @@
     "question": "A company needs a solution to automatically ingest data from an Amazon S3 bucket to an Amazon Redshift table every day. The company must obfuscate sensitive data in Amazon Redshift. Users must not be able to view the sensitive data as plaintext. Which solution will meet these requirements with the LEAST operational overhead? A. Enable Amazon Macie for the company's AWS account. Configure a sensitive data discovery job for the S3 bucket. Configure an AWS Glue job to load the data into Amazon Redshift. B. Enable Amazon Macie for the company's AWS account. Configure an AWS Glue job to flag and obfuscate data columns based on the Macie analysis. Load the data into Amazon Redshift. C. Configure an AWS Glue job to read the data from the S3 bucket, detect and obfuscate sensitive data, and load the data into Amazon Redshift. D. Configure an AWS Glue job to load the data into Amazon Redshift. Use Amazon Redshift to detect the sensitive data, create masking policies, and apply dynamic masking.",
     "options": {},
     "most_voted": "C",
-    "url": "https://www.examtopics.com/discussions/amazon/view/382577-exam-aws-certified-data-engineer-associate-dea-c01-topic-1-question-264-discussion/"
+    "url": "https://www.examtopics.com/discussions/amazon/view/382577-exam-aws-certified-data-engineer-associate-dea-c01-topic-1-question-264-discussion/",
+    "images": []
   },
   {
     "question": "A company stores raw clickstream data in an Amazon S3 bucket. The company needs a solution to process the data every day by using complex PySpark transformations that rely on custom internal libraries. After the data is transformed, the company must store the data in Amazon Redshift for analytics. The solution must be highly scalable to handle large data workloads. Which solution will meet these requirements with the LEAST operational overhead? A. Use AWS Glue Studio to build and schedule PySpark jobs. Configure an AWS Glue data connection that includes the custom libraries. B. Use Amazon EC2 Auto Scaling groups with a custom AMI that contains the custom libraries to run a PySpark application. C. Use Amazon EMR to run PySpark jobs. Use bootstrap actions to install the custom libraries D. Use Amazon SageMaker Processing jobs to run PySpark code that uses native SageMaker libraries.",
     "options": {},
     "most_voted": "C",
-    "url": "https://www.examtopics.com/discussions/amazon/view/401567-exam-aws-certified-data-engineer-associate-dea-c01-topic-1-question-340-discussion/"
+    "url": "https://www.examtopics.com/discussions/amazon/view/401567-exam-aws-certified-data-engineer-associate-dea-c01-topic-1-question-340-discussion/",
+    "images": []
   },
   {
     "question": "A data engineer needs to share a dataset that contains customer transaction data with a machine learning (ML) team in another AWS account. The dataset is stored in Amazon S3 and contains sensitive information that requires governance controls. The data engineer wants to ensure that the ML team can discover and request access to the dataset. The solution must maintain appropriate security controls and track data lineage. Which solution will meet these requirements? A. Create cross-account IAM roles that grant the ML team direct access to the S3 bucket where the data is stored. Use AWS CloudTrail to track data access. B. Configure an Amazon SageMaker Unified Studio data catalog project that contains the dataset with appropriate metadata and project-based access controls. C. Set up cross-account S3 bucket replication to copy the dataset to the ML team's account. Use S3 server access logging to monitor usage. D. Create an AWS Lake Formation data catalog. Define tag-based access controls that allow the ML team to query the data directly from the team's account.",
     "options": {},
     "most_voted": "D",
-    "url": "https://www.examtopics.com/discussions/amazon/view/417370-exam-aws-certified-data-engineer-associate-dea-c01-topic-1-question-357-discussion/"
+    "url": "https://www.examtopics.com/discussions/amazon/view/417370-exam-aws-certified-data-engineer-associate-dea-c01-topic-1-question-357-discussion/",
+    "images": []
   },
   {
     "question": "A data engineering team needs to deploy an AWS CloudFormation template for its data pipeline across development, testing, and production AWS accounts. The team requires a solution that automatically updates deployments when changes are committed to the team’s Git repository. The solution must also provide centralized management across all accounts. Which solution will meet these requirements with the LEAST operational overhead? A. Create individual CloudFormation stacks in each account with self-managed permissions. Use AWS CodePipeline with webhooks to detect Git commits and update stacks. B. Use CloudFormation StackSets with service-managed permissions. Enable automatic deployments to target accounts by using an AWS Organizations integration. C. Set up an AWS Lambda function that is invoked by Git commits. Configure the Lambda function to use the CloudFormation API to update stacks in each account. D. Create a CloudFormation stack in the management account that uses cross-account roles to deploy resources to target accounts.",
     "options": {},
     "most_voted": "B",
-    "url": "https://www.examtopics.com/discussions/amazon/view/417368-exam-aws-certified-data-engineer-associate-dea-c01-topic-1-question-358-discussion/"
+    "url": "https://www.examtopics.com/discussions/amazon/view/417368-exam-aws-certified-data-engineer-associate-dea-c01-topic-1-question-358-discussion/",
+    "images": []
   },
   {
     "question": "A company has text files that are stored in an Amazon S3 bucket. The structure of the files can change over time as the company adds new columns to the files. The company wants to give users the ability to query the data by using Amazon Athena and Amazon Quick Suite (previously known as Amazon QuickSight). The company wants to use predefined column names for the data in the text files. Which solution will meet these requirements with the LEAST operational overhead? A. Create a table in Athena that points to the S3 location and uses the predefined column names. Use the table in Athena and Quick Suite. Update the table when the company adds new columns. B. Write a custom grok classifier to match the predefined column names and schema. Create an AWS Glue crawler that uses the grok classifier and creates a table. Use the table in Athena and Quick Suite. Run the crawler when the company adds new columns. C. Use the built-in classifier in AWS Glue. Create an AWS Glue crawler that creates a table. Use the table in Athena and Quick Suite. Run the crawler when the company adds new columns. D. Write a custom XML classifier to match the predefined column names and schema. Create an AWS Glue crawler that uses the XML classifier and creates a table. Use the table in Athena and Quick Suite. Run the crawler when the company adds new columns.",
     "options": {},
     "most_voted": "C",
-    "url": "https://www.examtopics.com/discussions/amazon/view/417381-exam-aws-certified-data-engineer-associate-dea-c01-topic-1-question-362-discussion/"
+    "url": "https://www.examtopics.com/discussions/amazon/view/417381-exam-aws-certified-data-engineer-associate-dea-c01-topic-1-question-362-discussion/",
+    "images": []
   }
 ]
