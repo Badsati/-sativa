@@ -37,26 +37,133 @@
   {
     "question": "A document analysis service processes legal filings averaging 80,000 tokens each. Each filing is queried by attorneys an average of 14 times during a case. The current architecture sends the full filing on every query. The CFO has asked you to reduce per-query costs while preserving response quality. The security officer requires that filing contents not be stored outside Fabrikam’s tenancy. Which optimization approach should you recommend? A. Summarize each filing once at intake and run all subsequent queries against the summary. B. Move the workload to a smaller Claude model to reduce the per-token cost paid. C. Cache the filing as the prompt prefix for reuse across the 14 queries per case. D. Index filings in a vector store and retrieve only the relevant passages per query.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/430258-exam-ccar-p-topic-1-question-12-discussion/"
   },
   {
     "question": "You are rolling out monitoring for a Claude-based deployment and must complete the specification steps before instrumenting the deployment. Which two steps must be completed BEFORE instrumenting the deployment to emit metrics and traces? (Choose two.) Each correct answer presents part of the solution. A. Document the dashboards, alerts, and runbooks for the on-call rotation that will respond. B. Build the dashboards that surface metrics across slices at the cadence the team operates on. C. Define the service-level objectives (SLOs) and the error budgets the deployment will be held to. D. Tune the alert thresholds based on observed normal-state distributions to reduce false positives. E. Define the metrics and the slices the deployment will monitor across normal and adversarial traffic.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/430353-exam-ccar-p-topic-1-question-31-discussion/"
   },
   {
     "question": "You are an architect supporting the iteration phase of a deployed Claude-based system. Which activity most directly fits this phase? A. Discard the evaluation framework and reference set once the deployment is in production, accepting that future iterations will have no structured basis for measuring the impact of changes. B. Rebuild the entire system architecture from scratch at the start of every iteration cycle regardless of what production telemetry, evaluations, and stakeholder feedback indicate is needed. C. Review production telemetry, sampled output evaluations, and stakeholder feedback to identify the highest-impact change for the next cycle, then plan the change against the evaluation framework. D. Stop measuring production outcomes once the deployment has successfully launched, treating the go-live milestone as the end of the evaluation and iteration cycle.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/430347-exam-ccar-p-topic-1-question-32-discussion/"
   },
   {
     "question": "A revenue projection assistant has missed its monthly cost target by 38 percent. Profiling shows three contributors: a 6,000-token policy preamble repeated on every call (45 percent of cost), retrieval of historical sales chunks averaging 3,000 tokens per call (30 percent), and inference on a flagship tier model (25 percent). Stakeholders require that projection accuracy remain unchanged. Which two optimizations should you sequence first to reduce cost without affecting accuracy? (Choose two.) Each correct answer presents part of the solution. A. Cache common retrieved sales chunks accessed across many of the daily queries. B. Truncate the policy preamble to remove non-essential clauses from the prompt. C. Enable prompt caching on the static policy preamble across the recurring calls. D. Switch the workload to a smaller, faster Claude model tier across all queries. E. Reduce the number of historical sales chunks retrieved across each query run.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/430332-exam-ccar-p-topic-1-question-34-discussion/"
   },
   {
     "question": "A solutions architect is analyzing stakeholder feedback collected after the first quarter of a Claude-powered procurement automation deployment. The feedback includes four statements: (1) “Our procurement team is processing 3x more purchase orders per analyst per day.” (2) “We have eliminated the manual data entry role entirely and redeployed those staff to vendor relationship management.” (3) “The API integration costs are running 40% over the projected per-transaction budget.” (4) “Response latency during end-of-month batch runs is averaging 11 seconds, against our committed 5-second SLA.” Which of the following correctly identifies the primary business value pillar each stakeholder statement represents? A. Statement 1: Productivity; Statement 2: Efficiency; Statement 3: Solution Cost; Statement 4: Performance SLA B. Statement 1: Efficiency; Statement 2: Productivity; Statement 3: Performance SLA; Statement 4: Solution Cost C. Statement 1: Efficiency; Statement 2: Transformation; Statement 3: Solution Cost; Statement 4: Performance SLA D. Statement 1: Transformation; Statement 2: Productivity; Statement 3: Solution Cost; Statement 4: Efficiency",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/430396-exam-ccar-p-topic-1-question-101-discussion/"
+  },
+  {
+    "question": "HOTSPOT You are reviewing a peer’s end-to-end design for a Claude-based platform expected to scale to thousands of concurrent users. For each statement, indicate yes if the statement reflects a sound architectural practice. Otherwise, select no.",
+    "options": {},
+    "most_voted": "",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/430274-exam-ccar-p-topic-1-question-3-discussion/"
+  },
+  {
+    "question": "You are selecting a pattern for a compliance Q&A assistant that must answer policy questions with citations to the authoritative internal source set. Latency, cost, and audit predictability are prioritized. Which pattern is the best fit? A. multi-agent orchestration with a planner, researcher, and writer agent for every query B. a static prompt with the entire policy corpus concatenated into every request C. augmented LLM with retrieval-augmented generation over the indexed authoritative corpus and citation rendering on each answer D. a pure agent loop with open web-browsing tools to surface the most current policy information, without constraining retrieval to the authoritative internal corpus",
+    "options": {},
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/430266-exam-ccar-p-topic-1-question-6-discussion/"
+  },
+  {
+    "question": "You are a solution architect designing a Claude-based assistant with access to 60 internal tools across multiple business domains. Loading every tool definition on every request increases token usage and time to first response. Which design pattern best addresses this issue without sacrificing capability breadth? A. Use a separate model call to summarize all 60 tool definitions before each user turn. B. Apply progressive tool discovery so a curated initial subset is exposed and additional tools are loaded on demand based on the task. C. Hard-code a fixed set of five tools per request to reduce token usage, regardless of whether those tools are relevant to the current task. D. Increase the maximum context length and load all 60 tool definitions on every request, accepting the higher token cost and latency as necessary for full capability.",
+    "options": {},
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/430220-exam-ccar-p-topic-1-question-7-discussion/"
+  },
+  {
+    "question": "You are reviewing a peer’s draft system prompt that contains contradictory instructions: one section says to never speculate beyond the supplied source, and another says to confidently fill in any gaps. Which response is most appropriate? A. Add a priority-ordering instruction that tells the model to evaluate all available instructions and apply the most contextually appropriate one on each request. B. Increase the temperature setting so that output randomness masks the contradictions. C. Resolve the contradiction by removing or rewording the gap-filling instruction so the prompt consistently constrains the model to source-supported content. D. Keep both contradictory instructions in place and rely on the model to select which one to follow on each individual request, accepting inconsistent behavior as a result.",
+    "options": {},
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/430238-exam-ccar-p-topic-1-question-11-discussion/"
+  },
+  {
+    "question": "You are designing the prompt for a ticket-triage classifier with thirty well-defined categories and clear category descriptions in the prompt. Which technique is most appropriate as the starting point? A. a prompt that demands the model invent new categories when the supplied ones do not fit B. a chain-of-thought prompt for a routing decision that does not require multi-step reasoning C. a zero-shot prompt that specifies the categories with their descriptions and the required output format D. a prompt with no category descriptions, expecting the model to infer the category set",
+    "options": {},
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/430302-exam-ccar-p-topic-1-question-14-discussion/"
+  },
+  {
+    "question": "You are designing a content moderation classifier that processes high volumes of user-generated comments under a tight per-message latency budget using well-defined classification labels. Which model selection best aligns with the workload? A. Sonnet with extended thinking enabled, because deeper reasoning should be applied to every moderation request to improve edge-case handling. B. Sonnet, because larger general-purpose models are preferred even when workload latency requirements are strict. C. Opus, because every moderation decision requires maximum reasoning depth regardless of classification complexity. D. Haiku, because its latency and cost profile align with high-volume classification workloads that require limited reasoning depth.",
+    "options": {},
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/430330-exam-ccar-p-topic-1-question-16-discussion/"
+  },
+  {
+    "question": "You are selecting a model for a new production workload and must complete the upstream steps before testing candidate models empirically. Which two steps must be completed BEFORE running a representative sample on a candidate model? (Choose two.) Each correct answer presents part of the solution. A. Sign off the production rollout plan with the platform and security teams. B. Select the lightest model that consistently meets the quality bar across the sample. C. Choose a candidate model based on the requirements profile and known capabilities. D. Retest the model choice when a new model version becomes available. E. Define the quality bar, latency tolerance, and expected volume for the workload.",
+    "options": {},
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/430242-exam-ccar-p-topic-1-question-19-discussion/"
+  },
+  {
+    "question": "You are compiling factors that should drive the choice between Model Context Protocol (MCP), direct API integration, and agent-to-agent handoff. Which two factors belong on the list? (Choose two.) Each correct answer presents a complete solution. A. whether the underlying transport supports encryption in transit between the integrated services B. whether the interaction is stateless and latency-sensitive or stateful and longer-running C. whether the vendor publishes detailed reference documentation for each candidate protocol D. whether the team has prior implementation experience with any of the candidate protocols E. whether the integration must be portable across multiple AI clients in the ecosystem",
+    "options": {},
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/430343-exam-ccar-p-topic-1-question-21-discussion/"
+  },
+  {
+    "question": "You are assessing a Claude-based system whose dominant risk is silent quality drift on safety relevant outputs after a model-version upgrade. Which assessment activity most directly addresses this risk? A. Disable adversarial evaluation entirely during model-version upgrade cycles to reduce evaluation cost, accepting that safety drift will go undetected until it appears in production. B. Skip evaluation on each model-version upgrade and rely on user-submitted complaints to surface safety drift after the upgraded model has already served production traffic. C. Rotate adversarial inputs randomly so no two upgrades are scored on the same set. D. Maintain an adversarial evaluation set with version-attributed scoring so each upgrade is measured against the same set before promotion.",
+    "options": {},
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/430305-exam-ccar-p-topic-1-question-23-discussion/"
+  },
+  {
+    "question": "You are designing a human-in-the-loop validation workflow. Which two design elements belong in the workflow? (Choose two.) Each correct answer presents a complete solution. A. capture of reviewer decisions as labeled data that feeds the evaluation set over time B. mandatory reviewer agreement with the model output to maintain consistent reviewer-model alignment C. aggregate reviewer throughput metrics published weekly to leadership for headcount planning D. uniform sampling of all model outputs to give every request an equal chance of review E. risk-stratified sampling that concentrates reviewer attention on low-confidence and high-impact outputs",
+    "options": {},
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/430272-exam-ccar-p-topic-1-question-24-discussion/"
+  },
+  {
+    "question": "You are evaluating an evaluation set used to score a Claude-based hiring-support tool. The set is drawn from one geographic region and one tenure band. Which response is most appropriate? A. Expand the evaluation set to cover the geographic regions and tenure bands the tool will serve, and rescore the system on the expanded set before broader release. B. Continue using the narrow evaluation set drawn from one region and one tenure band because the existing benchmark scores are already high on that subset. C. Reduce the evaluation set further to a single demographic subgroup to simplify score interpretation, narrowing coverage rather than expanding it to match the intended user population. D. Discard all quantitative evaluation and replace it with qualitative impressions collected from a small, convenience-selected group that may not represent the tool’s full user population.",
+    "options": {},
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/430239-exam-ccar-p-topic-1-question-36-discussion/"
+  },
+  {
+    "question": "When communicating an architectural decision to a security and compliance reviewer, which content set is most aligned with that audience's primary concerns? A. implementation timeline, component interfaces, and deployment sequence for the engineering team B. feature delivery schedule, roadmap dependencies, and scope boundaries for the product manager C. decision rationale, business outcomes, and high-level risk summary for executive review D. threat model, control mappings, residual-risk acceptance criteria, and audit traceability",
+    "options": {},
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/430413-exam-ccar-p-topic-1-question-64-discussion/"
+  },
+  {
+    "question": "The compliance team at a firm has approved a Claude Skill that generates client-facing investment summaries. The Skill includes the firm’s required disclaimers and prohibited-language list. A product manager has asked whether additional guardrails are needed at the application layer or whether the Skill alone is sufficient. Which two guardrail responsibilities should remain at the application layer rather than the Skill? (Choose two.) Each correct answer presents part of the solution. A. Apply the disclaimer template that the compliance team has standardized firm-wide. B. Format output sections according to the firm’s standardized house style guidelines. C. Apply the prohibited-language list that the compliance team maintains and updates. D. Log every generated summary to the firm’s compliance audit trail for retention. E. Verify the requesting user is authorized to generate investment summaries at all.",
+    "options": {},
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/430385-exam-ccar-p-topic-1-question-67-discussion/"
+  },
+  {
+    "question": "A security audit uncovers two issues: (1) all end users share a single API key, and (2) tool calls are executed without logging the initiating user. Which two mitigations directly address these specific findings? (Choose two.) A. Replace the shared API key with per-user OAuth tokens carrying scope-restricted permissions. B. Validate structured outputs against a schema before downstream actions are executed. C. Move credentials out of the prompt context and resolve them from a server-side secret store. D. Enforce RBAC at the retrieval layer before content enters the model context. E. Add actor attribution to tool-call logs so each call records the initiating user identity.",
+    "options": {},
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/430417-exam-ccar-p-topic-1-question-68-discussion/"
+  },
+  {
+    "question": "You are preparing an operational runbook for a Claude-based service. Which content is essential to include in the runbook? A. a post-incident review template, a historical incident log, blameless retrospective guidelines, and a tracker for follow-up action items B. a general on-call rotation schedule, a team contact list, shift handoff notes, and paging preferences for each responder C. a glossary of system architecture terms, a service dependency map, a component ownership table, and diagrams of data flow between services D. common alerts and their triage steps, escalation paths, rollback procedures, and references to the relevant dashboards and logs",
+    "options": {},
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/434211-exam-ccar-p-topic-1-question-128-discussion/"
+  },
+  {
+    "question": "You are designing a content moderation classifier that processes high volumes of user-generated comments under a tight per-message latency budget using well-defined classification labels. Which model selection best aligns with the workload? A. Haiku B. Fable C. Opus D. Sonnet",
+    "options": {},
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/434469-exam-ccar-p-topic-1-question-131-discussion/"
+  },
+  {
+    "question": "You are designing the prompt for a ticket-triage classifier with thirty well-defined categories and clear category descriptions in the prompt. Which technique is most appropriate as the starting point? A. a prompt-chaining setup that routes each ticket through a coarse grouping step before selecting the final category B. a chain-of-thought prompt for a routing decision that does not require multi-step reasoning C. a zero-shot prompt that specifies the categories with their descriptions and the required output format D. a prompt with no category descriptions, expecting the model to infer the category set",
+    "options": {},
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/435867-exam-ccar-p-topic-1-question-134-discussion/"
   }
 ]
