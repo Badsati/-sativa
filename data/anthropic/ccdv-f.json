@@ -93,6 +93,37 @@
   {
     "question": "The team is debating whether to build a new capability as a custom tool or to use an existing built-in tool that nearly covers the use case but lacks one specific feature. How would you decide? A. Review the built-in tool’s documentation and assess whether its existing capabilities are sufficient to cover the use case without any modification or extension. B. Identify whether the team has previously built similar custom tools and use those precedents to determine which approach is more consistent with the existing codebase. C. Examine the custom tool option by scoping the implementation effort and determining whether the additional flexibility justifies the development and maintenance cost. D. Evaluate whether the missing feature can be addressed by extending the built-in tool or warrants a custom tool, then choose accordingly.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/429019-exam-ccdv-f-topic-1-question-8-discussion/"
+  },
+  {
+    "question": "You are building an agent that needs to call several internal APIs and a database in a structured, repeatable way. Your team has decided to use the Claude Agent SDK rather than build a custom loop. You are setting up the agent’s tool definitions and execution loop. How would you set up the tools and execution loop? A. Call the Messages API directly and let the model format its tool calls in plain text. B. Use the SDK’s tool interface and loop, with conversation history stored in a separate team database. C. Use the SDK’s tool interface and let the SDK handle the loop, dispatch, and history. D. Use the SDK’s tool interface and write the loop and history layer in the team’s own code.",
+    "options": {},
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/429036-exam-ccdv-f-topic-1-question-23-discussion/"
+  },
+  {
+    "question": "Your Claude application’s prompt was written months ago and has not been updated. The team has discovered through levels that the prompt produces good results on common cases but underperforms on a specific category of inputs that has grown in volume. How would you respond? A. Replace the prompt with a new one aligned to the underperforming category, treating any common-case performance change as a known tradeoff. B. Tell users to avoid the underperforming category by adding warnings in the application's user interface about handled inputs. C. Iterate on the prompt to address the underperforming category, validate the change with evals, and continue refining as needed. D. Add the underperforming category to a separate Claude application with its own prompt so the original prompt does not change.",
+    "options": {},
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/429048-exam-ccdv-f-topic-1-question-24-discussion/"
+  },
+  {
+    "question": "Your team is preparing to roll out a configuration change that updates several prompt versions across a Claude application used by multiple downstream systems. The change has already been tested in staging, but the team has not assessed how the prompt change will affect each downstream system that depends on the application’s output. What would you do before rolling out the change? A. Document the prompt version changes in the application changelog and proceed with the rollout, treating the staging test results as sufficient evidence of impact across all downstream systems. B. Limit the rollout to systems that were explicitly included in staging testing, and defer all other downstream systems until a later release cycle. C. Notify downstream system owners that a change is coming and schedule the rollout for the following week, without conducting a formal impact assessment. D. Assess the configuration impact on each downstream system before rolling out, and coordinate with downstream system owners as needed.",
+    "options": {},
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/429052-exam-ccdv-f-topic-1-question-53-discussion/"
+  },
+  {
+    "question": "You are designing a Claude application that processes user-submitted text. Some of that text could include sensitive information such as account numbers or passwords that the application should not send to Claude. How would you design the application? A. Apply filtering at the boundary for the most commonly observed sensitive data patterns and expand coverage to additional patterns based on findings from production monitoring. B. Define the application boundary explicitly, identify what content can leave the boundary for Claude, and add filtering or redaction at the boundary. C. Log all user-submitted text before it is sent to Claude and review the logs periodically to identify whether sensitive information is reaching the model. D. Add a prompt instruction in the system prompt specifying the categories of sensitive information Claude should disregard when processing user-submitted text.",
+    "options": {},
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/434009-exam-ccdv-f-topic-1-question-59-discussion/"
+  },
+  {
+    "question": "Your team is preparing a new Claude application for production and the product team has asked for a cost projection. The team needs to estimate the cost based on expected request volume, average input length, and average output length. How would you build the projection? A. Build a cost model based on expected request volume and the chosen model's pricing, treating average input and output token counts as variables to be estimated post-launch. B. Build a cost model that combines expected request volume, average input tokens, average output tokens, the chosen model's pricing, and any caching benefits. C. Build a cost model that uses the average per-request cost from a similar Claude application the team built last year, scaling that figure by expected request volume. D. Build a cost model that combines expected request volume and average input tokens, treating output tokens as a small enough share of cost to leave out of the projection.",
+    "options": {},
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/434013-exam-ccdv-f-topic-1-question-66-discussion/"
   }
 ]
