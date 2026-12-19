@@ -2,26 +2,49 @@
   {
     "question": "Refer to the exhibit. While investigating a process tree, you hover over a malicious powershell.exe process. What is the correct sequence of Process Actions? A. 7 Network Operations 4 Disk Operations 61 DNS Requests 2 Process Operations B. 8 Network Operations 61 Disk Operations 4 DNS Requests 2 Process Operations C. 7 Network Operations 4 Disk Operations 8 DNS Requests D. 61 Process Operations 7 Network Operations 4 Disk Operations 61 DNS Requests 8 Process Operations",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/crowdstrike/view/386976-exam-ccfh-202b-topic-1-question-1-discussion/"
   },
   {
     "question": "Which hunting query's results could indicate that an adversary is performing reconnaissance from a specific host? A. B. C. D.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/crowdstrike/view/386973-exam-ccfh-202b-topic-1-question-3-discussion/"
   },
   {
     "question": "Falcon is generating detections for a malicious file evil.exe with varying filepaths on several hosts as end users attempt to execute the file. Which query can be used to proactively hunt where the file exists prior to the user executing it? A. B. C. D.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/crowdstrike/view/386968-exam-ccfh-202b-topic-1-question-8-discussion/"
   },
   {
     "question": "You want to find all executions of a file on older Windows operating systems. You also want to include the Windows OU and focus on OUs with highly privileged systems and users. Which query will include the file name, operating system, and OU? A. B. C. D.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/crowdstrike/view/386964-exam-ccfh-202b-topic-1-question-12-discussion/"
   },
   {
     "question": "Which CQL query will show all external IP network connections but exclude internal IP network connections? A. B. C. D.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/crowdstrike/view/386963-exam-ccfh-202b-topic-1-question-13-discussion/"
+  },
+  {
+    "question": "You are investigating a series of NetworkConnectIP4 events that all have the same ContextProcessId of 123456789. What query will show you the process responsible for these NetworkConnectIP4 events? A. #event_simpleName-ProcessRollup2 or #event_simpleName-SyntheticProcessRollup2 TargetProcessId = 123456789 B. #event_simpleName=ProcessRollup2 or #event_simpleName=SyntheticProcessRollup2 ParentProcessId = 123456789 C. #event_simpleName-ProcessRollup2 or #event_simpleName-SyntheticProcessRollup2 RpcProcessId = 123456789 D. #event_simpleName=ProcessRollup2 or #event_simpleName=SyntheticProcessRollup2 RawProcessId = 123456789",
+    "options": {},
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/crowdstrike/view/386957-exam-ccfh-202b-topic-1-question-19-discussion/"
+  },
+  {
+    "question": "Which query below can be utilized to filter for users with greater than 25 total logons? A. #event_simpleName=UserLogon | stats(UserName) | where (totalLogons >25) B. #event_simpleName=UserLogon| groupBy(UserName, function=(count(aid, as=totalLogons)))| test(totalLogons > 25) C. #event_simpleName=UserLogonI stats(UserName, function=(count(aid, as=totalLogons)))| where(totalLogons > 25) D. #event_simpleName=UserLogon | groupBy(UserName) | where(totalLogons >25)",
+    "options": {},
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/crowdstrike/view/386949-exam-ccfh-202b-topic-1-question-27-discussion/"
+  },
+  {
+    "question": "When investigating two related processes within Advanced Event Search, how does the ContextProcessId relate to the TargetProcessId? A. When Process 1 spawns, it has a TargetProcessId and matches the ContextProcessId of Process 1 for a different process chain B. When Process 1 spawns Process 2, the ContextProcessId of Process 1 will match the TargetProcessId of Process 2 C. When Process 1 spawns Process 2, the TargetProcessId of Process 1 will match the ContextProcessId of Process 2 D. When Process 1 spawns, it has a ContextProcessId and matches the TargetProcessId of Process 1 for a different process chain",
+    "options": {},
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/crowdstrike/view/386911-exam-ccfh-202b-topic-1-question-67-discussion/"
   }
 ]
