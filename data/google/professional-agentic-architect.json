@@ -2,51 +2,67 @@
   {
     "question": "Your organization maintains an internal service registry that lists the endpoints exposed by various teams across the organization. Endpoints are added and removed throughout the day. Your team uses Antigravity to write client code against the endpoints. You discover that the agent is generating code referencing stale, decommissioned endpoints. You need Antigravity to dynamically verify active endpoints from the registry in real time while generating code. What should you do? A. Create an MCP server, and connect Antigravity to the registry using the MCP. B. Define a custom Antigravity subagent whose role is endpoint lookup. C. Add the endpoint list to an Antigravity workspace rule. D. Add an Antigravity PostToolUse hook that checks generated calls against the registry.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/google/view/433640-exam-professional-agentic-architect-topic-1-question-11-discussion/"
   },
   {
     "question": "Your team uses Antigravity coding agent for both app development and infrastructure as code (IaC) provisioning. Your organization maintains an extensive internal infrastructure style guide that the agent currently includes in the persistent workspace configuration, causing context window congestion and degrading reasoning performance during noninfrastructure coding tasks. You need to configure the agent to automatically load and follow the style guide only when infrastructure tasks are initiated. What should you do? A. Create a custom skill with the style guide containing a SKILL.md file that defines activation criteria in its frontmatter. B. Add the style guide to the global system instructions within the Antigravity agent settings. C. Add the style guide as a documentation resource by deploying an MCP server for the agent. D. Add the style guide to a .gemini/rules file in the root of the project workspace.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/google/view/435120-exam-professional-agentic-architect-topic-1-question-12-discussion/"
   },
   {
     "question": "You are configuring custom coding agents using Antigravity for an enterprise engineering team. You discover that the agent frequently attempts to execute unauthorized terminal commands despite instructions in the project’s markdown context files specifying command boundaries. You need to enforce strict, deterministic guardrails that validate shell command arguments prior to tool execution. What should you do? A. Define a specialized Antigravity subagent in the .agents/subagents/ directory configured with a review prompt to evaluate and approve terminal commands prior to delegating execution. B. Configure an Antigravity PreToolUse hook in a .agents/hooks.json file to run a script that sends the command string to a remote LLM API for a semantic safety review. C. Update the Antigravity workspace rule activation mode to ‘Always On’ in the .agents/rules/ directory to ensure system instructions for command boundary checking are prepended to every conversation turn. D. Configure an Antigravity PreToolUse hook in a .agents/hooks.json file to run a validation script to inspect command line flags from stdin.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/google/view/433660-exam-professional-agentic-architect-topic-1-question-13-discussion/"
   },
   {
     "question": "You are customizing enterprise coding workflows by augmenting Antigravity CLI with Agents CLI. Your team needs to package reusable agent capabilities and safety guardrails across developer workspaces while executing automated verifications before cloud deployment. You also need to maintain consistent governance and agent behavior across all local workspaces. What should you do? A. Transform system instructions into workspace context files, and use the agents-cli run command to validate behaviors before attaching them to Agent Gateway. B. Define persona subagents into workspace configuration files, and use the agents-cli deploy command to validate behaviors before publishing them to Agent Registry. C. Convert the agent capabilities into shareable Agent Skills, and use the agents-cli eval command to validate behaviors before publishing them to Agent Registry. D. Deploy guardrails as server-side workspace hooks, and use the agents-cli scaffold command to validate behaviors before storing them in Model Armor.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/google/view/434083-exam-professional-agentic-architect-topic-1-question-14-discussion/"
   },
   {
     "question": "You are configuring Claude Code on Google Cloud to help developers refactor microservices. You created a custom tool service using an MCP server that runs locally through standard input/output (stdio). You need to configure Claude Code so the coding agent automatically discovers and executes the tools exposed by the MCP server during interactive sessions. What should you do? A. Export the tool function signatures as a JSON-encoded string in the CLAUDE_CODE_TOOLS environment variable before launching the CLI. B. Define the custom tool definitions in a SKILLS.md file in the project’s root directory. C. Add the MCP server command field with executable code and arguments under the mcpServers object in the .claude.json file. D. Register the MCP server to Agent Registry using Claude Code console.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/google/view/436062-exam-professional-agentic-architect-topic-1-question-15-discussion/"
   },
   {
     "question": "You are using CodeMender on Gemini Enterprise Agent Platform to remediate a critical SQL injection vulnerability in an enterprise Python web app. You need the coding agent to generate a production-ready patch that resolves the underlying vulnerability while keeping the existing app functionality intact. What should you do? A. Configure CodeMender’s patch generator to execute dynamic database schema migrations to sanitize incoming string inputs before query execution. B. Generate a patch using CodeMender’s automated remediation workflow, and use its built-in LLM-as-a-judge framework to validate program equivalence against the generated code diff. C. Grant CodeMender’s execution identity the roles/iam.securityUser IAM role to run commands. D. Instruct CodeMender to wrap dynamic SQL queries in try-except error handling blocks and retry failed queries using the default fallback parameters.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/google/view/433621-exam-professional-agentic-architect-topic-1-question-16-discussion/"
   },
   {
     "question": "Your organization requires a scanner that looks for secrets and API keys to run before Antigravity writes to any file in a repository. You added an Antigravity workspace rule that instructs the agent to run the scanner first. However, you discover some commits where the scanner did not run. You need to ensure that the scanner runs before every file write, regardless of what the agent judges as relevant. What should you do? A. Change the Antigravity rule’s activation mode to ‘Always On’. B. Configure an Antigravity PreToolUse hook in a hooks.json file that runs the scanner. C. Create an Antigravity subagent that runs the scanner before file writes. D. Create an Antigravity skill to run the scanner.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/google/view/434557-exam-professional-agentic-architect-topic-1-question-17-discussion/"
   },
   {
     "question": "You are designing a multiagent workflow using Agent Development Kit (ADK) on Agent Runtime that includes an orchestrator agent and an interactive claim adjuster agent. The claim adjuster agent is currently implemented as an agent-as-a-tool but is treating turns as isolated requests, loses conversation history, and cannot hand control back to the orchestrator agent. You need to rearchitect this coordination pattern so the claim adjuster maintains stateful multiturn history, accesses shared context, and supports fluid, bidirectional handoffs. What should you do? A. Enable use_shared_memory=True in the tool parameter schema to force the tool container to inherit the orchestrator agent’s active session history. B. Rearchitect the claim adjuster agent as a stateful subagent within a hierarchical multiagent graph workflow, enabling shared session state and model-driven delegation for context preservation and bidirectional handoffs. C. Configure the agent-as-a-tool execution policy with an asynchronous polling webhook that continuously queries the Agent Registry for updated stateful session context logs. D. Deploy the claim adjuster agent as a stateful Agent Runtime instance, and configure Agent Identity auth manager to pass session state tokens in the HTTP payload body.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/google/view/435490-exam-professional-agentic-architect-topic-1-question-18-discussion/"
   },
   {
     "question": "You are troubleshooting a hierarchical multiagent architecture built with Agent Development Kit (ADK), where a primary orchestrator delegates complex search tasks to specialized subagents. The execution traces show that subagents are appending their full tool execution histories into the orchestrator’s context window across multiturn exchanges, causing rapid context window bloat, agent drift, and severe tool invocation latency. You need to isolate subagent execution history and prevent context pollution in the orchestrator. What should you do? A. Deploy subagents inside a sequential pipeline, and enable summarization compaction on the orchestrator’s Cloud Storage log bucket in Agent Designer. B. Wrap subagents using agent tool encapsulation, configure the subagent LLM settings to exclude previous conversation contents, and persist subagent findings to the session state. C. Configure a Pub/Sub topic to decouple subagent events from the orchestrator, and configure the orchestrator agent in Agent Runtime to prevent transferring control back to a parent agent. D. Increase the maximum iterations limit on the orchestrator’s looping agent definition, and configure Cloud Trace sampling to automatically drop duplicate tool payload traces.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/google/view/436483-exam-professional-agentic-architect-topic-1-question-19-discussion/"
   },
   {
     "question": "You are building an automated medical research assistant agent in Gemini Enterprise to analyze rare disease patient records. Ingestion includes high-resolution radiology scans and unstructured handwritten clinical notes saved in Cloud Storage. The agent needs to correlate fine visual tissue abnormalities in the radiology scans with contextual annotations in physician notes. You need to configure the data ingestion and modeling pipeline to maximize diagnostic correlation without losing spatial or visual details. What should you do? A. Send the raw Cloud Storage scan and note URIs to the native multimodal Gemini model using full-resolution file references. B. Process the notes using an external optical character recognition (OCR) service, and downsample radiology scans to low-resolution JPEG images. C. Extract image feature embeddings using a separate vision-only classification model, and store them in Vector Search along with plain text notes. D. Convert the radiology scans into text-based pixel matrix arrays, convert the notes to text, and append both into standard text prompt templates.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/google/view/436250-exam-professional-agentic-architect-topic-1-question-20-discussion/"
+  },
+  {
+    "question": "You are deploying a custom Antigravity CLI plugin to enforce enterprise data loss prevention compliance across developer workstations. You need to configure an event hook that intercepts tool calls right before file execution, automatically redacts sensitive API keys from generated code diffs in transit, and halts tool execution if sanitization fails. What should you do? A. Define an Inspect hook in a hooks.json file bound to the pre-tool execution event, and implement a handler function that reads the payload and rewrites the parameters before returning a success status. B. Define a Decide hook in a hooks.json file bound to the pre-tool execution event, and implement a handler function that evaluates policy rules and modifies sensitive text strings in-place. C. Define a postToolUse hook in a hooks.json file bound to the post-tool execution event, and implement an asynchronous handler function that cleans the modified file on disk after execution completes. D. Define a Transform hook in a hooks.json file bound to the pre-tool execution event, and implement a handler function that mutates the payload parameter stream before returning it to the execution context.",
+    "options": {},
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/google/view/433683-exam-professional-agentic-architect-topic-1-question-71-discussion/"
   }
 ]
