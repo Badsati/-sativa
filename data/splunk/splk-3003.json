@@ -272,226 +272,271 @@
   {
     "question": "A new search head cluster is being implemented. Which is the correct command to initialize the deployer node without restarting the search head cluster peers? A. $SPLUNK_HOME/bin/splunk apply shcluster-bundle B. $SPLUNK_HOME/bin/splunk apply cluster-bundle C. $SPLUNK_HOME/bin/splunk apply shcluster-bundle â€\"action stage D. $SPLUNK_HOME/bin/splunk apply cluster-bundle â€\"action stage",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/splunk/view/42667-exam-splk-3003-topic-1-question-46-discussion/"
   },
   {
     "question": "What is required to setup the HTTP Event Collector (HEC)? A. Each HEC input requires a unique name but token values can be shared. B. Each HEC input requires an existing forwarder output group. C. Each HEC input entry must contain a valid token. D. Each HEC input requires a Source name field.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/splunk/view/76136-exam-splk-3003-topic-1-question-47-discussion/"
   },
   {
     "question": "In the diagrammed environment shown below, the customer would like the data read by the universal forwarders to set an indexed field containing the UF's host name. Where would the parsing configurations need to be installed for this to work? [sampleXML/xmlfile-24_1.png] A. All universal forwarders. B. Only the indexers. C. All heavy forwarders. D. On all parsing Splunk instances.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/splunk/view/75667-exam-splk-3003-topic-1-question-48-discussion/"
   },
   {
     "question": "Report acceleration has been enabled for a specific use case. In which bucket location is the corresponding CSV file located? A. thawedPath B. summaryHomePath C. tstatsHomePath D. homePath, coldPath",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/splunk/view/48993-exam-splk-3003-topic-1-question-49-discussion/"
   },
   {
     "question": "Which command is most efficient in finding the pass4SymmKey of an index cluster? A. find / -name server.conf â€\"print | grep pass4SymKey B. $SPLUNK_HOME/bin/splunk search | rest splunk_server=local /servicesNS/-/unhash_app/storage/passwords C. $SPLUNK_HOME/bin/splunk btool server list clustering | grep pass4SymmKey D. $SPLUNK_HOME/bin/splunk btool clustering list clustering --debug | grep pass4SymmKey",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/splunk/view/42668-exam-splk-3003-topic-1-question-50-discussion/"
   },
   {
     "question": "Where does the bloomfilter reside? A. $SPLUNK_HOME/var/lib/splunk/indexfoo/db/db_1553504858_1553504507_8 B. $SPLUNK_HOME/var/lib/splunk/indexfoo/db/db_1553504858_1553504507_8/*.tsidx C. $SPLUNK_HOME/var/lib/splunk/fishbucket D. $SPLUNK_HOME/var/lib/splunk/indexfoo/db/db_1553504858_1553504507_8/rawdata",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/splunk/view/41625-exam-splk-3003-topic-1-question-51-discussion/"
   },
   {
     "question": "A customer is having issues with truncated events greater than 64K. What configuration should be deployed to a universal forwarder (UF) to fix the issue? A. None. Splunk default configurations will process the events as needed; the UF is not causing truncation. B. Configure the best practice magic 6 or great 8 props.conf settings. C. EVENT_BREAKER_ENABLE and EVENT_BREAKER regular expression settings per sourcetype. D. Global EVENT_BREAKER_ENABLE and EVENT_BREAKER regular expression settings.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/splunk/view/76137-exam-splk-3003-topic-1-question-52-discussion/"
   },
   {
     "question": "A customer has a network device that transmits logs directly with UDP or TCP over SSL. Using PS best practices, which ingestion method should be used? A. Open a TCP port with SSL on a heavy forwarder to parse and transmit the data to the indexing tier. B. Open a UDP port on a universal forwarder to parse and transmit the data to the indexing tier. C. Use a syslog server to aggregate the data to files and use a heavy forwarder to read and transmit the data to the indexing tier. D. Use a syslog server to aggregate the data to files and use a universal forwarder to read and transmit the data to the indexing tier.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/splunk/view/76138-exam-splk-3003-topic-1-question-53-discussion/"
   },
   {
     "question": "As data enters the indexer, it proceeds through a pipeline where event processing occurs. In which pipeline does line breaking occur? A. Indexing B. Typing C. Merging D. Parsing",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/splunk/view/76139-exam-splk-3003-topic-1-question-54-discussion/"
   },
   {
     "question": "A customer has a multisite cluster (two sites, each site in its own data center) and users experiencing a slow response when searches are run on search heads located in either site. The Search Job Inspector shows the delay is being caused by search heads on either site waiting for results to be returned by indexers on the opposing site. The network team has confirmed that there is limited bandwidth available between the two data centers, which are in different geographic locations. Which of the following would be the least expensive and easiest way to improve search performance? A. Configure site_search_factor to ensure a searchable copy exists in the local site for each search head. B. Move all indexers and search heads in one of the data centers into the same site. C. Install a network pipe with more bandwidth between the two data centers. D. Set the site setting on each indexer in the server.conf clustering stanza to be the same for all indexers regardless of site.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/splunk/view/86854-exam-splk-3003-topic-1-question-55-discussion/"
   },
   {
     "question": "A customer is using regex to whitelist access logs and secure logs from a web server, but only the access logs are being ingested. Which troubleshooting resource would provide insight into why the secure logs are not being ingested? A. list monitor B. oneshot C. btprobe D. tailingprocessor",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/splunk/view/41629-exam-splk-3003-topic-1-question-56-discussion/"
   },
   {
     "question": "A customer with a large distributed environment has blacklisted a large lookup from the search bundle to decrease the bundle size using distsearch.conf. After this change, when running searches utilizing the lookup that was blacklisted they see error messages in the Splunk Search UI stating the lookup file does not exist. What can the customer do to resolve the issue? A. The search needs to be modified to ensure the lookup command specifies parameter local=true. B. The blacklisted lookup definition stanza needs to be modified to specify setting allow_caching=true. C. The search needs to be modified to ensure the lookup command specified parameter blacklist=false. D. The lookup cannot be blacklisted; the change must be reverted.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/splunk/view/43547-exam-splk-3003-topic-1-question-57-discussion/"
   },
   {
     "question": "In preparation for the deployment of a new environment for a customer, which of the following mappings are correct per PS best practices? A. [sampleXML/xmlfile-29_1.png] B. [sampleXML/xmlfile-29_2.png] C. [sampleXML/xmlfile-30_1.png] D. [sampleXML/xmlfile-30_2.png]",
     "options": {},
-    "most_voted": ""
+    "most_voted": "",
+    "url": "https://www.examtopics.com/discussions/splunk/view/51095-exam-splk-3003-topic-1-question-58-discussion/"
   },
   {
     "question": "Which of the following statements is true, as it pertains to search head clustering (SHC)? A. SHC is supported on AIX, Linux, and Windows operating systems. B. Maximum number of nodes for a SHC is 10. C. SHC members must run on the same hardware specifications. D. Minimum number of nodes for a SHC is 5.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/splunk/view/42124-exam-splk-3003-topic-1-question-59-discussion/"
   },
   {
     "question": "Where are Splunk Data Model Acceleration (DMA) summaries stored? A. In tstatsHomePath B. In the .tsidx files. C. In summaryHomePath D. In journal.gz",
     "options": {},
-    "most_voted": ""
+    "most_voted": "",
+    "url": "https://www.examtopics.com/discussions/splunk/view/76140-exam-splk-3003-topic-1-question-60-discussion/"
   },
   {
     "question": "When can the Search Job Inspector be used to debug searches? A. If the search has not expired. B. If the search is currently running. C. If the search has been queued. D. If the search has expired.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/splunk/view/76220-exam-splk-3003-topic-1-question-61-discussion/"
   },
   {
     "question": "A Splunk Index cluster is being installed and the indexers need to be configured with a license master. After the customer provides the name of the license master, what is the next step? A. Enter the license master configuration via Splunk web on each indexer before disabling Splunk web. B. Update /opt/splunk/etc/master-apps/_cluster/default/server.conf on the cluster master and apply a cluster bundle. C. Update the Splunk PS base config license app and copy to each indexer. D. Update the Splunk PS base config license app and deploy via the cluster master.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/splunk/view/42971-exam-splk-3003-topic-1-question-62-discussion/"
   },
   {
     "question": "A customer has three users and is planning to ingest 250GB of data per day. They are concerned with search uptime, can tolerate up to a two-hour downtime for the search tier, and want advice on single search head versus a search head cluster. (SHC). Which recommendation is the most appropriate? A. The customer should deploy two active search heads behind a load balancer to support HA. B. The customer should deploy a SHC with a single member for HA; more members can be added later. C. The customer should deploy a SHC, because it will be required to support the high volume of data. D. The customer should deploy a single search head with a warm standby search head and an rsync process to synchronize configurations.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/splunk/view/53651-exam-splk-3003-topic-1-question-63-discussion/"
   },
   {
     "question": "Which of the following is the most efficient search? A. index=www status=200 uri=/cart/checkout | append [search index = sales] | stats count, sum(revenue) as total_revenue by session_id | table total_revenue session_id B. (index=www status=200 uri=/cart/checkout) OR (index=sales) | stats count, sum(revenue) as total_revenue by session_id | table total_revenue session_id C. index=www | append [search index = sales] | stats count, sum(revenue) as total_revenue by session_id | table total_revenue session_id D. (index=www) OR (index=sales) | search (index=www status=200 uri=/cart/checkout) OR (index=sales) | stats count, sum (revenue) as total_revenue by session_id | table total_revenue session_id",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/splunk/view/76221-exam-splk-3003-topic-1-question-64-discussion/"
   },
   {
     "question": "Consider the search shown below. [sampleXML/xmlfile-33_1.png] What is this search's intended function? A. To return all the web_log events from the web index that occur two hours before and after the most recent high severity, denied event found in the firewall index. B. To find all the denied, high severity events in the firewall index, and use those events to further search for lateral movement within the web index. C. To return all the web_log events from the web index that occur two hours before and after all high severity, denied events found in the firewall index. D. To search the firewall index for web logs that have been denied and are of high severity.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/splunk/view/41558-exam-splk-3003-topic-1-question-65-discussion/"
   },
   {
     "question": "When setting up a multisite search head and indexer cluster, which nodes are required to declare site membership? A. Search head cluster members, deployer, indexers, cluster master B. Search head cluster members, deployment server, deployer, indexers, cluster master C. All splunk nodes, including forwarders, must declare site membership D. Search head cluster members, indexers, cluster master",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/splunk/view/76223-exam-splk-3003-topic-1-question-66-discussion/"
   },
   {
     "question": "A customer is using both internal Splunk authentication and LDAP for user management. If a username exists in both $SPLUNK_HOME/etc/passwd and LDAP, which of the following statements is accurate? A. The internal Splunk authentication will take precedence. B. Authentication will only succeed if the password is the same in both systems. C. The LDAP user account will take precedence. D. Splunk will error as it does not support overlapping usernames",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/splunk/view/76224-exam-splk-3003-topic-1-question-67-discussion/"
   },
   {
     "question": "When utilizing a subsearch within a Splunk SPL search query, which of the following statements is accurate? A. Subsearches have to be initiated with the | subsearch command. B. Subsearches can only be utilized with | inputlookup command. C. Subsearches have a default result output limit of 10000. D. There are no specific limitations when using subsearches.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/splunk/view/76225-exam-splk-3003-topic-1-question-68-discussion/"
   },
   {
     "question": "A customer is migrating their existing Splunk Indexer from an old set of hardware to a new set of indexers. What is the earliest method to migrate the system? A. 1. Add new indexers to the cluster as peers, in the same site (if needed). 2. Ensure new indexers receive common configuration. 3. Decommission old indexers (one at a time) to allow time for CM to fix/migrate buckets to new hardware. 4. Remove all the old indexers from the CMâ€™s list. B. 1. Add new indexers to the cluster as peers, to a new site. 2. Ensure new indexers receive common configuration from the CM. 3. Decommission old indexers (one at a time) to allow time for CM to fix/migrate buckets to new hardware. 4. Remove all the old indexers from the CMâ€™s list. C. 1. Add new indexers to the cluster as peers, in the same site. 2. Update the replication factor by +1 to Instruct the cluster to start replicating to new peers. 3. Allow time for CM to fix/migrate buckets to new hardware. 4. Remove all the old indexers from the CMâ€™s list. D. 1. Add new indexers to the cluster as new site. 2. Update cluster master (CM) server.conf to include the new available site. 3. Allow time for CM to fix/migrate buckets to new hardware. 4. Remove the old indexers from the CMâ€™s list.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/splunk/view/41559-exam-splk-3003-topic-1-question-69-discussion/"
   },
   {
     "question": "When using SAML, where does user authentication occur? A. Splunk generates a SAML assertion that authenticates the user. B. The Service Provider (SP) decodes the SAML request and authenticates the user. C. The Identity Provider (IDP) decodes the SAML request and authenticates the user. D. The Service Provider (SP) generates a SAML assertion that authenticates the user.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/splunk/view/54815-exam-splk-3003-topic-1-question-70-discussion/"
   },
   {
     "question": "Which of the following server roles should be configured for a host which indexes its internal logs locally? A. Cluster master B. Indexer C. Monitoring Console (MC) D. Search head",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/splunk/view/76227-exam-splk-3003-topic-1-question-71-discussion/"
   },
   {
     "question": "The Splunk Validated Architectures (SVAs) document provides a series of approved Splunk topologies. Which statement accurately describes how it should be used by a customer? A. Customer should look at the category tables, pick the highest number that their budget permits, then select this design topology as the chosen design. B. Customers should identify their requirements, provisionally choose an approved design that meets them, then consider design principles and best practices to come to an informed design decision. C. Using the guided requirements gathering in the SVAs document, choose a topology that suits requirements, and be sure not to deviate from the specified design. D. Choose an SVA topology code that includes Search Head and Indexer Clustering because it offers the highest level of resilience.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/splunk/view/76228-exam-splk-3003-topic-1-question-72-discussion/"
   },
   {
     "question": "In a large cloud customer environment with many (>100) dynamically created endpoint systems, each with a UF already deployed, what is the best approach for associating these systems with an appropriate serverclass on the deployment server? A. Work with the cloud orchestration team to create a common host-naming convention for these systems so a simple pattern can be used in the serverclass.conf whitelist attribute. B. Create a CSV lookup file for each severclass, manually keep track of the endpoints within this CSV file, and leverage the whitelist.from_pathname attribute in serverclass.conf. C. Work with the cloud orchestration team to dynamically insert an appropriate clientName setting into each endpointâ€™s local/deploymentclient.conf which can be matched by whitelist in serverclass.conf. D. Using an installation bootstrap script run a CLI command to assign a clientName setting and permit serverclass.conf whitelist simplification.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/splunk/view/76229-exam-splk-3003-topic-1-question-73-discussion/"
   },
   {
     "question": "Which of the following is the most efficient search? A. [sampleXML/xmlfile-37_1.png] B. [sampleXML/xmlfile-38_1.png] C. [sampleXML/xmlfile-38_2.png] D. [sampleXML/xmlfile-38_3.png]",
     "options": {},
-    "most_voted": ""
+    "most_voted": "",
+    "url": "https://www.examtopics.com/discussions/splunk/view/76230-exam-splk-3003-topic-1-question-74-discussion/"
   },
   {
     "question": "A customer has 30 indexers in an indexer cluster configuration and two search heads. They are working on writing SPL search for a particular use-case, but are concerned that it takes too long to run for short time durations. How can the Search Job Inspector capabilities be used to help validate and understand the customer concerns? A. Search Job Inspector provides statistics to show how much time and the number of events each indexer has processed. B. Search Job Inspector provides a Search Health Check capability that provides an optimized SPL query the customer should try instead. C. Search Job Inspector cannot be used to help troubleshoot the slow performing search; customer should review index=_introspection instead. D. The customer is using the transaction SPL search command, which is known to be slow.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/splunk/view/76231-exam-splk-3003-topic-1-question-75-discussion/"
   },
   {
     "question": "A customer would like to remove the output_file capability from users with the default user role to stop them from filling up the disk on the search head with lookup files. What is the best way to remove this capability from users? A. Create a new role without the output_file capability that inherits the default user role and assign it to the users. B. Create a new role with the output_file capability that inherits the default user role and assign it to the users. C. Edit the default user role and remove the output_file capability. D. Clone the default user role, remove the output_file capability, and assign it to the users.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/splunk/view/41562-exam-splk-3003-topic-1-question-76-discussion/"
   },
   {
     "question": "A working search head cluster has been set up and used for 6 months with just the native/local Splunk user authentication method. In order to integrate the search heads with an external Active Directory server using LDAP, which of the following statements represents the most appropriate method to deploy the configuration to the servers? A. Configure the integration in a base configuration app located in shcluster-apps directory on the search head deployer, then deploy the configuration to the search heads using the splunk apply shcluster-bundle command. B. Log onto each search using a command line utility. Modify the authentication.conf and authorize.conf files in a base configuration app to configure the integration. C. Configure the LDAP integration on one Search Head using the Settings > Access Controls > Authentication Method and Settings > Access Controls > Roles Splunk UI menus. The configuration setting will replicate to the other nodes in the search head cluster eliminating the need to do this on the other search heads. D. On each search head, login and configure the LDAP integration using the Settings > Access Controls > Authentication Method and Settings > Access Controls > Roles Splunk UI menus.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/splunk/view/61663-exam-splk-3003-topic-1-question-77-discussion/"
   },
   {
     "question": "In an environment that has Indexer Clustering, the Monitoring Console (MC) provides dashboards to monitor environment health. As the environment grows over time and new indexers are added, which steps would ensure the MC is aware of the additional indexers? A. No changes are necessary, the Monitoring Console has self-configuration capabilities. B. Using the MC setup UI, review and apply the changes. C. Remove and re-add the cluster master from the indexer clustering UI page to add new peers, then apply the changes under the MC setup UI. D. Each new indexer needs to be added using the distributed search UI, then settings must be saved under the MC setup UI.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/splunk/view/75538-exam-splk-3003-topic-1-question-78-discussion/"
   },
   {
     "question": "In addition to the normal responsibilities of a search head cluster captain, which of the following is a default behavior? A. The captain is not a cluster member and does not perform normal search activities. B. The captain is a cluster member who performs normal search activities. C. The captain is not a cluster member but does perform normal search activities. D. The captain is a cluster member but does not perform normal search activities.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/splunk/view/76232-exam-splk-3003-topic-1-question-79-discussion/"
   },
   {
     "question": "What happens to the indexer cluster when the indexer Cluster Master (CM) runs out of disk space? A. A warm standby CM needs to be brought online as soon as possible before an indexer has an outage. B. The indexer cluster will continue to operate as long as no indexers fail. C. If the indexer cluster has site failover configured in the CM, the second cluster master will take over. D. The indexer cluster will continue to operate as long as a replacement CM is deployed within 24 hours.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/splunk/view/41564-exam-splk-3003-topic-1-question-80-discussion/"
   },
   {
     "question": "Which event processing pipeline contains the regex replacement processor that would be called upon to run event masking routines on events as they are ingested? A. Merging pipeline B. Indexing pipeline C. Typing pipeline D. Parsing pipeline",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/splunk/view/41565-exam-splk-3003-topic-1-question-81-discussion/"
   },
   {
     "question": "Which statement is correct? A. In general, search commands that can be distributed to the search peers should occur as early as possible in a well-tuned search. B. As a streaming command, streamstats performs better than stats since stats is just a reporting command. C. When trying to reduce a search result to unique elements, the dedup command is the only way to achieve this. D. Formatting commands such as fieldformat should occur as early as possible in the search to take full advantage of the often larger number of search peers.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/splunk/view/41566-exam-splk-3003-topic-1-question-82-discussion/"
   },
   {
     "question": "A non-ES customer has a concern about data availability during a disaster recovery event. Which of the following Splunk Validated Architectures (SVAs) would be recommended for that use case? A. Topology Category Code: M4 B. Topology Category Code: M14 C. Topology Category Code: C13 D. Topology Category Code: C3",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/splunk/view/41567-exam-splk-3003-topic-1-question-83-discussion/"
   },
   {
     "question": "The universal forwarder (UF) should be used whenever possible, as it is smaller and more efficient. In which of the following scenarios would a heavy forwarder (HF) be a more appropriate choice? A. When a predictable version of Python is required. B. When filtering 10%â€\"15% of incoming events. C. When monitoring a log file. D. When running a script.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/splunk/view/43307-exam-splk-3003-topic-1-question-84-discussion/"
   },
   {
     "question": "When monitoring and forwarding events collected from a file containing unstructured textual events, what is the difference in the Splunk2Splunk payload traffic sent between a universal forwarder (UF) and indexer compared to the Splunk2Splunk payload sent between a heavy forwarder (HF) and the indexer layer? (Assume that the file is being monitored locally on the forwarder.) A. The payload format sent from the UF versus the HF is exactly the same. The payload size is identical because theyâ€™re both sending 64K chunks. B. The UF sends a stream of data containing one set of medata fields to represent the entire stream, whereas the HF sends individual events, each with their own metadata fields attached, resulting in a lager payload. C. The UF will generally send the payload in the same format, but only when the sourcetype is specified in the inputs.conf and EVENT_BREAKER_ENABLE is set to true. D. The HF sends a stream of 64K TCP chunks with one set of metadata fields attached to represent the entire stream, whereas the UF sends individual events, each with their own metadata fields attached.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/splunk/view/76233-exam-splk-3003-topic-1-question-85-discussion/"
   },
   {
     "question": "A search head has been configured in the Monitoring Console (MC) and has the role of indexer and search head. What is the reason for this? A. The search head was set up before it was given an outputs.conf. B. The search head has not been configured with the forwarder role. C. This is the default role assignment for all hosts. D. Best practice is to configure search heads with indexer and search head roles.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/splunk/view/404425-exam-splk-3003-topic-1-question-100-discussion/"
   },
   {
     "question": "A customer has a multisite indexer cluster with two sites and site replication factor of origin:2, total:3. All forwarders that send data to the indexers are configured to send data to both sites. What happens during an outage when one site completely goes down? A. The forwarders will send all data to the single available site, retrying to establish communication to the second site. The cluster will contain two copies of data until the second site comes back online. B. The forwarders will send all data to the single available site, retrying to establish communication to the second site. The cluster will contain a single copy of data until the second site comes back online. C. Since the forwarder is configured to utilize indexer discovery feature, the data will be sent to the cluster master until the second site comes back online. D. The forwarders will pause sending data until the second site comes back online.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/splunk/view/404437-exam-splk-3003-topic-1-question-112-discussion/"
   },
   {
     "question": "Which of the following processors occur in the indexing pipeline? A. Aggregator B. tcp out, syslog out C. Regex replacement, annotator D. UTF-8, linebreaker, header",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/splunk/view/404449-exam-splk-3003-topic-1-question-124-discussion/"
   },
   {
     "question": "When SAML is configured in Splunk, which of the following is true? A. Both LDAP and SAML can be used simultaneously. B. LDAP and SAML cannot be used simultaneously. C. LDAP can be used via a special URL. D. Internal Splunk authentication is disabled.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/splunk/view/404450-exam-splk-3003-topic-1-question-125-discussion/"
   },
   {
     "question": "Customer has a search head cluster that was setup previously. They want to upgrade a Splunk supported app to the latest version. What methodology will upgrade the app without an interruption in search activity? A. 1. Upgrade the app on one of the search heads and allow the elected search head captain to manage the changes. 2. Run splunk apply shcluster-bundle on the deployer to push the updated app to the search head cluster members to synch the changes back to the deployer. B. 1. Upgrade the app on the deployer via the GUI or CLI and move the app from ./apps/ to ./shcluster/. 2. Run splunk apply shcluster-bundle on the deployer with any search head specified in the target URI to push the updated app to the search head cluster members. C. 1. Upgrade the app on the deployer via the GUI or CLI and move the app from ./apps/ to ./shcluster/. 2. Run splunk apply shcluster-bundle on the deployer with the captain specified as the target to push the updated app to the search head cluster members. D. 1. Upgrade the app on the deployer via the GUI or CLI. 2. Run splunk apply shcluster-bundle on the deployer to push the updated app to the search head cluster members.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/splunk/view/404455-exam-splk-3003-topic-1-question-130-discussion/"
   }
 ]
