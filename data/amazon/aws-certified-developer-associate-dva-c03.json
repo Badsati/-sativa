@@ -1,0 +1,68 @@
+[
+  {
+    "question": "When using the AWS Encryption SDK, how does the developer keep track of the data encryption keys used to encrypt data? A. The developer must manually keep track of the data encryption keys used for each data object. B. The SDK encrypts the data encryption key and stores it (encrypted) as part of the returned ciphertext. C. The SDK stores the data encryption keys automatically in Amazon S3. D. The data encryption key is stored in the Userdata for the EC2 instance.",
+    "options": {},
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/443131-exam-aws-certified-developer-associate-dva-c03-topic-1-question-1-discussion/"
+  },
+  {
+    "question": "A developer creates an AWS Lambda function to publish a message to an Amazon SNS topic. All message content must be encrypted in transit and at rest between Lambda and Amazon SNS. A part of the Lambda execution role is as follows: \"Effect\": \"Allow\", \"Action\": \"SNS:Publish\", \"Resource\": \"arn:aws:sns:us-east-1:1234567890:secure-topic\" Which combination of steps should the developer take to meet these requirements? (Choose two.) A. Enable server-side encryption on the SNS topic. B. Add a Deny statement to the Lambda execution role. Specify the SNS topic ARN as the resource. Specify \"aws:SecureTransport\": \"true\" as the condition. C. Create a VPC endpoint for Amazon SNS. D. Add a StringEquals condition of \"sns:Protocol\": \"https\" to the Lambda execution role. E. Add a Deny statement to the Lambda execution role. Specify the SNS topic ARN as the resource. Specify \"aws:SecureTransport\": \"false\" as the condition.",
+    "options": {},
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/443186-exam-aws-certified-developer-associate-dva-c03-topic-1-question-2-discussion/"
+  },
+  {
+    "question": "A developer is using AWS SAM to build an AWS Lambda function that processes image files. The function uses the Pillow library, which includes native C extensions. The developer builds the function on a macOS workstation and deploys it to Lambda. When the developer tests the function, the function fails with import errors because the compiled dependencies are incompatible with the latest Lambda Amazon Linux environment. The developer needs a solution that ensures all dependencies are compatible with the latest Amazon Linux environment. The solution must be able to share the pillow library across multiple dependent functions to avoid duplication. Which solution will meet these requirements? A. Use the sam build command to build the function without additional options. Create a Lambda layer to contain the Pillow library. Attach the Lambda layer to all dependent functions. B. Install the Pillow library directly on the macOS workstation by using the pip install command. Include the library in each function deployment package and deploy the function by using the sam deploy command. C. Use the sam build --use-container command to build the function to compile dependencies in a Lambda-like environment. Create a Lambda layer to contain the Pillow library in the SAM template. Attach the layer to all dependent functions. D. Use the sam build --use-container command to build the function to compile dependencies for the Lambda runtime. Include the Pillow library directly in each function deployment package to ensure isolated dependencies.",
+    "options": {},
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/443157-exam-aws-certified-developer-associate-dva-c03-topic-1-question-3-discussion/"
+  },
+  {
+    "question": "A company is developing a serverless application by using AWS Lambda functions. One of the Lambda functions needs to access an Amazon RDS DB instance. The DB instance is in a private subnet inside a VPC. The company creates a role that includes the necessary permissions to access the DB instance. The company then assigns the role to the Lambda function. A developer must take additional action to give the Lambda function access to the DB instance. What should the developer do to meet these requirements? A. Assign a public IP address to the DB instance. Modify the security group of the DB instance to allow inbound traffic from the IP address of the Lambda function. B. Set up an AWS Direct Connect connection between the Lambda function and the DB instance. C. Configure an Amazon CloudFront distribution to create a secure connection between the Lambda function and the DB instance. D. Configure the Lambda function to connect to the private subnets in the VPC. Add security group rules to allow traffic to the DB instance from the Lambda function.",
+    "options": {},
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/443072-exam-aws-certified-developer-associate-dva-c03-topic-1-question-4-discussion/"
+  },
+  {
+    "question": "A gaming company runs a live leaderboard application for a multiplayer game. Scores change constantly, and the application reads the current top-ranked players thousands of times each second. The leaderboard must always display players in ranked order by score with the lowest possible latency. Which solution will meet these requirements? A. Store scores in Amazon DynamoDB. Run scans that are sorted by the score attribute on each read. B. Store scores in Amazon ElastiCache (Redis OSS) as string keys. Read all keys to rank them. C. Store scores in Amazon DynamoDB. Set the player ID as the partition key and query by player ID. D. Store scores in an Amazon ElastiCache (Redis OSS) sorted set. Read the top-ranked range.",
+    "options": {},
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/443216-exam-aws-certified-developer-associate-dva-c03-topic-1-question-6-discussion/"
+  },
+  {
+    "question": "A developer runs a containerized application as Amazon ECS tasks on AWS Fargate in private subnets in a VPC. The application uses an AWS SDK to invoke Amazon Bedrock Runtime to summarize customer support messages. The developer must establish private connectivity from the VPC to Amazon Bedrock without using a NAT gateway or an internet gateway. The application must use temporary credentials and must be able to invoke only approved model resources. Which solution will meet these requirements? A. Create an interface VPC endpoint for Amazon Bedrock Runtime and enable private DNS. Create an IAM task role that has permissions to access only the approved model resources. Specify the task role in the ECS task definition. B. Create a gateway VPC endpoint for Amazon Bedrock Runtime. Create an IAM task role that has permissions to access only the approved model resources. Specify the task role in the ECS task definition. C. Create a NAT gateway for the private subnets. Create an IAM task role that has permissions to access only the approved model resources. Configure the SDK to use the task role credentials. D. Create an interface VPC endpoint for Amazon Bedrock Runtime and enable private DNS. Add the Amazon Bedrock permissions to the ECS task execution role. Configure the SDK to use the task execution role credentials.",
+    "options": {},
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/443043-exam-aws-certified-developer-associate-dva-c03-topic-1-question-8-discussion/"
+  },
+  {
+    "question": "A developer uses Kiro to write an AWS Lambda function that processes payment transactions. Kiro suggests adding logging statements that capture the full request payload for potential debugging purposes, and the developer accepts the suggestion. A security review discovers that an Amazon CloudWatch Logs log group for the function contains credit card numbers and customer personally identifiable information (PII) from the logged payloads. The developer needs a solution that will ensure that sensitive information is not visible in the stored logs while still retaining the logs for debugging purposes. Which solution will meet these requirements with the LEAST operational overhead? A. Apply a CloudWatch Logs data protection policy to the log group. Configure the policy to use managed data identifiers to detect and mask sensitive data. B. Create an Amazon Kinesis Data Streams subscription filter on the log group. Route logs to a new Lambda function that redacts sensitive information patterns before writing the logs to Amazon S3. C. Remove the logging statements that Kiro suggested from the Lambda function code. Redeploy the function so the function no longer writes sensitive data to the log group. D. Configure AWS KMS server-side encryption on the log group to prevent unauthorized users from reading sensitive log data.",
+    "options": {},
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/443030-exam-aws-certified-developer-associate-dva-c03-topic-1-question-9-discussion/"
+  },
+  {
+    "question": "A developer has an application that asynchronously invokes an AWS Lambda function. The developer wants to store messages that resulted in failed invocations of the Lambda function so that the application can retry the call later. What should the developer do to accomplish this goal with the LEAST operational overhead? A. Set up Amazon CloudWatch Logs log groups to filter and store the messages in an Amazon S3 bucket. Import the messages in Lambda. Run the Lambda function again. B. Configure Amazon EventBridge to send the messages to Amazon SNS to initiate the Lambda function again. C. Implement a dead-letter queue for discarded messages. Set the dead-letter queue as an event source for the Lambda function. D. Send Amazon EventBridge events to an Amazon SQS queue. Configure the Lambda function to pull messages from the SQS queue. Run the Lambda function again.",
+    "options": {},
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/443239-exam-aws-certified-developer-associate-dva-c03-topic-1-question-10-discussion/"
+  },
+  {
+    "question": "A developer is creating a template that uses AWS CloudFormation to deploy an application. The application is serverless and uses Amazon API Gateway, Amazon DynamoDB, and AWS Lambda. Which AWS service or tool should the developer use to define serverless resources in YAML? A. CloudFormation serverless intrinsic functions B. AWS Elastic Beanstalk C. AWS SAM D. AWS CDK",
+    "options": {},
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/443080-exam-aws-certified-developer-associate-dva-c03-topic-1-question-12-discussion/"
+  },
+  {
+    "question": "An ecommerce application is running behind an Application Load Balancer. A developer observes some unexpected load on the application during non-peak hours. The developer wants to analyze patterns for the client IP addresses that use the application. Which HTTP header should the developer use for this analysis? A. The X-Forwarded-Proto header B. The X-Forwarded-Host header C. The X-Forwarded-For header D. The X-Forwarded-Port header",
+    "options": {},
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/443121-exam-aws-certified-developer-associate-dva-c03-topic-1-question-14-discussion/"
+  },
+  {
+    "question": "A developer is building an application that runs in an Amazon ECS service. The developer configures an IAM role as the task role. The developer needs to grant the application access to an Amazon S3 bucket. Which solution will meet this requirement in the MOST secure way? A. Modify the bucket policy for the S3 bucket to allow access from the Amazon Resource Name (ARN) of the Amazon ECS service. B. Create an IAM instance profile for the task role. Modify the bucket policy for the S3 bucket to allow access from the instance profile. C. Create an inline policy that allows the task role to access the S3 bucket. D. Create an IAM user that has an inline policy that allows access to the S3 bucket. Provide the IAM user credentials to the Amazon ECS service.",
+    "options": {},
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/443068-exam-aws-certified-developer-associate-dva-c03-topic-1-question-15-discussion/"
+  }
+]
