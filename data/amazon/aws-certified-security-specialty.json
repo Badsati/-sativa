@@ -2390,491 +2390,589 @@
   {
     "question": "A company wants to implement a content delivery network for an upcoming product launch. The origin for distribution is an object store outside of AWS and requires the Authorization header from the request to be passed to it. How can a security engineer meet this requirement in the LEAST amount of time? A. Migrate the objects to Amazon S3. Create a new AWS Global Accelerator accelerator that has a listener on port 443 and an endpoint group that points to the origin distribution. B. Create a new Amazon CloudFront distribution. Create a new CloudFront custom header for X-Amz-Authorization. Attach the header to the distribution. C. Create a new Amazon CloudFront distribution. Create a new CloudFront cache policy with a header whitelist for the Authorization header. Attach the policy to the distribution. D. Migrate the objects to Amazon S3. Create a new Amazon CloudFront distribution. Create a new CloudFront cache policy with a header whitelist for the Authorization header. Attach the policy to the distribution.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88362-exam-aws-certified-security-specialty-topic-1-question-408-discussion/"
   },
   {
     "question": "A company uses AWS Organizations. The company has teams that use an AWS CloudHSM hardware security module (HSM) that is hosted in a central AWS account. One of the teams creates its own new dedicated AWS account and wants to use the HSM that is hosted in the central account. How should a security engineer share the HSM that is hosted in the central account with the new dedicated account? A. Use AWS Resource Access Manager (AWS RAM) to share the VPC subnet ID of the HSM that is hosted in the central account with the new dedicated account. Configure the CloudHSM security group to accept inbound traffic from the private IP addresses of client instances in the new dedicated account. B. Use AWS Identity and Access Management (IAM) to create a cross-account role to access the CloudHSM cluster that is in the central account. Create a new IAM user in the new dedicated account. Assign the cross-account role the new IAM user. C. Use AWS Single Sign-On to create an AWS Security Token Service (AWS STS) token to authenticate from the new dedicated account to the central account. Use the cross-account permissions that are assigned to the STS token to invoke an operation on the HSM in the central account. D. Use AWS Resource Access Manager (AWS RAM) to share the ID of the HSM that is hosted in the central account with the new dedicated account. Configure the CloudHSM security group to accept inbound traffic from the private IP addresses of client instances in the new dedicated account.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88313-exam-aws-certified-security-specialty-topic-1-question-409-discussion/"
   },
   {
     "question": "A company recently began using Amazon Route 53 as its DNS provider. The company must log public DNS queries that Route 53 receives. The company has activated Route 53 public DNS query logging. The queries must be stored in a highly durable storage solution that deletes logs that are older than 1 year. Which solution will meet these requirements MOST cost-effectively? A. Configure Route 53 to export log data to Amazon S3. Configure an S3 Lifecycle policy that deletes objects in the target S3 bucket that are older than 1 year. B. Configure Route 53 to export log data to Amazon S3. Configure an AWS Lambda function to run every hour to delete log files that are older than 1 year. C. Configure Route 53 to export log data to Amazon CloudWatch Logs. For the target CloudWatch Logs log group, set the retention period to 1 year. D. Configure Route 53 to export log data to Amazon CloudWatch Logs. Use CloudWatch Logs Insights to identify and delete log entries that are older than 1 year.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88363-exam-aws-certified-security-specialty-topic-1-question-410-discussion/"
   },
   {
     "question": "A company has configured a gateway VPC endpoint in a VPC. Only Amazon EC2 instances that reside in a single subnet in the VPC can use the endpoint. The company has modified the route table for this single subnet to route traffic to Amazon S3 through the gateway VPC endpoint. The VPC provides internet access through an internet gateway. A security engineer attempts to use instance profile credentials from an EC2 instance to retrieve an object from the S3 bucket, but the attempt fails. The security engineer verifies that the EC2 instance has an IAM instance profile with the correct permissions to access the S3 bucket and to retrieve objects. The security engineer also verifies that the S3 bucket policy is allowing access properly. Additionally, the security engineer verifies that the EC2 instance’s security group and the subnet’s network ACLs allow the communication. What else should the security engineer check to determine why the request from the EC2 instance is failing? A. Verify that the EC2 instance’s security group does not have an implicit inbound deny rule for Amazon S3. B. Verify that the VPC endpoint’s security group does not have an explicit inbound deny rule for the EC2 instance. C. Verify that the internet gateway is allowing traffic to Amazon S3. D. Verify that the VPC endpoint policy is allowing access to Amazon S3.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88364-exam-aws-certified-security-specialty-topic-1-question-411-discussion/"
   },
   {
     "question": "A company has a single AWS account and uses an Amazon EC2 instance to test application code. The company recently discovered that the instance was compromised. The instance was serving up malware. The analysis of the instance showed that the instance was compromised 35 days ago. A security engineer must implement a continuous monitoring solution that automatically notifies the company’s security team about compromised instances through an email distribution list for high severity findings. The security engineer must implement the solution as soon as possible. Which combination of steps should the security engineer take to meet these requirements? (Choose three.) A. Enable AWS Security Hub in the AWS account. B. Enable Amazon GuardDuty in the AWS account. C. Create an Amazon Simple Notification Service (Amazon SNS) topic. Subscribe the security team’s email distribution list to the topic. D. Create an Amazon Simple Queue Service (Amazon SQS) queue. Subscribe the security team’s email distribution list to the queue. E. Create an Amazon EventBridge (Amazon CloudWatch Events) rule for GuardDuty findings of high severity. Configure the rule to publish a message to the topic. F. Create an Amazon EventBridge (Amazon CloudWatch Events) rule for Security Hub findings of high severity. Configure the rule to publish a message to the queue.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88365-exam-aws-certified-security-specialty-topic-1-question-412-discussion/"
   },
   {
     "question": "A company is using AWS Organizations to create OUs for its accounts. The company has more than 20 accounts that are all part of the OUs. A security engineer must implement a solution to ensure that no account can stop log file delivery to AWS CloudTrail. Which solution will meet this requirement? A. Use the --is-multi-region-trail option while running the create-trail command to ensure that logs are configured across all AWS Regions. B. Create an SCP that includes a Deny rule for the cloudtrail:StopLogging action. Apply the SCP to all accounts in the OUs. C. Create an SCP that includes an Allow rule for the cloudtrail:StopLogging action. Apply the SCP to all accounts in the OUs. D. Use AWS Systems Manager to ensure that CloudTrail is always turned on.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88367-exam-aws-certified-security-specialty-topic-1-question-414-discussion/"
   },
   {
     "question": "A company is running internal microservices on Amazon Elastic Container Service (Amazon ECS) with the Amazon EC2 launch type. The company is using Amazon Elastic Container Registry (Amazon ECR) private repositories. A security engineer needs to encrypt the private repositories by using AWS Key Management Service (AWS KMS). The security engineer also needs to analyze the container images for any common vulnerabilities and exposures (CVEs). Which solution will meet these requirements? A. Enable KMS encryption on the existing ECR repositories. Install Amazon Inspector Agent from the ECS container instances’ user data. Run an assessment with the CVE rules. B. Recreate the ECR repositories with KMS encryption and ECR scanning enabled. Analyze the scan report after the next push of images. C. Recreate the ECR repositories with KMS encryption and ECR scanning enabled. Install AWS Systems Manager Agent on the ECS container instances. Run an inventory report. D. Enable KMS encryption on the existing ECR repositories. Use AWS Trusted Advisor to check the ECS container instances and to verily the findings against a list of current CVEs.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88368-exam-aws-certified-security-specialty-topic-1-question-415-discussion/"
   },
   {
     "question": "A company has an AWS WAF web ACL. According to a new compliance requirement, the company must configure comprehensive logging of all web ACL requests. The company has created an Amazon S3 bucket to store the logs. Which combination of steps should the company take next to meet this requirement? (Choose two.) A. Enable logging for the web ACL. Associate the web ACL with the Amazon Kinesis data stream. B. Enable logging for the web ACL. Associate the web ACL with the Amazon Kinesis Data Firehose delivery stream. C. Configure log filtering for the web ACL. Associate the web ACL with the Amazon Kinesis Data Firehose delivery stream. D. Create an Amazon Kinesis data stream in any AWS Region. Specify the S3 bucket as the destination for the data stream. E. Create an Amazon Kinesis Data Firehose delivery stream in the same AWS Region as the web ACL. Specify the S3 bucket as the destination for the delivery stream.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88370-exam-aws-certified-security-specialty-topic-1-question-416-discussion/"
   },
   {
     "question": "A company has two VPCs in the us-east-1 Region: vpc-1 and vpe-2. The company recently created an Amazon API Gateway REST API with the endpoint type set to PRIVATE. The company also created a VPC endpoint for the REST API in vpc-1. Resources in vpc-1 can access the REST API successfully. The company now wants to give resources in vpc-2 the ability to access the REST API. The company creates a VPC endpoint for the REST API in vpc-2, but the resources in vpc-2 cannot access the REST API. A security engineer must make the REST API accessible to resources in vpc-2 by creating a solution that provides the minimum access that is necessary. Which solution will meet these requirements? A. Set up VPC peering between vpc-1 and vpc-2. Attach an identity-based policy to the resources in vpc-2 to grant access to the REST API. B. Set up a VPC endpoint of vpc-2 in vpc-1. Attach an identity-based policy to the resources in vpc-2 to grant access to the REST API. C. Set the API endpoint type to REGIONAL. Attach a resource policy to the REST API to allow access from vpc-2. D. Keep the API endpoint type as PRIVATE. Attach a resource policy to the REST API to allow access from vpc-2.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88372-exam-aws-certified-security-specialty-topic-1-question-417-discussion/"
   },
   {
     "question": "A company has application logs from AWS accounts in an organization in AWS Organizations. A security engineer is copying these logs to a centralized Amazon S3 bucket in the security team’s AWS account. Each of the company’s applications is in its own AWS account. Logs are encrypted and pushed into S3 buckets that are associated with each account. The security engineer deploys an AWS Lambda function into each account to copy the relevant log files to the centralized S3 bucket. The Lambda function can copy the log files in the centralized S3 bucket. The Lambda function’s IAM execution role policy from the security team’s AWS account is the following: The centralized S3 bucket policy is the following: The security engineer needs to remove excess permissions while ensuring the functionality of the solution. Which changes to the policies meet these requirements? (Choose two.) A. Update the centralized S3 bucket policy to the following: B. Update the centralized S3 bucket policy to the following: C. Update the Lambda IAM execution role policy to the following: D. Update the Lambda IAM execution role policy to the following: E. Update the Lambda IAM execution role policy to the following:",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88522-exam-aws-certified-security-specialty-topic-1-question-418-discussion/"
   },
   {
     "question": "A company’s security team needs to receive a notification whenever an AWS access key has not been rotated in 90 or more days. A security engineer must develop a solution that provides these notifications automatically. Which solution will meet these requirements with the LEAST amount of effort? A. Deploy an AWS Config managed rule to run on a periodic basis of 24 hours. Select the access-keys-rotated managed rule, and set the maxAccessKeyAge parameter to 90 days. Create an Amazon EventBridge (Amazon CloudWatch Events) rule with an event pattern that matches the compliance type of NON_COMPLIANT from AWS Config for the managed rule. Configure EventBridge (CloudWatch Events) to send an Amazon Simple Notification Service (Amazon SNS) notification to the security team. B. Create a script to export a .csv file from the AWS Trusted Advisor check for IAM access key rotation. Load the script into an AWS Lambda function that will upload the .csv file to an Amazon S3 bucket. Create an Amazon Athena table query that runs when the .csv file is uploaded to the S3 bucket. Publish the results for any keys older than 90 days by using an invocation of an Amazon Simple Notification Service (Amazon SNS) notification to the security team. C. Create a script to download the IAM credentials report on a periodic basis. Load the script into an AWS Lambda function that will run on a schedule through Amazon EventBridge (Amazon CloudWatch Events). Configure the Lambda script to load the report into memory and to filter the report for records in which the key was last rotated at least 90 days ago. If any records are detected, send an Amazon Simple Notification Service (Amazon SNS) notification to the security team. D. Create an AWS Lambda function that queries the IAM API to list all the users. Iterate through the users by using the ListAccessKeys operation. Verify that the value in the CreateDate field is not at least 90 days old. Send an Amazon Simple Notification Service (Amazon SNS) notification to the security team if the value is at least 90 days old. Create an Amazon EventBridge (Amazon CloudWatch Events) rule to schedule the Lambda function to run each day.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88373-exam-aws-certified-security-specialty-topic-1-question-419-discussion/"
   },
   {
     "question": "A security engineer needs to create an Amazon S3 bucket policy that restricts access to specific IP address ranges. The policy must allow only IP addresses in the range 10.24.34.0/23 to access the S3 bucket DOC-EXAMPLE-BUCKET and its objects. The policy must deny access to DOC-EXAMPLE-BUCKET from other IP address ranges. IAM policies will control the actions that principals can take in the S3 bucket. Which policy meets these requirements? A. B. C. D.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88215-exam-aws-certified-security-specialty-topic-1-question-420-discussion/"
   },
   {
     "question": "A company’s security engineer receives an abuse notification from AWS. The notification indicates that someone is hosting malware from the company’s AWS account. After investigation, the security engineer finds a new Amazon S3 bucket that an IAM user created without authorization. Which combination of steps should the security engineer take to MINIMIZE the consequences of this compromise? (Choose three.) A. Encrypt all AWS CloudTrail logs. B. Turn on Amazon GuardDuty. C. Change the password for all IAM users. D. Rotate or delete all AWS access keys. E. Take snapshots of all Amazon Elastic Block Store (Amazon EBS) volumes. F. Delete any resources that are unrecognized or unauthorized.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88005-exam-aws-certified-security-specialty-topic-1-question-421-discussion/"
   },
   {
     "question": "A company is running its workloads in a single AWS Region and uses AWS Organizations. A security engineer must implement a solution to prevent users from launching resources in other Regions. Which solution will meet these requirements with the LEAST operational overhead? A. Create an IAM policy that has an aws:RequestedRegion condition that allows actions only in the designated Region. Attach the policy to all users. B. Create an IAM policy that has an aws:RequestedRegion condition that denies actions that are not in the designated Region. Attach the policy to the AWS account in AWS Organizations. C. Create an IAM policy that has an aws:RequestedRegion condition that allows the desired actions. Attach the policy only to the users who are in the designated Region. D. Create an SCP that has an aws:RequestedRegion condition that denies actions that are not in the designated Region. Attach the SCP to the AWS account in AWS Organizations.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88379-exam-aws-certified-security-specialty-topic-1-question-422-discussion/"
   },
   {
     "question": "Company A has an AWS account that is named Account A. Company A recently acquired Company B, which has an AWS account that is named Account B. Company B stores its files in an Amazon S3 bucket. The administrators need to give a user from Account A full access to the S3 bucket in Account B. After the administrators adjust the IAM permissions for the user in Account A to access the S3 bucket in Account B, the user still cannot access any files in the S3 bucket. Which solution will resolve this issue? A. In Account B, create a bucket ACL to allow the user from Account A to access the S3 bucket in Account B. B. In Account B, create an object ACL to allow the user from Account A to access all the objects in the S3 bucket in Account B. C. In Account B, create a bucket policy to allow the user from Account A to access the S3 bucket in Account B. D. In Account B, create a user policy to allow the user from Account A to access the S3 bucket in Account B.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88380-exam-aws-certified-security-specialty-topic-1-question-423-discussion/"
   },
   {
     "question": "A security engineer needs to implement automation for AWS resources at scale. The goal is to block traffic to and from suspicious remote hosts by specifying IP addresses that are associated with known command and control servers for botnets. The security engineer is using AWS Step Functions to orchestrate the solution. What should the security engineer do to meet these requirements? A. Use Amazon GuardDuty to detect suspicious communication. Use an Amazon DynamoDB table to store IP addresses of suspected malicious hosts. Use AWS. Lambda functions to update the DynamoDB table and to update an AWS WAF web ACL rule to block the traffic. B. Use Amazon GuardDuty to detect suspicious communication. Use an Amazon DynamoDB table to store IP addresses of suspected malicious hosts. Use AWS Lambda functions to update the DynamoDB table and to update an AWS Network Firewall rule group to block the traffic. C. Use Amazon Inspector to detect suspicious communication. Use an Amazon DynamoDB table to store IP addresses of suspected malicious hosts. Use AWS Lambda functions to update the DynamoDB table and to update an AWS WAF web ACL rule to block the traffic. D. Use Traffic Mirroring. Direct the mirrored traffic to an Amazon EC2 instance that has the Amazon Inspector agent configured to search for suspicious communication. Use an Amazon DynamoDB table to store IP addresses of suspected malicious hosts. Use AWS Lambda functions to update the DynamoDB table and to update an AWS Network Firewall rule group to block the traffic.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88381-exam-aws-certified-security-specialty-topic-1-question-424-discussion/"
   },
   {
     "question": "A company is using AWS Systems Manager Session Manager to manage Amazon EC2 instances. A user is unable to connect to a new EC2 instance that runs Amazon Linux 2 in a private subnet in a newly created VPC. The user confirms that the new EC2 instance has the correct IAM instance profile attached. What is the MOST likely root cause of the user’s inability to connect? A. The EC2 key pair on the instance is mismatched with the user’s key. B. The EC2 instance security group is missing SSH port 22 for inbound traffic. C. The EC2 instance is in a private VPC and is missing the ssmmessages endpoint. D. Amazon Linux 2 does not have Systems Manager Agent preinstalled.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88382-exam-aws-certified-security-specialty-topic-1-question-425-discussion/"
   },
   {
     "question": "A company recently adopted new compliance standards that require all user actions in AWS to be logged. The user actions must be logged for all accounts that belong to an organization in AWS Organizations. The company needs to set alarms that respond when specified actions occur. The alarms must forward alerts to an email distribution list. The alerts must occur in as close to real time as possible. Which solution will meet these requirements? A. Implement an AWS CloudTrail trail as an organizational trail. Configure the trail with Amazon CloudWatch Logs forwarding. In CloudWatch Logs, set a metric filter for any user action events that the company specifies. Create an Amazon CloudWatch alarm to provide alerts for occurrences within a reported period and to publish messages to an Amazon Simple Notification Service (Amazon SNS) topic. B. Implement an AWS CloudTrail trail. Configure the trail with Amazon CloudWatch Logs forwarding. In CloudWatch Logs, set a metric filter for any user action events that the company specifies. Create an Amazon CloudWatch alarm to provide alerts for occurrences within a reported period and to send messages to an Amazon Simple Queue Service (Amazon SQS) queue. C. Implement an AWS CloudTrail trail as an organizational trail. Configure the trail to store logs in an Amazon S3 bucket. Configure an Amazon EC2 instance to mount the S3 bucket as a file system to ingest new log files that are pushed to the S3 bucket. Configure the EC2 instance also to publish a message to an Amazon Simple Notification Service (Amazon SNS) topic when one of the specified actions is found in the logs. D. Implement an AWS CloudTrail trail. Configure the trail to store logs in an Amazon S3 bucket. Each hour, create an AWS Glue Data Catalog that references the S3 bucket. Configure Amazon Athena to initiate queries against the Data Catalog to identify the specified actions in the logs.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88384-exam-aws-certified-security-specialty-topic-1-question-426-discussion/"
   },
   {
     "question": "A company is operating an AWS workload that consists of multiple applications that are deployed on Amazon EC2 instances. Recent changes to a security group caused connectivity issues for some application instances that use the security group. The company now needs all changes to security groups to initiate an alert to a specific company email address. Which solution will meet this requirement in the MOST operationally efficient manner? A. Implement AWS Config. Configure an AWS Config managed rule to detect changes to security groups. Configure a manual remediation action for noncompliant resources to forward evaluations to an Amazon Simple Notification Service (Amazon SNS) topic. B. Implement AWS Config. Configure an AWS Config managed rule to detect changes to security groups. Configure a manual remediation action for noncompliant resources to forward evaluations to an Amazon Simple Queue Service (Amazon SQS) queue. C. Implement AWS CloudTrail. Configure forwarding to Amazon CloudWatch Logs. Configure a CloudWatch Logs metric filter with a pattern match on all security group changes. Configure an Amazon CloudWatch alarm to publish messages to an Amazon Simple Notification Service (Amazon SNS) topic. D. Implement AWS CloudTrail. Configure forwarding to Amazon S3. Configure an AWS Glue crawler for use with Amazon Athena to query log contents for event patterns that indicate changes to security groups. Publish the query results to an Amazon Simple Queue Service (Amazon SQS) queue.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88386-exam-aws-certified-security-specialty-topic-1-question-427-discussion/"
   },
   {
     "question": "A security engineer is configuring a mechanism to send an alert when three or more failed sign-in attempts to the AWS Management Console occur during a 5-minute period. The security engineer creates a trail in AWS CloudTrail to assist in this work. Which solution will meet these requirements? A. In CloudTrail, turn on Insights events on the trail. Configure an alarm on the insight with eventName matching ConsoleLogin and errorMessage matching “Failed authentication”. Configure a threshold of 3 and a period of 5 minutes. B. Configure CloudTrail to send events to Amazon CloudWatch Logs. Create a metric filter for the relevant log group. Create a filter pattern with eventName matching ConsoleLogin and errorMessage matching “Failed authentication”. Create a CloudWatch alarm with a threshold of 3 and a period of 5 minutes. C. Create an Amazon Athena table from the CloudTrail events. Run a query for eventName matching ConsoleLogin and for errorMessage matching “Failed authentication”. Create a notification action from the query to send an Amazon Simple Notification Service (Amazon SNS) notification when the count equals 3 within a period of 5 minutes. D. In AWS Identity and Access Management Access Analyzer, create a new analyzer. Configure the analyzer to send an Amazon Simple Notification Service (Amazon SNS) notification when a failed sign-in event occurs 3 times for any IAM user within a period of 5 minutes.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88387-exam-aws-certified-security-specialty-topic-1-question-428-discussion/"
   },
   {
     "question": "A company wants to prevent public exposure of data that is stored in Amazon S3. Which combination of steps should a security engineer take to meet this requirement? (Choose two.) A. Turn on S3 Block Public Access. B. Enforce S3 bucket encryption by using server-side encryption with AWS KMS managed keys (SSE-KMS). C. Enforce S3 bucket encryption by using server-side encryption with Amazon S3 managed encryption keys (SSE-S3). D. Use S3 Storage Lens. E. Use Amazon Macie.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88138-exam-aws-certified-security-specialty-topic-1-question-429-discussion/"
   },
   {
     "question": "A company that builds document management systems recently performed a security review of its application on AWS. The review showed that uploads of documents through signed URLs into Amazon S3 could occur in the application without encryption in transit. A security engineer must implement a solution that prevents uploads that are not encrypted in transit. Which solution will meet this requirement? A. Ensure that all client implementations are using HTTPS to upload documents into the application. B. Configure the s3-bucket-ssl-requests-only managed rule in AWS Config. C. Add an S3 bucket policy that denies all S3 actions for condition “aws:secureTransport”: “false”. D. Add an S3 bucket ACL with a grantee of AllUsers, a permission of WRITE, and a condition of secureTransport.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88428-exam-aws-certified-security-specialty-topic-1-question-430-discussion/"
   },
   {
     "question": "A company is designing a multi-account structure for its development teams. The company is using AWS Organizations and AWS Single Sign-On (AWS SSO). The company must implement a solution so that the development teams can use only specific AWS Regions and so that each AWS account allows access to only specific AWS services. Which solution will meet these requirements with the LEAST operational overhead? A. Use AWS SSO to set up service-linked roles with IAM policy statements that include the Condition, Resource, and NotAction elements to allow access to only the Regions and services that are needed. B. Deactivate AWS Security Token Service (AWS STS) in Regions that the developers are not allowed to use. C. Create SCPs that include the Condition, Resource, and NotAction elements to allow access to only the Regions and services that are needed. D. For each AWS account, create tailored identity-based policies for AWS SSO. Use statements that include the Condition, Resource, and NotAction elements to allow access to only the Regions and services that are needed.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88434-exam-aws-certified-security-specialty-topic-1-question-431-discussion/"
   },
   {
     "question": "A developer has created an AWS Lambda function in a company’s development account. The Lambda function requires the use of an AWS Key Management Service (AWS KMS) customer managed key that exists in a security account that the company’s security team controls. The developer obtains the ARN of the KMS key from a previous Lambda function in the development account. The previous Lambda function had been working properly with the KMS key. When the developer uses the ARN and tests the new Lambda function, an error message states that access is denied to the KMS key in the security account. The developer tests the previous Lambda function that uses the same KMS key and discovers that the previous Lambda function still can encrypt data as expected. A security engineer must resolve the problem so that the new Lambda function in the development account can use the KMS key from the security account. Which combination of steps should the security engineer take to meet these requirements? (Choose two.) A. In the security account, configure an IAM role for the new Lambda function. Attach an IAM policy that allows access to the KMS key in the security account. B. In the development account, configure an IAM role for the new Lambda function. Attach a key policy that allows access to the KMS key in the security account. C. In the development account, configure an IAM role for the new Lambda function. Attach an IAM policy that allows access to the KMS key in the security account. D. Configure a key policy for the KMS key in the security account to allow access to the IAM role of the new Lambda function in the security account. E. Configure a key policy for the KMS key in the security account to allow access to the IAM role of the new Lambda function in the development account.",
     "options": {},
-    "most_voted": "E"
+    "most_voted": "E",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88488-exam-aws-certified-security-specialty-topic-1-question-432-discussion/"
   },
   {
     "question": "A company needs to restrict access to Amazon DynamoDB tables in the us-east1 Region for account 0123456789. All users must be denied permission to work with DynamoDB tables in us-east-1 unless the users access the tables through the following endpoint: vpce-11aa22bb. Which IAM statement will enforce this requirement? A. B. C. D.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88435-exam-aws-certified-security-specialty-topic-1-question-433-discussion/"
   },
   {
     "question": "A security engineer is attempting to assign a virtual multi-factor authentication (MFA) device to an IAM user whose current virtual MFA device is faulty. The security engineer receives an error message that indicates that the security engineer is not authorized to perform iam:DeleteVirtualMFADevice. The IAM role that the security engineer is using has the correct permissions to delete, list, and create a virtual MFA device. The IAM user also has permissions to delete their own virtual MFA device, but only if the IAM user is authenticated with MFA. What should the security engineer do to resolve this issue? A. Modify the policy for the IAM user to allow the IAM user to delete the virtual MFA device without using MFA authentication. B. Sign in as the AWS account root user. Modify the MFA device by using the IAM console to generate a new synchronization quick response (QR) code. C. Use the AWS CLI or AWS API to find the ARN of the virtual MFA device and to delete the device. D. Sign in as the AWS account root user. Delete the virtual MFA device by using the IAM console.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88008-exam-aws-certified-security-specialty-topic-1-question-434-discussion/"
   },
   {
     "question": "A company’s data is encrypted in an Amazon S3 bucket by an AWS Key Management Service (AWS KMS) customer managed key. The company has AWS Lambda functions that run in the same account as the S3 bucket. The Lambda functions need to access the data in the S3 bucket. A security engineer must ensure that each Lambda function has its own programmatic access control permissions to use the KMS key. What should the security engineer do to meet this requirement? A. Create Lambda IAM users for each Lambda function. Attach an IAM policy that includes specific access permissions to use the KMS key. B. Create a key grant for the Lambda service principal. Add or remove specific access permissions to use the KMS key. C. Create a Lambda execution role that provides specific access permissions to use the KMS key for each Lambda function. D. Configure each Lambda function to assume an IAM role that provides specific access permissions to use the AWS managed KMS key for Amazon S3.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88492-exam-aws-certified-security-specialty-topic-1-question-435-discussion/"
   },
   {
     "question": "A company allows users to download its mobile app onto their phones. The app is MQTT based and connects to AWS IoT Core to subscribe to specific client-related topics. Recently, the company discovered that some malicious attackers have been trying to get a Trojan horse onto legitimate mobile phones. The Trojan horse poses as the authentic application and uses a client ID with injected special characters to gain access to topics outside the client’s privilege scope. Which combination of actions should the company take to prevent this threat? (Choose two.) A. In the application, use an IoT thing name as the client ID to connect the device to AWS IoT Core. B. In the application, add a client ID check. Disconnect from the server if any special character is detected. C. Apply an AWS IoT Core policy that allows “AWSIoTWirelessDataAccess” with the principal set to “client/${iot:Connection.Thing.ThingName}”. D. Apply an AWS IoT Core policy to the device to allow “iot:Connect” with the resource set to “client/${iot:ClientId}”. E. Apply an AWS IoT Core policy to the device to allow “iot:Connect” with the resource set to “client/${iot:Connection.Thing.ThingName}”.",
     "options": {},
-    "most_voted": "E"
+    "most_voted": "E",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88440-exam-aws-certified-security-specialty-topic-1-question-436-discussion/"
   },
   {
     "question": "A company’s public Application Load Balancer (ALB) recently experienced a DDoS attack. To mitigate this issue. the company deployed Amazon CloudFront in front of the ALB so that users would not directly access the Amazon EC2 instances behind the ALB. The company discovers that some traffic is still coming directly into the ALB and is still being handled by the EC2 instances. Which combination of steps should the company take to ensure that the EC2 instances will receive traffic only from CloudFront? (Choose two.) A. Configure CloudFront to add a cache key policy to allow a custom HTTP header that CloudFront sends to the ALB. B. Configure CloudFront to add a custom: HTTP header to requests that CloudFront sends to the ALB. C. Configure the ALB to forward only requests that contain the custom HTTP header. D. Configure the ALB and CloudFront to use the X-Forwarded-For header to check client IP addresses. E. Configure the ALB and CloudFront to use the same X.509 certificate that is generated by AWS Certificate Manager (ACM).",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88447-exam-aws-certified-security-specialty-topic-1-question-437-discussion/"
   },
   {
     "question": "A company has two web applications that run on Amazon EC2 and Amazon S3. The applications failed an HTTP security audit, and users are reporting latency issues. The applications need to deliver web content at low latencies while improving security and privacy for users and content providers. The company must implement a solution that does not require changes to the application code. Which combination of actions should the company take to meet these requirements? (Choose two.) A. Deploy Amazon API Gateway. Cache the endpoint’s responses. B. Configure Amazon API Gateway with a request parameter-based AWS Lambda authorizer to add HTTP security headers on origin responses. C. Write a Lambda@Edge function to add HTTP security headers on origin responses. D. Configure Amazon CloudFront. Create a distribution for the EC2 and S3 origins. E. Implement an Application Load Balancer (ALB) to honor the connection header from the incoming client request after forwarding the response back to the client.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88499-exam-aws-certified-security-specialty-topic-1-question-438-discussion/"
   },
   {
     "question": "A company’s application runs on an Amazon EC2 instance and stores objects in an Amazon S3 bucket. The EC2 instance is using an instance profile that provides access to read and write objects in the S3 bucket. The S3 bucket contains objects and has not been configured for any encryption at rest. The company is adopting a new security policy that mandates encryption at rest for all S3 buckets, encryption at rest for all objects in S3 buckets, and key rotation once every year. What should a security engineer do to meet these requirements? A. Enable server-side encryption with Amazon S3 managed encryption keys (SSE-S3) for the S3 bucket. Configure annual automatic key rotation. Use an S3 Batch Operations job with the COPY command to change all the objects in the S3 bucket to use the SSE-S3 key. Configure the EC2 instance profile with permissions to use the SSE-S3 key. Configure S3 data events to encrypt an object during a write operation. B. Create a new AWS Key Management Service (AWS KMS) customer managed key. Configure annual automatic key rotation. Enable server-side encryption with AWS KMS keys (SSE-KMS) for the S3 bucket. Add a bucket policy to the S3 bucket to enforce SSE-KMS encryption. Configure the EC2 instance profile with permissions to use the customer managed key. C. Create a new AWS Key Management Service (AWS KMS) customer managed key. Configure annual automatic key rotation. Enable server-side encryption with AWS KMS keys (SSE-KMS) for the S3 bucket. Use an S3 Batch Operations job with the COPY command to change all the objects in the S3 bucket to use the customer managed key. Configure the EC2 instance profile with permissions to use the customer managed key. D. Enable server-side encryption with Amazon S3 managed encryption keys (SSE-S3) for the S3 bucket. Configure annual automatic key rotation. Configure the EC2 instance profile with permissions to use the SSE-S3 key. Use the AWS CLI to copy the S3 objects in place by specifying the SSE-S3 key as the encryption key. Configure S3 data events to encrypt an object during a write operation.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88451-exam-aws-certified-security-specialty-topic-1-question-439-discussion/"
   },
   {
     "question": "A company uses AWS Organizations. According to compliance requirements, the company’s applications that are hosted on Amazon EC2 instances must never use IAM credentials from Instance Metadata Service Version 1 (IMDSv1). What should a security engineer do to meet this requirement? A. Create a security group that denies access on HTTP to 169.254.169.254. Attach this security group to all EC2 instances. B. Deactivate all access to IMDSv1 through the instance metadata options when using the AWS CLI, AWS API, or AWS Management Console to launch an EC2 instance. C. Attach the following SCP to the root OU in AWS Organizations: D. Attach the following SCP to the root OU in AWS Organizations:",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88133-exam-aws-certified-security-specialty-topic-1-question-440-discussion/"
   },
   {
     "question": "A company needs to implement DNS Security Extensions (DNSSEC) for a specific subdomain. The subdomain is already registered with Amazon Route 53. A security engineer has enabled DNSSEC signing and has created a key-signing key (KSK). When the security engineer tries to test the configuration, the security engineer receives an error for a broken trust chain. What should the security engineer do to resolve this error? A. Replace the KSK with a zone-signing key (ZSK). B. Deactivate and then activate the KSK. C. Create a Delegation Signer (DS) record in the parent hosted zone. D. Create a Delegation Signer (DS) record in the subdomain.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88201-exam-aws-certified-security-specialty-topic-1-question-441-discussion/"
   },
   {
     "question": "A company is using Amazon Elastic Container Service (Amazon ECS) to run its container-based application on AWS. The company needs to ensure that the container images contain no severe vulnerabilities. The company also must ensure that only specific IAM roles and specific AWS accounts can access the container images. Which solution will meet these requirements with the LEAST management overhead? A. Pull images from the public container registry. Publish the images to Amazon Elastic Container Registry (Amazon ECR) repositories with scan on push configured in a centralized AWS account. Use a CI/CD pipeline to deploy the images to different AWS accounts. Use identity-based policies to restrict access to which IAM principals can access the images. B. Pull images from the public container registry. Publish the images to a private container registry that is hosted on Amazon EC2 instances in a centralized AWS account. Deploy host-based container scanning tools to EC2 instances that run Amazon ECS. Restrict access to the container images by using basic authentication over HTTPS. C. Pull images from the public container registry. Publish the images to Amazon Elastic Container Registry (Amazon ECR) repositories with scan on push configured in a centralized AWS account. Use a CI/CD pipeline to deploy the images to different AWS accounts. Use repository policies and identity-based policies to restrict access to which IAM principals and accounts can access the images. D. Pull images from the public container registry. Publish the images to AWS CodeArtifact repositories in a centralized AWS account. Use a CI/CD pipeline to deploy the images to different AWS accounts. Use repository policies and identity-based policies to restrict access to which IAM principals and accounts can access the images.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/87999-exam-aws-certified-security-specialty-topic-1-question-442-discussion/"
   },
   {
     "question": "A company uses Amazon EC2 Linux instances in the AWS Cloud. A member of the company’s security team recently received a report about common vulnerability identifiers on the instances. A security engineer needs to verify patching and perform remediation if the instances do not have the correct patches installed. The security engineer must determine which EC2 instances are at risk and must implement a solution to automatically update those instances with the applicable patches. What should the security engineer do to meet these requirements? A. Use AWS Systems Manager Patch Manager to view vulnerability identifiers for missing patches on the instances. Use Patch Manager also to automate the patching process. B. Use AWS Shield Advanced to view vulnerability identifiers for missing patches on the instances. Use AWS Systems Manager Patch Manager to automate the patching process. C. Use Amazon GuardDuty to view vulnerability identifiers for missing patches on the instances. Use Amazon Inspector to automate the patching process. D. Use Amazon Inspector to view vulnerability identifiers for missing patches on the instances. Use Amazon Inspector also to automate the patching process.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/89168-exam-aws-certified-security-specialty-topic-1-question-443-discussion/"
   },
   {
     "question": "A company has a single-page application (SPA) that is served by Amazon CloudFront. An Amazon S3 bucket is the origin of the CloudFront distribution. The company is using Amazon Cognito for authentication. An external security review reveals that unauthenticated users can download the application source code from the SPA in index.html and view internal details of the SPA. A security engineer needs to implement a solution to avoid exposing the source code to unauthenticated users. Which solution will meet these requirements? A. Split the login logic to a separate login.html page. Designate the new page as the landing page. Attach an AWS WAF web ACL to the CloudFront distribution to deny unauthenticated requests to index html. B. Change the authentication method in Amazon Cognito to use an AWS Lambda authorizer. Configure the Lambda authorizer to control authentication and disallow downloads if the user is not authenticated. C. Implement an Amazon Cognito hosted UI for the login. Add Lambda@Edge logic to the CloudFront distribution to either serve content or redirect to the login page. D. Create an origin access identity (OAI). Associate the OAI with the CloudFront distribution. Configure S3 bucket permissions for the OAI to allow access to authenticated users only.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/89798-exam-aws-certified-security-specialty-topic-1-question-444-discussion/"
   },
   {
     "question": "A company is migrating its Amazon EC2 based applications to use Instance Metadata Service Version 2 (IMDSv2). A security engineer needs to determine whether any of the EC2 instances are still using Instance Metadata Service Version 1 (IMDSv1). What should the security engineer do to confirm that the IMDSv1 endpoint is no longer being used? A. Configure logging on the Amazon CloudWatch agent for IMDSv1 as part of EC2 instance startup. Create a metric filter and a CloudWatch dashboard. Track the metric in the dashboard. B. Create an Amazon CloudWatch dashboard. Verify that the EC2:MetadataNoToken metric is zero across all EC2 instances. Monitor the dashboard. C. Create a security group that blocks access to HTTP for the IMDSv1 endpoint. Attach the security group to all EC2 instances. D. Configure user data scripts for all EC2 instances to send logging information to AWS CloudTrail when IMDSv1 is used. Create a metric filter and an Amazon CloudWatch dashboard. Track the metric in the dashboard.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/89172-exam-aws-certified-security-specialty-topic-1-question-445-discussion/"
   },
   {
     "question": "A company is using HTTPS for all its public endpoints. A third-party certificate authority (CA) issues the certificates. The company imports the certificates and attaches the certificates to an Elastic Load Balancer or an Amazon CloudFront distribution. The company also is using a third-party DNS hosting provider. The certificates are near expiration. The company wants to migrate to AWS Certificate Manager (ACM) with automatic renewal. When the company adds the CNAME record during DNS validation, the certificate status changes to Failed. What is the root cause of this issue? A. DNS validation requires the domain to be hosted on Amazon Route 53. B. Automatic renewal for domain validation requires the domain to be hosted on Amazon Route 53. C. The domain has Certification Authority Authorization (CAA) DNS records that allow only specific certificate authorities. D. DNS validation requires a TXT record instead of a CNAME record.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/89800-exam-aws-certified-security-specialty-topic-1-question-446-discussion/"
   },
   {
     "question": "A company is designing a solution to serve content from an Amazon CloudFront distribution that will have an Amazon S3 bucket as the origin. A security engineer needs to encrypt S3 data at rest with an AWS Key Management Service (KMS) customer managed key rather than with an S3 managed key. The solution must minimize operational overhead. Which combination of steps should the security engineer take to meet these requirements? (Choose three.) A. Create the S3 bucket. Configure server-side encryption with a customer managed KMS key. B. Create the S3 bucket. Configure server-side encryption with customer-provided encryption keys (SSE-C). C. Create the CloudFront distribution. Use the S3 bucket as the origin. Configure the distribution to use an origin access identity (OAI). D. Create the CloudFront distribution. Use the S3 bucket as the origin. Delete the origin access identity (OAI) configuration. E. Configure the CloudFront distribution cache to encrypt data at rest by using the customer managed KMS key. F. Create a Lambda@Edge function that runs for origin request events and reads from the S3 bucket by using the customer managed KMS key.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/89896-exam-aws-certified-security-specialty-topic-1-question-447-discussion/"
   },
   {
     "question": "A security engineer is attempting to push a Linux-based container image to an Amazon Elastic Container Registry (Amazon ECR) repository that is in the us-east-1 Region. The security engineer has retrieved an authentication token by using the aws ecr get-login-password AWS CLI command within the last 4 hours. The security engineer has confirmed that the correct permissions are in place to push the container image to the repository. When the security engineer tries to push the container image, the security engineer receives the following error: “no basic auth credentials”. What should the security engineer do to resolve this error? A. Obtain a new authorization token. B. Configure the AWS CLI to use us-east-1. C. Modify the aws-auth-cm.yaml file to include the IAM role for the security engineer. D. Activate AWS Security Token Service (AWS STS) in us-east-1.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/89803-exam-aws-certified-security-specialty-topic-1-question-448-discussion/"
   },
   {
     "question": "A company has a legacy application that runs on a single Amazon EC2 instance. A security audit shows that the application has been using an IAM access key within its code to access an Amazon S3 bucket that is named DOC-EXAMPLE-BUCKET1 in the same AWS account. This access key pair has the s3:GetObject permission to all objects in only this S3 bucket. The company takes the application offline because the application is not compliant with the company’s security policies for accessing other AWS resources from Amazon EC2. A security engineer validates that AWS CloudTrail is turned on in all AWS Regions. CloudTrail is sending logs to an S3 bucket that is named DOC-EXAMPLE-BUCKET2. This S3 bucket is in the same AWS account as DOC-EXAMPLE-BUCKET1. However, CloudTrail has not been configured to send logs to Amazon CloudWatch Logs. The company wants to know if any objects in DOC-EXAMPLE-BUCKET1 were accessed with the IAM access key in the past 60 days. If any objects were accessed, the company wants to know if any of the objects that are text files (.txt extension) contained personally identifiable information (PII). Which combination of steps should the security engineer take to gather this information? (Choose two.) A. Configure Amazon Macie to identify any objects in DOC-EXAMPLE-BUCKET1 that contain PII and that were available to the access key. B. Use Amazon CloudWatch Logs Insights to identify any objects in DOC-EXAMPLE-BUCKET1 that contain PII and that were available to the access key. C. Use Amazon OpenSearch Service (Amazon Elasticsearch Service) to query the CloudTrail logs in DOC-EXAMPLE-BUCKET2 for API calls that used the access key to access an object that contained PII. D. Use Amazon Athena to query the CloudTrail logs in DOC-EXAMPLE-BUCKET2 for any API calls that used the access key to access an object that contained PII. E. Use AWS Identity and Access Management Access Analyzer to identify any API calls that used the access key to access objects that contained PII in DOC-EXAMPLE-BUCKET1.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/89893-exam-aws-certified-security-specialty-topic-1-question-450-discussion/"
   },
   {
     "question": "An international company has established a new business entity in South Korea. The company also has established a new AWS account to contain the workload for the South Korean region. The company has set up the workload in the new account in the ap-northeast-2 Region. The workload consists of three Auto Scaling groups of Amazon EC2 instances. All workloads that operate in this Region must keep system logs and application logs for 7 years. A security engineer must implement a solution to ensure that no logging data is lost for each instance during scaling activities. The solution also must keep the logs for only the required period of 7 years. Which combination of steps should the security engineer take to meet these requirements? (Choose three.) A. Ensure that the Amazon CloudWatch agent is installed on all the EC2 instances that the Auto Scaling groups launch. Generate a CloudWatch agent configuration file to forward the required logs to Amazon CloudWatch Logs. B. Set the log retention for desired log groups to 7 years. C. Attach an IAM role to the launch configuration or launch template that the Auto Scaling groups use. Configure the role to provide the necessary permissions to forward logs to Amazon CloudWatch Logs. D. Attach an IAM role to the launch configuration or launch template that the Auto Scaling groups use. Configure the role to provide the necessary permissions to forward logs to Amazon S3. E. Ensure that a log forwarding application is installed on all the EC2 instances that the Auto Scaling groups launch. Configure the log forwarding application to periodically bundle the logs and forward the logs to Amazon S3. F. Configure an Amazon S3 Lifecycle policy on the target S3 bucket to expire objects after 7 years.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/89514-exam-aws-certified-security-specialty-topic-1-question-451-discussion/"
   },
   {
     "question": "A company is using Amazon Macie, AWS Firewall Manager, Amazon Inspector, and AWS Shield Advanced in its AWS account. The company wants to receive alerts if a DDoS attack occurs against the account. Which solution will meet this requirement? A. Use Macie to detect an active DDoS event. Create Amazon CloudWatch alarms that respond to Macie findings. B. Use Amazon Inspector to review resources and to invoke Amazon CloudWatch alarms for any resources that are vulnerable to DDoS attacks. C. Create an Amazon CloudWatch alarm that monitors Firewall Manager metrics for an active DDoS event. D. Create an Amazon CloudWatch alarm that monitors Shield Advanced metrics for an active DDoS event.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/89223-exam-aws-certified-security-specialty-topic-1-question-452-discussion/"
   },
   {
     "question": "A company accidentally deleted the private key for an Amazon Elastic Block Store (Amazon EBS)-backed Amazon EC2 instance. A security engineer needs to regain access to the instance. Which combination of steps will meet this requirement? (Choose two.) A. Stop the instance. Detach the root volume. Generate a new key pair. B. Keep the instance running. Detach the root volume. Generate a new key pair. C. When the volume is detached from the original instance, attach the volume to another instance as a data volume. Modify the authorized_keys file with a new public key. Move the volume back to the original instance. Start the instance. D. When the volume is detached from the original instance, attach the volume to another instance as a data volume. Modify the authorized_keys file with a new private key. Move the volume back to the original instance. Start the instance. E. When the volume is detached from the original instance, attach the volume to another instance as a data volume. Modify the authorized_keys file with a new public key. Move the volume back to the original instance that is running.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/89226-exam-aws-certified-security-specialty-topic-1-question-453-discussion/"
   },
   {
     "question": "A security engineer needs to configure an Amazon S3 bucket policy to restrict access to an S3 bucket that is named DOC-EXAMPLE-BUCKET. The policy must allow access to only DOC-EXAMPLE-BUCKET from only the following endpoint: vpce-1a2b3c4d. The policy must deny all access to DOC-EXAMPLE-BUCKET if the specified endpoint is not used. Which bucket policy statement meets these requirements? A. B. C. D.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/89227-exam-aws-certified-security-specialty-topic-1-question-454-discussion/"
   },
   {
     "question": "A security engineer is working for a parent company that provides hosting and services to client companies. The parent company maintains an organization in AWS Organizations for all client company accounts. The parent company adds any new accounts to the organization when the new accounts are created. The parent company currently uses IAM users to administer the client company accounts. As more client accounts are added, the administration of the IAM accounts takes more time. The security engineer must design a solution to reduce the amount of time that the parent company spends on administration and access provisioning for client accounts. Which combination of steps should the security engineer take to meet these requirements? (Choose two.) A. Provision an external identity provider (IdP) for the parent company. Implement AWS Single Sign-On (AWS SSO) with the IdP as the identity source for AWS SSO. B. Provision an external identity provider (IdP) for each client company. Implement AWS Single Sign-On (AWS SSO) with the IdPs as the identity source for AWS SSO. C. Provision an external identity provider (IdP) for the parent company. Implement AWS Single Sign-On (AWS SSO) with employee IAM roles as the identity source for AWS SSO. D. In the AWS Single Sign-On console, select the users who require access to client accounts. Assign these users to the accounts. E. In the IAM console, select the users who require access to client accounts. Assign these users to the accounts.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/89743-exam-aws-certified-security-specialty-topic-1-question-455-discussion/"
   },
   {
     "question": "A security team has received an alert from Amazon GuardDuty that AWS CloudTrail logging has been disabled. The security team’s account has AWS Config, Amazon Inspector, Amazon Detective, and AWS Security Hub enabled. The security team wants to identify who disabled CloudTrail and what actions were performed while CloudTrail was disabled. What should the security team do to obtain this information? A. Use AWS Config to search for the CLOUD_TRAIL_ENABLED event. Use the configuration recorder to find all activity that occurred when CloudTrail was disabled. B. Use Amazon Inspector to find the details of the CloudTrailLoggingDisabled event from GuardDuly, including the user name and all activity that occurred when CloudTrail was disabled. C. Use Detective to find the details of the CloudTrailLoggingDisabled event from GuardDuty, including the user name and all activity that occurred when CloudTrail was disabled. D. Use GuardDuty to find which user generated the CloudTrailLoggingDisabled event. Use Security Hub to find the trace of activity related to the event.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/89390-exam-aws-certified-security-specialty-topic-1-question-456-discussion/"
   },
   {
     "question": "A company has a requirement that none of its Amazon RDS resources can be publicly accessible. A security engineer needs to set up monitoring for this requirement and must receive a near-real-time notification if any RDS resource is noncompliant. Which combination of steps should the security engineer take to meet these requirements? (Choose three.) A. Configure RDS event notifications on each RDS resource. Target an AWS Lambda function that notifies AWS Config of a change to the RDS public access setting B. Configure the rds-instance-public-access-check AWS Config managed rule to monitor the RDS resources. C. Configure the Amazon EventBridge (Amazon CloudWatch Events) rule to target an Amazon Simple Notification Service (Amazon SNS) topic to provide a notification to the security engineer. D. Configure RDS event notifications to post events to an Amazon Simple Queue Service (Amazon SQS) queue. Subscribe the SQS queue to an Amazon Simple Notification Service (Amazon SNS) topic to provide a notification to the security engineer. E. Configure an Amazon EventBridge (Amazon CloudWatch Events) rule that is invoked by a compliance change event from the rds-instance-public-access-check rule. F. Configure an Amazon EventBridge (Amazon CloudWatch Events) rule that is invoked when the AWS Lambda function notifies AWS Config of an RDS event change.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/89229-exam-aws-certified-security-specialty-topic-1-question-457-discussion/"
   },
   {
     "question": "A company sends Amazon RDS snapshots to two accounts as part of its disaster recovery (DR) plan. The snapshots must be encrypted. However, each account needs to be able to decrypt the snapshots in case of a DR event. Which solution will meet these requirements? A. Use the default AWS Key Management Service (AWS KMS) key to generate the snapshots. Create an AWS Lambda function that copies the KMS encryption key to the two accounts. B. Use an AWS Key Management Service (AWS KMS) customer managed key to generate the snapshots. Create an AWS Lambda function that imports the KMS key in the two accounts. C. Use the default AWS Key Management Service (AWS KMS) key to generate the snapshots. Share the KMS key with the two accounts by using an IAM principal that has the proper KMS permissions in each account. D. Use an AWS Key Management Service (AWS KMS) customer managed key to generate the snapshots. Share the KMS key with the two accounts by using an IAM principal that has the proper KMS permissions in each account.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/89166-exam-aws-certified-security-specialty-topic-1-question-459-discussion/"
   },
   {
     "question": "A company plans to use AWS CodeDeploy to deploy code to multiple Amazon EC2 instances in a VPC at the same time. The company needs to allow the CodeDeploy service to communicate with the instances in the VPC without going through the public internet for CodeDeploy API operations. What should a security engineer do to meet this requirement? A. Use a NAT gateway in the VPC. B. Use an interface VPC endpoint for CodeDeploy API operations. C. Use a gateway VPC endpoint for CodeDeploy API operations. D. Use a VPN connection to the VPC.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/89164-exam-aws-certified-security-specialty-topic-1-question-460-discussion/"
   },
   {
     "question": "A company released a new software-as-a-service (SaaS) application that is receiving significant adoption by end users. The rds-storage-encrypted AWS Config managed rule generates an alert that notifies the company’s security team about a resource that is not compliant. The noncompliant resource is an Amazon RDS for MySQL database that was deployed as part of the newly released application. How can the security team resolve the noncompliance with the LEAST disruption of application availability for the end users? A. Use AWS Database Migration Service (AWS DMS) with full load and change data capture (CDC) between the noncompliant database and a new database with storage encrypted. When full load is finished, cut over any application endpoints to the new encrypted database. B. Create a snapshot of the noncompliant DB instance. Make a copy of the snapshot in the same AWS Region with encryption configured. Restore the snapshot as a new DB instance. Cut over any application endpoints to the newly restored database. C. Deploy a patch to the application to stop writing to the noncompliant database. Enable storage encryption by using the AWS CLI. Patch the application again to restore writing to the database. D. Add a read replica to the noncompliant DB instance. Enable storage encryption on the read replica. When the read replica is available, cut over from the writer DB instance to the read replica. Delete the unencrypted DB instance after the cutover.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/89232-exam-aws-certified-security-specialty-topic-1-question-461-discussion/"
   },
   {
     "question": "A company’s security engineer must record when specific AWS Lambda functions are invoked. The logs must include the AWS principal that invoked the function. External sources and the company’s developers deliver the Lambda function code by using a variety of languages such as Python, Node.js, and Golang. The security engineer has created an AWS CloudTrail trail with default configuration for the AWS account. Which solution will meet these requirements with the LEAST operational overhead? A. Update the Lambda function code to extract the AWS principal from the Lambda context and to write a log entry when the function to be monitored is invoked. B. Use Amazon EventBridge (Amazon CloudWatch Events) to configure a rule and custom pattern for lambda:invoke events with a filter on the functions to monitor. Invoke another Lambda function to write the EventBridge (CloudWatch Events) data to Amazon CloudWatch Logs. C. Modify the existing CloudTrail trail. Configure the existing CloudTrail trail to monitor Lambda functions as data events. D. Create a Lambda layer that provides CloudTrail with a log event that includes the Lambda context when the function is invoked. Attach this layer to all Lambda functions that must be monitored.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/89233-exam-aws-certified-security-specialty-topic-1-question-462-discussion/"
   },
   {
     "question": "A company wants to use AWS Systems Manager Patch Manager to patch Amazon EC2 instances that run Amazon Linux 2. The EC2 instances are running in a single AWS account. No internet connectivity is allowed from any EC2 instances in the account. A security engineer has configured the relevant settings in Patch Manager. The security engineer now needs to ensure that the EC2 instances can connect to the Systems Manager endpoint. Which combination of steps must the security engineer take to meet these requirements? (Choose three.) A. Create a gateway VPC endpoint for com.amazonaws.[region].s3. B. Create VPC endpoints for com.amazonaws.[region].ec2messages and com.amazonaws.[region].ssm. C. Create a NAT gateway. D. Update the route tables to route Systems Manager traffic through the NAT gateway. E. Update the route tables with a route to the gateway VPC endpoint. F. Update the route tables to route the update traffic through the NAT gateway.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/89158-exam-aws-certified-security-specialty-topic-1-question-463-discussion/"
   },
   {
     "question": "A company hosts business-critical applications on Amazon EC2 instances in a VPC. The VPC uses default DHCP options sets. A security engineer needs to log all DNS queries that internal resources make in the VPC. The security engineer also must create a list of the most common DNS queries over time. Which solution will meet these requirements? A. Install the Amazon CloudWatch agent on each EC2 instance in the VPC. Use the CloudWatch agent to stream the DNS query logs to an Amazon CloudWatch Logs log group. Use CloudWatch metric filters to automatically generate metrics that list the most common DNS queries. B. Install a BIND DNS server in the VPC. Create a bash script to list the DNS request number of common DNS queries from the BIND logs. C. Create VPC flow logs for all subnets in the VPStream the flow logs to an Amazon CloudWatch Logs log group. Use CloudWatch Logs Insights to list the most common DNS queries for the log group in a custom dashboard. D. Configure Amazon Route 53 Resolver query logging. Add an Amazon CloudWatch Logs log group as the destination. Use Amazon CloudWatch Contributor Insights to analyze the data and create time series that display the most common DNS queries.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/89156-exam-aws-certified-security-specialty-topic-1-question-464-discussion/"
   },
   {
     "question": "A company uses Amazon Route 53 to create a public DNS zone for the domain example.com in Account A. The company creates another public DNS zone for the subdomain dev.example.com in Account B. A security engineer creates a wildcard certificate (*.dev.example.com) with DNS validation by using AWS Certificate Manager (ACM). The security engineer validates that the corresponding CNAME records have been created in the zone for dev.example.com in Account B. After all these operations are completed, the certificate status is still pending validation. What should the security engineer do to resolve this issue? A. Purchase a valid wildcard certificate authority (CA) certificate that supports managed renewal. Import this certificate into ACM in Account B. B. Add NS records for the subdomain dev.example.com to the Route 53 parent zone example.com in Account A. C. Use AWS Certificate Manager Private Certificate Authority to create a subordinate certificate authority (CA). Use ACM to generate a private certificate that supports managed renewal. D. Resend the email message that requests ownership validation of dev.example.com.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/97648-exam-aws-certified-security-specialty-topic-1-question-465-discussion/"
   },
   {
     "question": "A company is implementing new compliance requirements to meet customer needs. According to the new requirements, the company must not use any Amazon RDS DB instances or DB clusters that lack encryption of the underlying storage. The company needs a solution that will generate an email alert when an unencrypted DB instance or DB cluster is created. The solution also must terminate the unencrypted DB instance or DB cluster. Which solution will meet these requirements in the MOST operationally efficient manner? A. Create an AWS Config managed rule to detect unencrypted RDS storage. Configure an automatic remediation action to publish messages to an Amazon Simple Notification Service (Amazon SNS) topic that includes an AWS Lambda function and an email delivery target as subscribers. Configure the Lambda function to delete the unencrypted resource. B. Create an AWS Config managed rule to detect unencrypted RDS storage. Configure a manual remediation action to invoke an AWS Lambda function. Configure the Lambda function to publish messages to an Amazon Simple Notification Service (Amazon SNS) topic and to delete the unencrypted resource. C. Create an Amazon EventBridge rule that evaluates RDS event patterns and is initiated by the creation of DB instances or DB clusters. Configure the rule to publish messages to an Amazon Simple Notification Service (Amazon SNS) topic that includes an AWS Lambda function and an email delivery target as subscribers. Configure the Lambda function to delete the unencrypted resource. D. Create an Amazon EventBridge rule that evaluates RDS event patterns and is initiated by the creation of DB instances or DB clusters. Configure the rule to invoke an AWS Lambda function. Configure the Lambda function to publish messages to an Amazon Simple Notification Service (Amazon SNS) topic and to delete the unencrypted resource.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/98595-exam-aws-certified-security-specialty-topic-1-question-466-discussion/"
   },
   {
     "question": "A security engineer for a company wants to maintain all IAM users and roles according to the principle of least privilege. The security engineer plans to audit the IAM permissions once every 365 days. The security engineer must view the permissions that each IAM identity used in the last 365 days and must remove any unused permissions. Which solution will meet these requirements? A. Use AWS CloudTrail logs to review IAM identity actions and to remove unused permissions. B. Use AWS Config to review configuration changes by each IAM identity and to remove unused permissions. C. Use AWS Identity and Access Management Access Analyzer to review last accessed information and to remove unused permissions. D. Use AWS Trusted Advisor to check the IAM identities that have elevated permissions and to remove unused permissions.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/98801-exam-aws-certified-security-specialty-topic-1-question-467-discussion/"
   },
   {
     "question": "A company has an AWS Key Management Service (AWS KMS) customer managed key with imported key material. Company policy requires all encryption keys to be rotated every year. What should a security engineer do to meet this requirement for this customer managed key? A. Enable automatic key rotation annually for the existing customer managed key. B. Use the AWS CLI to create an AWS Lambda function to rotate the existing customer managed key annually. C. Import new key material to the existing customer managed key. Manually rotate the key. D. Create a new customer managed key. Import new key material to the new key. Point the key alias to the new key.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110540-exam-aws-certified-security-specialty-topic-1-question-468-discussion/"
   },
   {
     "question": "A company uses AWS Organizations to manage 20 AWS accounts. The company has a new requirement to enforce IAM access key rotation every 90 days. Currently, the company uses the access keys to connect to Amazon EC2 instances. The company uses the organization's management account to manage the IAM users of all the accounts. A security administrator needs to develop a solution for the key rotation. Which solution will meet these requirements? A. Add an automatic remediation option to an AWS Config rule for access key rotation. Create an AWS Systems Manager Automation runbook. Use AWS CloudFormation StackSets to deploy the runbook. Activate the AWS Config rule. Link the runbook as the automatic remediation step. B. Add an automatic remediation option to an AWS Config rule for access key rotation. Create an AWS Systems Manager Automation runbook. Use AWS CloudFormation change sets to deploy the runbook. Activate the AWS Config rule. Link the runbook as the automatic remediation step. C. Add an automatic remediation option to an AWS Systems Manager rule for access key rotation. Create a Systems Manager Automation runbook. Use AWS CloudFormation StackSets to deploy the runbook. Activate the Systems Manager rule. Link the runbook as the automatic remediation step. D. Add an automatic remediation option to an AWS Systems Manager rule for access key rotation. Create a Systems Manager Automation runbook. Use AWS CloudFormation change sets to deploy the runbook. Invoke an AWS Lambda function to link the runbook as the automatic remediation step.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110873-exam-aws-certified-security-specialty-topic-1-question-469-discussion/"
   },
   {
     "question": "A company has a large number of Amazon S3 buckets and a large number of objects in each S3 bucket. The company's security team wants to analyze the access patterns for the objects and buckets. These patterns include the most frequently accessed buckets and objects, the largest 100 objects downloaded, and the objects with the longest download time from public IP addresses. The security team wants to view this information in a dashboard that is based on predetermined simple SQL queries. Which combination of AWS services and features should a security engineer use to provide and display the information to the security team? (Choose three.) A. Amazon CloudWatch Logs Insights B. Amazon S3 server access logs C. Amazon CloudWatch Logs D. Amazon GuardDuty E. Amazon QuickSight F. Amazon Athena",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110719-exam-aws-certified-security-specialty-topic-1-question-470-discussion/"
   },
   {
     "question": "A company in France uses Amazon Cognito with the Cognito Hosted UI as an identity broker for sign-in and sign-up processes. The company is marketing an application and expects that all the application's users will come from France. When the company launches the application, the company's security team observes fraudulent sign-ups for the application. Most of the fraudulent registrations are from users outside of France. The security team needs a solution to perform custom validation at sign-up. Based on the results of the validation, the solution must accept or deny the registration request. Which combination of steps will meet these requirements? (Choose two.) A. Create a pre sign-up AWS Lambda trigger. Associate the Amazon Cognito function with the Amazon Cognito user pool. B. Use a geographic match rule statement to configure an AWS WAF web ACL. Associate the web ACL with the Amazon Cognito user pool. C. Configure an app client for the application's Amazon Cognito user pool. Use the app client ID to validate the requests in the hosted UI. D. Update the application's Amazon Cognito user pool to configure a geographic restriction setting. E. Use Amazon Cognito to configure a social identity provider (IdP) to validate the requests on the hosted UI.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110874-exam-aws-certified-security-specialty-topic-1-question-471-discussion/"
   },
   {
     "question": "A company wants to store all objects that contain sensitive data in an Amazon S3 bucket. The company will use server-side encryption to encrypt the S3 bucket. The company’s operations team manages access to the company's S3 buckets. The company's security team manages access to encryption keys. The company wants to separate the duties of the two teams to ensure that configuration errors by only one of these teams will not compromise the data by granting unauthorized access to plaintext data. Which solution will meet this requirement? A. Ensure that the operations team configures default bucket encryption on the S3 bucket to use server-side encryption with Amazon S3 managed encryption keys (SSE-S3). Ensure that the security team creates an IAM policy that controls access to use the encryption keys. B. Ensure that the operations team creates a bucket policy that requires requests to use server-side encryption with AWS KMS keys (SSE-KMS) that are customer managed. Ensure that the security team creates a key policy that controls access to the encryption keys. C. Ensure that the operations team creates a bucket policy that requires requests to use server-side encryption with Amazon S3 managed keys (SSE-S3). Ensure that the security team creates an IAM policy that controls access to the encryption keys. D. Ensure that the operations team creates a bucket policy that requires requests to use server-side encryption with customer-provided encryption keys (SSE-C). Ensure that the security team stores the customer-provided keys in AWS Key Management Service (AWS KMS). Ensure that the security team creates a key policy that controls access to the encryption keys.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110875-exam-aws-certified-security-specialty-topic-1-question-472-discussion/"
   },
   {
     "question": "A company uses AWS Organizations to manage several AWs accounts. The company processes a large volume of sensitive data. The company uses a serverless approach to microservices. The company stores all the data in either Amazon S3 or Amazon DynamoDB. The company reads the data by using either AWS Lambda functions or container-based services that the company hosts on Amazon Elastic Kubernetes Service (Amazon EKS) on AWS Fargate. The company must implement a solution to encrypt all the data at rest and enforce least privilege data access controls. The company creates an AWS Key Management Service (AWS KMS) customer managed key. What should the company do next to meet these requirements? A. Create a key policy that allows the kms:Decrypt action only for Amazon S3 and DynamoDB. Create an SCP that denies the creation of S3 buckets and DynamoDB tables that are not encrypted with the key. B. Create an IAM policy that denies the kms:Decrypt action for the key. Create a Lambda function than runs on a schedule to attach the policy to any new roles. Create an AWS Config rule to send alerts for resources that are not encrypted with the key. C. Create a key policy that allows the kms:Decrypt action only for Amazon S3, DynamoDB, Lambda, and Amazon EKS. Create an SCP that denies the creation of S3 buckets and DynamoDB tables that are not encrypted with the key. D. Create a key policy that allows the kms:Decrypt action only for Amazon S3, DynamoDB, Lambda, and Amazon EKS. Create an AWS Config rule to send alerts for resources that are not encrypted with the key.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110876-exam-aws-certified-security-specialty-topic-1-question-473-discussion/"
   },
   {
     "question": "A company wants to protect its website from man-in-the-middle attacks by using Amazon CloudFront. Which solution will meet these requirements with the LEAST operational overhead? A. Use the SimpleCORS managed response headers policy. B. Use a Lambda@Edge function to add the Strict-Transport-Security response header. C. Use the SecurityHeadersPolicy managed response headers policy. D. Include the X-XSS-Protection header in a custom response headers policy.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110877-exam-aws-certified-security-specialty-topic-1-question-474-discussion/"
   },
   {
     "question": "A company has deployed workloads in multiple AWS accounts that are all within a single organization in AWS Organizations. The company is using Amazon CloudWatch Logs to implement a new logging solution. The company runs a workload on Amazon EC2 instances that are in an account within the organization. The company has installed the CloudWatch agent on each workload instance and has configured the agent identically on each instance. The configuration specifies that application logs will be forwarded to CloudWatch Logs. The workload VPC has both public and private subnet tiers. The EC2 instances that are in the public subnets have the frontend-instance-role IAM role attached. The EC2 instances that are in the private subnets have the backend-instance-role IAM role attached. The workload uses VPC endpoints to communicate with various AWS services. Recently, log records from instances that use the frontend-instance-role role stopped appearing in CloudWatch Logs. CloudWatch Logs still receives log files from instances that use the backend-instance-role role. Which reason explains why the EC2 instances that use the frontend-instance-role stopped sending logs to CloudWatch Logs? A. An inline IAM policy that is attached to the frontend-instance-role IAM role has been modified. The logs:PutLogEvents allow action has been removed. B. An SCP that includes a logs:PutLogEvents deny statement has been applied to the AWS account. C. A CloudWatch monitoring VPC endpoint policy has been updated. A deny statement has been added. D. A customer managed IAM policy that is attached to the frontend-instance-role and backend-instance-role IAM roles has been modified. The logs:PutLogEvents allow action has been removed.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110889-exam-aws-certified-security-specialty-topic-1-question-476-discussion/"
   },
   {
     "question": "A company hosts a web-based application that captures and stores sensitive data in an Amazon DynamoDB table. The company needs to implement a solution that provides end-to-end data protection and the ability to detect unauthorized data changes. Which solution will meet these requirements? A. Use an AWS Key Management Service (AWS KMS) customer managed key. Encrypt the data at rest. B. Use AWS Private Certificate Authority. Encrypt the data in transit. C. Use the DynamoDB Encryption Client. Use client-side encryption. Sign the table items. D. Use the AWS Encryption SDK. Use client-side encryption. Sign the table items.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110890-exam-aws-certified-security-specialty-topic-1-question-477-discussion/"
   },
   {
     "question": "An Amazon EC2 Auto Scaling group launches Amazon Linux EC2 instances and installs the Amazon CloudWatch agent to publish logs to Amazon CloudWatch Logs. The EC2 instances launch with an IAM role that has an IAM policy attached. The policy provides access to publish custom metrics to CloudWatch. The EC2 instances run in a private subnet inside a VPC. The VPC provides access to the internet for private subnets through a NAT gateway. A security engineer notices that no logs are being published to CloudWatch Logs for the EC2 instances that the Auto Scaling group launches. The security engineer validates that the CloudWatch Logs agent is running and is configured properly on the EC2 instances. In addition, the security engineer validates that network communications are working properly to AWS services. What can the security engineer do to ensure that the logs are published to CloudWatch Logs? A. Configure the IAM policy in use by the IAM role to have access to the required cloudwatch: API actions that will publish logs. B. Adjust the Amazon EC2 Auto Scaling service-linked role to have permissions to write to CloudWatch Logs. C. Configure the IAM policy in use by the IAM role to have access to the required AWS logs: API actions that will publish logs. D. Add an interface VPC endpoint to provide a route to CloudWatch Logs.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110891-exam-aws-certified-security-specialty-topic-1-question-478-discussion/"
   },
   {
     "question": "A company uses AWS Key Management Service (AWS KMS). During an attempt to attach an encrypted Amazon Elastic Block Store (Amazon EBS) volume to an Amazon EC2 instance, the attachment fails. The company discovers that a customer managed key has become unusable because the key material for the key was deleted. The company needs the data that is on the EBS volume. A security engineer must recommend a solution to decrypt the EBS volume's encrypted data key. The solution must also attach the volume to the EC2 instance. Which solution will meet these requirements? A. Import new key material into the key. Attach the EBS volume. B. Restore the EBS volume from a snapshot that was taken before the deletion of the key material. C. Reimport the same key material that originally was imported into the key. Attach the EBS volume. D. Create a new key. Import new key material. Attach the EBS volume.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110892-exam-aws-certified-security-specialty-topic-1-question-479-discussion/"
   },
   {
     "question": "A company is using AWS Organizations with all features enabled. The company has an AWS management account under an organization's root and a small number of AWS accounts under a child OU. The company expects to grow by more than 1,000 AWS accounts in the next year. The company wants to enforce a policy that disallows any configuration changes to AWS Config settings in all AWS Organizations member accounts automatically when the company creates member accounts. The company will enforce this policy on all existing accounts and on any future AWS accounts that the company creates. The company also wants a centralized view of the compliance status of all accounts. Which solution will meet these requirements? A. Configure AWS Config with trusted access in the Organizations management account. B. Configure AWS Control Tower to extend governance to the organization. Enroll Organizations member accounts. C. Use AWS Config to review the enforcement compliance of each AWS account. D. Create an SCP that denies access to all AWS Config API actions. Apply the SCP to the organization's root.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110747-exam-aws-certified-security-specialty-topic-1-question-480-discussion/"
   },
   {
     "question": "A company's application uses Amazon DynamoDB to store data. The company's security policy requires all data to be encrypted at rest. The security policy also requires the company to use an on-premises hardware security module (HSM) to generate and manage the company's encryption keys. A security engineer uses the on-premises HSM to generate an encryption key. What should the security engineer do next to meet these requirements? A. Generate a new AWS Key Management Service (AWS KMS) customer managed key. Import the new key material. Grant DynamoDB access to use the key. Create a new DynamoDB table, and select the new key as the encryption key. Import the data into DynamoDB. B. Generate a new AWS Key Management Service (AWS KMS) customer managed key. Import the new key material. Create a new DynamoDB table, and select the new key as the encryption key. Disable the KMS key after table creation. Import the data into DynamoDB. C. Generate a new AWS Key Management Service (AWS KMS) AWS managed key. Import the new key material. Grant DynamoDB access to use the key. Create a new DynamoDB table, and select the new key as the encryption key. Import the data into DynamoDB. D. Generate a new AWS Key Management Service (AWS KMS) AWS managed key. Import the new key material. Use the AWS SDK integration with AWS KMS to encrypt the data locally by using the new KMS key. Create a new DynamoDB table, and select the new key as the encryption key. Disable the KMS key after table creation. Import the data into DynamoDB.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110897-exam-aws-certified-security-specialty-topic-1-question-481-discussion/"
   },
   {
     "question": "A systems engineer must design and troubleshoot AWS services for a new project. The project deploys applications onto two Amazon EC2 instances that are named EC2A and EC2B. Both instances need to encrypt dozens of files by using an AWS Key Management Service (AWS KMS) customer managed key. The key has the following key policy: EC2RoleA is the role that EC2A uses. This role does not have any IAM policy that is related to AWS KMS. EC2RoleB is the role that EC2B uses. This role has the following IAM policy: Both IAM roles are within the same AWS account that contains the customer managed key. What will happen when EC2Aand EC2B attempt to use the customer managed key? A. Both EC2A and EC2B can use the customer managed key properly for encryption. B. Neither EC2A nor EC2B will be able to use the customer managed key for encryption. C. EC2A cannot use the customer managed key for encryption. EC2B can use the customer managed key for encryption. D. EC2A can use the customer managed key for encryption. EC2B cannot use the customer managed key for encryption.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/111567-exam-aws-certified-security-specialty-topic-1-question-482-discussion/"
   },
   {
     "question": "A company wants to deploy a continuous security threat-detection service at scale to automatically analyze all the company’s member accounts in AWS Organizations within the ap-east-1 Region. The company’s organization includes a management account, a security account, and many member accounts. When the company creates a new member account, the threat-detection service should automatically analyze the new account so that the company can review any findings from the security account. Which solution uses AWS security best practices and meets these requirements with the LEAST effort? A. Activate Amazon GuardDuty in ap-east-1. Designate the security account as the GuardDuty delegated administrator by using the console. B. Activate Amazon GuardDuty in ap-east-1 with trusted access to AWS Organizations. Designate the management account as the GuardDuty organization administrator. C. Activate AWS Security Hub in ap-east-1. Designate the management account as the Security Hub delegated administrator by using the console. D. Activate AWS Control Tower in ap-east-1 with trusted access to AWS Organizations. Designate the security account as the organization administrator.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110898-exam-aws-certified-security-specialty-topic-1-question-483-discussion/"
   },
   {
     "question": "A web application gives users the ability to log in, verify their membership’s validity, and browse artifacts that are stored in an Amazon S3 bucket. When a user attempts to download an object, the application must verify the permission to access the object and allow the user to download the object from a custom domain name such as example.com. What is the MOST secure way for a security engineer to implement this functionality? A. Configure read-only access to the object by using a bucket ACL. Remove the access after a set time has elapsed. B. Implement an IAM policy to give the user read access to the S3 bucket. C. Create an S3 presigned URL. Provide the S3 presigned URL to the user through the application. D. Create an Amazon CloudFront signed URL. Provide the CloudFront signed URL to the user through the application.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110899-exam-aws-certified-security-specialty-topic-1-question-484-discussion/"
   },
   {
     "question": "A company wants to implement host-based security for Amazon EC2 instances and containers in Amazon Elastic Container Registry (Amazon ECR). The company has deployed AWS Systems Manager Agent (SSM Agent) on the EC2 instances. All the company's AWS accounts are in one organization in AWS Organizations. The company will analyze the workloads for software vulnerabilities and unintended network exposure. The company will push any findings to AWS Security Hub, which the company has configured for the organization. The company must deploy the solution to all member accounts, including new accounts, automatically. When new workloads come online, the solution must scan the workloads. Which solution will meet these requirements? A. Use SCPs to configure scanning of EC2 instances and ECR containers for all accounts in the organization. B. Configure a delegated administrator for Amazon GuardDuty for the organization. Create an Amazon EventBridge rule to initiate analysis of ECR containers. C. Configure a delegated administrator for Amazon Inspector for the organization. Configure automatic scanning for new member accounts. D. Configure a delegated administrator for Amazon Inspector for the organization. Create an AWS Config rule to initiate analysis of ECR containers.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110834-exam-aws-certified-security-specialty-topic-1-question-485-discussion/"
   },
   {
     "question": "A company's security administrator receives an AWS Abuse notification that an IAM user's access key might be compromised. A legacy application uses the IAM user. The security administrator must remediate the potential compromise with the least possible downtime to the application. Which solution will meet these requirements? A. Delete the IAM user's access key Immediately. Create a new access key to update in the legacy application. B. Create a new access key for the IAM user. Update the latest application version to use the new access key. Deactivate the compromised access key. C. Attach an IAM policy to revoke all sessions from before the time of the AWS Abuse notification. D. Update the legacy application to use an IAM role that has the same permissions as the IAM user.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110901-exam-aws-certified-security-specialty-topic-1-question-486-discussion/"
   },
   {
     "question": "A company has an encrypted Amazon Aurora DB cluster in the us-east-1 Region. The DB cluster is encrypted with an AWS Key Management Service (AWS KMS) customer managed key. To meet compliance requirements, the company needs to copy a DB snapshot to the us-west-1 Region. However, when the company tries to copy the snapshot to us-west-1, the company cannot access the key that was used to encrypt the original database. What should the company do to set up the snapshot in us-west-1 with proper encryption? A. Use AWS Secrets Manager to store the customer managed key in us-west-1 as a secret. Use this secret to encrypt the snapshot in us-west-1. B. Create a new customer managed key in us-west-1. Use this new key to encrypt the snapshot in us-west-1. C. Create an IAM policy that allows access to the customer managed key in us-east-1. Specify arn:aws:kms:us-west-1as the principal. D. Create an IAM policy that allows access to the customer managed key in us-east-1. Specify arn:aws:rds:us-west-1 :* as the principal.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110905-exam-aws-certified-security-specialty-topic-1-question-487-discussion/"
   },
   {
     "question": "A company's application uses standard tier secure string parameters from AWS Systems Manager Parameter Store. The application is receiving error messages when the company tries to update a parameter. The parameter uses an AWS Key Management Service (AWS KMS) customer managed key for encryption and decryption. What are the reasons for the error messages? (Choose two.) A. The application does not have the kms:Encrypt permission for the customer managed key. B. The customer managed key is already being used to encrypt another secure string parameter. C. Standard tier secure string parameters cannot use a customer managed key for encryption. D. The customer managed key that is specified in the application has its key state set to Disabled. E. The customer managed key that is specified in the application is using a key alias instead of a key ID.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110909-exam-aws-certified-security-specialty-topic-1-question-488-discussion/"
   },
   {
     "question": "A company has an application on Amazon EC2 instances that store confidential customer data. The company must restrict access to customer data. A security engineer requires secure access to the instances that host the application. According to company policy, users must not open any inbound ports, maintain bastion hosts, or manage SSH keys for the EC2 instances. The security engineer wants to monitor, store, and access all session activity logs. The logs must be encrypted. Which solution will meet these requirements? A. Use AWS Control Tower to connect to the EC2 instances. Configure Amazon CloudWatch logging for the sessions. Select the upload session logs option and allow only encrypted CloudWatch Logs log groups. B. Use AWS Security Hub to connect to the EC2 instances. Configure Amazon CloudWatch logging for the sessions. Select the upload session logs option and allow only encrypted CloudWatch Logs log groups. C. Use AWS Systems Manager Session Manager to connect to the EC2 instances. Configure Amazon CloudWatch monitoring to record the sessions. Select the store session logs option for the desired CloudWatch Logs log groups. D. Use AWS Systems Manager Session Manager to connect to the EC2 instances. Configure Amazon CloudWatch logging. Select the upload session logs option and allow only encrypted CloudWatch Logs log groups.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110912-exam-aws-certified-security-specialty-topic-1-question-489-discussion/"
   },
   {
     "question": "A security engineer receives a notice from the AWS Abuse team about suspicious activity from a Linux-based Amazon EC2 instance that uses Amazon Elastic Block Store (Amazon EBS)-based storage. The instance is making connections to known malicious addresses. The instance is in a development account within a VPC that is in the us-east-1 Region. The VPC contains an internet gateway and has a subnet in us-east-1a and us-east-1 b. Each subnet is associate with a route table that uses the internet gateway as a default route. Each subnet also uses the default network ACL. The suspicious EC2 instance runs within the us-east-1 b subnet. During an initial investigation, a security engineer discovers that the suspicious instance is the only instance that runs in the subnet. Which response will immediately mitigate the attack and help investigate the root cause? A. Log in to the suspicious instance and use the netstat command to identify remote connections. Use the IP addresses from these remote connections to create deny rules in the security group of the instance. Install diagnostic tools on the instance for investigation. Update the outbound network ACL for the subnet in us-east-1b to explicitly deny all connections as the first rule during the investigation of the instance. B. Update the outbound network ACL for the subnet in us-east-1b to explicitly deny all connections as the first rule. Replace the security group with a new security group that allows connections only from a diagnostics security group. Update the outbound network ACL for the us-east-1b subnet to remove the deny all rule. Launch a new EC2 instance that has diagnostic tools. Assign the new security group to the new EC2 instance. Use the new EC2 instance to investigate the suspicious instance. C. Ensure that the Amazon Elastic Block Store (Amazon EBS) volumes that are attached to the suspicious EC2 instance will not delete upon termination. Terminate the instance. Launch a new EC2 instance in us-east-1a that has diagnostic tools. Mount the EBS volumes from the terminated instance for investigation. D. Create an AWS WAF web ACL that denies traffic to and from the suspicious instance. Attach the AWS WAF web ACL to the instance to mitigate the attack. Log in to the instance and install diagnostic tools to investigate the instance.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110913-exam-aws-certified-security-specialty-topic-1-question-490-discussion/"
   },
   {
     "question": "A security engineer receives an abuse report email message from the AWS Trust and Safety team. The abuse report identifies a resource that appears to be compromised. The abuse report indicates that the resource is an IAM access key that belongs to a DevOps engineer in the security engineer's company. The access key is used in a deployment system that uses AWS Lambda functions to launch AWS CloudFormation stacks. The security engineer must address the abuse report, prevent any further use of the exposed access key, and implement security best practices. Which solution will meet these requirements? A. Locate the compromised IAM access key and deactivate or delete the key. Generate new access keys for the Lambda deployment process. Apply the new keys to the deployment system. In the account that contained the compromised key, create a new support case in AWS Support to detail these remediation steps. B. Delete or deactivate the compromised IAM access key. Discontinue the use of IAM access keys. Create a new IAM role for the Lambda deployment process. Apply the IAM role to the deployment system Lambda functions. Respond directly to the abuse report message to detail these remediation steps. C. Locate the compromised IAM access key. Delete the IAM user that is associated with the access key. Generate a new access key. Store the new key as an AWS Secrets Manager secret. Encrypt the secret with an AWS Key Management Service (AWS KMS) customer managed key. Update the Lambda functions to retrieve the access key from AWS Secrets Manager at runtime. In the account that contained the compromised key, create a new support case in AWS Support to detail these remediation steps. D. Delete or deactivate the compromised IAM access key. Generate and store a new access key as an environmental variable within the configuration of the deployment system's Lambda functions. Respond directly to the abuse report message to detail these remediation steps.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110914-exam-aws-certified-security-specialty-topic-1-question-491-discussion/"
   },
   {
     "question": "An application team is developing an internal application in its AWS account. Employees will use the application to access their employee benefits information. The application has an Amazon S3 bucket that is encrypted with an AWS Key Management Service (AWS KMS) customer managed key. The application team has configured an S3 gateway VPC endpoint for the application to use. During testing, an IAM user is unable to download objects from the S3 bucket by using the AWS Management Console. However, other IAM users in the same AWS account can download objects from the S3 bucket. Which policies or ACL should a security engineer review and modify to resolve this issue? (Choose three.) A. The KMS customer managed key policy. B. The S3 VPC endpoint policy. C. The S3 bucket policy. D. The S3 ACL. E. The IAM policy. F. The KMS VPC endpoint policy.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110916-exam-aws-certified-security-specialty-topic-1-question-492-discussion/"
   },
   {
     "question": "A company uses Amazon API Gateway to present REST APIs to users. An API developer wants to analyze API access patterns without the need to parse the log files. Which combination of steps will meet these requirements with the LEAST effort? (Choose two.) A. Configure access logging for the required API stage. B. Configure an AWS CloudTrail trail destination for API Gateway events. Configure filters on the userIdentity, userAgent, and sourceIPAddress fields. C. Configure an Amazon S3 destination for API Gateway logs. Run Amazon Athena queries to analyze API access information. D. Use Amazon CloudWatch Logs Insights to analyze API access information. E. Select the Enable Detailed CloudWatch Metrics option on the required API stage.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110918-exam-aws-certified-security-specialty-topic-1-question-493-discussion/"
   },
   {
     "question": "A systems engineer deployed containers from several custom-built images that an application team provided through a QA workflow. The systems engineer used Amazon Elastic Container Service (Amazon ECS) with the Fargate launch type as the target platform. The system engineer now needs to collect logs from all containers into an existing Amazon CloudWatch log group. Which solution will meet this requirement? A. Turn on the awslogs log driver by specifying parameters for awslogs-group and awslogs-region in the LogConfiguration property. B. Download and configure the CloudWatch agent on the container instances. C. Set up Fluent Bit and FluentD as a DaemonSet to send logs to Amazon CloudWatch Logs. D. Configure an IAM policy that includes the logs:CreateLogGroup action. Assign the policy to the container instances.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110919-exam-aws-certified-security-specialty-topic-1-question-494-discussion/"
   },
   {
     "question": "A company wants to deny a specific federated user named Bob access to an Amazon S3 bucket named DOC-EXAMPLE-BUCKET. The company wants to meet this requirement by using a bucket policy. The company also needs to ensure that this bucket policy affects Bob's S3 permissions only. Any other permissions that Bob has must remain intact. Which policy should the company use to meet these requirements? A. B. C. D.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/111000-exam-aws-certified-security-specialty-topic-1-question-495-discussion/"
   },
   {
     "question": "A company has an automation process. As part of the automation process, an AWS Lambda function needs to access a set of JSON documents that the company stores in an Amazon S3 bucket that uses server-side encryption with AWS KMS keys (SSE-KMS). The company uses a symmetric customer managed key The automation process works as expected for small files. However, the automation encounters errors for files that are larger than 4 KB. What are the MINIMUM KMS policy Action elements that will allow the company to use this key to encrypt and decrypt files that are larger than 4 KB? A. B. C. D.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/111002-exam-aws-certified-security-specialty-topic-1-question-496-discussion/"
   },
   {
     "question": "A company is attempting to conduct forensic analysis on an Amazon EC2 instance, but the company is unable to connect to the instance by using AWS Systems Manager Session Manager. The company has installed AWS Systems Manager Agent (SSM Agent) on the EC2 instance. The EC2 instance is in a subnet in a VPC that does not have an internet gateway attached. The company has associated a security group with the EC2 instance. The security group does not have inbound or outbound rules. The subnet's network ACL allows all inbound and outbound traffic. Which combination of actions will allow the company to conduct forensic analysis on the EC2 instance without compromising forensic data? (Choose three.) A. Update the EC2 instance security group to add a rule that allows outbound traffic on port 443 for 0.0.0.0/0. B. Update the EC2 instance security group to add a rule that allows inbound traffic on port 443 to the VPC's CIDR range. C. Create an EC2 key pair. Associate the key pair with the EC2 instance. D. Create a VPC interface endpoint for Systems Manager in the VPC where the EC2 instance is located. E. Attach a security group to the VPC interface endpoint. Allow inbound traffic on port 443 to the VPC's CIDR range. F. Create a VPC interface endpoint for the EC2 instance in the VPC where the EC2 instance is located.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/111099-exam-aws-certified-security-specialty-topic-1-question-497-discussion/"
   },
   {
     "question": "A company runs an application on Amazon EC2 instances that run on Amazon Linux 2. The application outputs important information to a custom log file. To support troubleshooting and incident response, new events in the log files must be available to the company's operations staff within 30 minutes. The operations staff needs a solution to retrieve the latest custom log information without using interactive sessions to connect to the instances. Which solutions will meet these requirements? (Choose two.) A. Create a script on the EC2 instances to copy the log file contents to an Amazon S3 bucket. Add the script to an hourly cron schedule. Instruct the operations staff to retrieve the information from the S3 bucket directly. B. Configure the Amazon CloudWatch agent configuration file to include the application log file details in the logs section. Instruct the operations staff to retrieve the information from the correct log group in Amazon CloudWatch Logs. C. Configure the EC2 instances to use AWS Systems Manager. Configure appropriate permissions. Instruct the operations staff to examine the log file by invoking AWS Systems Manager Run Command. D. Configure the EC2 instances to use AWS Systems Manager. Configure appropriate permissions. Instruct the operations staff to examine the log file by using AWS Systems Manager Session Manager. E. Create a script on the EC2 instances to copy the log file contents to an Amazon S3 bucket. Add the script to an hourly cron schedule. Instruct the operations staff to retrieve the information by running Amazon Athena queries against the S3 data.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110920-exam-aws-certified-security-specialty-topic-1-question-498-discussion/"
   },
   {
     "question": "A security engineer is configuring AWS Config for an AWS account that uses a new 1AM entity. When the security engineer tries to configure AWS Config rules and automatic remediation options, errors occur. In the AWS CloudTrail logs, the security engineer sees the following error message: \"Insufficient delivery policy to s3 bucket: DOC-EXAMPLE-BUCKET, unable to write to bucket, provided s3 key prefix is 'null'.\" Which combination of steps should the security engineer take to remediate this issue? (Choose two.) A. Check the Amazon S3 bucket policy. Verify that the policy allows the config.amazonaws.com service to write to the target bucket. B. Verify that the IAM entity has the permissions necessary to perform the s3:GetBucketAcl and s3:PutObject* operations to write to the target bucket. C. Verify that the Amazon S3 bucket policy has the permissions necessary to perform the s3:GetBucketAcl and s3:PutObject* operations to write to the target bucket. D. Check the policy that is associated with the IAM entity. Verify that the policy allows the config.amazonaws.com service to write to the target bucket. E. Verify that the AWS Config service role has permissions to invoke the BatchGetResourceConfig action instead of the GetResourceConfigHistory action and s3:PutObject* operation.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110921-exam-aws-certified-security-specialty-topic-1-question-499-discussion/"
   },
   {
     "question": "A company hosts an end user application on AWS. Currently, the company deploys the application on Amazon EC2 instances behind an Elastic Load Balancer. The company wants to configure end-to-end encryption between the Elastic Load Balancer and the EC2 instances. Which solution will meet this requirement with the LEAST operational effort? A. Use Amazon issued AWS Certificate Manager (ACM) certificates on the EC2 instances and the Elastic Load Balancer to configure end-to-end encryption. B. Import a third-party SSL certificate to AWS Certificate Manager (ACM). Install the third-party certificate on the EC2 instances. Associate the ACM imported third-party certificate with the Elastic Load Balancer. C. Deploy AWS CloudHSM. Import a third-party certificate. Configure the EC2 instances and the Elastic Load Balancer to use the CloudHSM imported certificate. D. Import a third-party certificate bundle to AWS Certificate Manager (ACM). Install the third-party certificate on the EC2 instances. Associate the ACM imported third-party certificate with the Elastic Load Balancer.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110922-exam-aws-certified-security-specialty-topic-1-question-500-discussion/"
   },
   {
     "question": "A company needs its Amazon Elastic Block Store (Amazon EBS) volumes to be encrypted at all times. During a security incident, a security engineer attempts to share a snapshot of a suspicious EBS volume to the company's forensics account for analysis. The security engineer receives the following error: \"Unable to share snapshot: An error occurred (OperationNotPermitted) when calling the ModifySnapshotAttribute operation: Encrypted snapshots with EBS default key cannot be shared.\" Which combination of steps should the security engineer take in the incident account to complete the sharing operation? (Choose three.) A. Create an AWS Key Management Service (AWS KMS) customer managed key. Copy the snapshot of the suspicious EBS volume. Encrypt the copy of the snapshot by using the new KMS key. B. Allow principals in the forensics account to use the AWS Key Management Service (AWS KMS) customer managed key by modifying the key policy. C. Launch an Amazon EC2 instance. Attach the encrypted and suspicious EBS volume. Copy the data from the suspicious EBS volume to an unencrypted EBS volume. Create a snapshot of the unencrypted EBS volume. D. Copy the snapshot to the new decrypted snapshot. E. Restore an EBS volume from the snapshot of the suspicious EBS volume. Create an unencrypted EBS volume of the same size. F. Share the encrypted snapshot with the forensics account.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/111061-exam-aws-certified-security-specialty-topic-1-question-501-discussion/"
   },
   {
     "question": "A company has many member accounts in an organization in AWS Organizations. The company is concerned about the potential for misuse of the AWS account root user credentials for member accounts in the organization. To address this potential misuse, the company wants to ensure that even if the account root user credentials are compromised, the account is still protected. Which solution will meet this requirement? A. Block service access by using SCPs for the root user. B. Remove the password for the root user. C. Delete access keys for the root user. D. Create an Amazon CloudWatch Events rule to detect any AWS account root user API events.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/111064-exam-aws-certified-security-specialty-topic-1-question-502-discussion/"
   },
   {
     "question": "A company uses AWS Organizations to manage a small number of AWS accounts. However, the company plans to add 1,000 more accounts soon. The company allows only a centralized security team to create IAM roles for all AWS accounts and teams. Application teams submit requests for IAM roles to the security team. The security team has a backlog of IAM role requests and cannot review and provision the IAM roles quickly. The security team must create a process that will allow application teams to provision their own IAM roles. The process must also limit the scope of IAM roles and prevent privilege escalation. Which solution will meet these requirements with the LEAST operational overhead? A. Create an IAM group for each application team. Associate policies with each IAM group. Provision IAM users for each application team member. Add the new IAM users to the appropriate IAM group by using role-based access control (RBAC). B. Delegate application team leads to provision IAM roles for each team. Conduct a quarterly review of the IAM roles the team leads have provisioned. Ensure that the application team leads have the appropriate training to review IAM roles. C. Put each AWS account in its own OU. Add an SCP to each OU to grant access to only the AWS services that the teams plan to use. Include conditions in the AWS account of each team. D. Create an SCP and a permissions boundary for IAM roles. Add the SCP to the root OU so that only roles that have the permissions boundary attached can create any new IAM roles.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/111104-exam-aws-certified-security-specialty-topic-1-question-503-discussion/"
   },
   {
     "question": "A company decides to use AWS Key Management Service (AWS KMS) for data encryption operations. The company must create a KMS key and automate the rotation of the key. The company also needs the ability to deactivate the key and schedule the key for deletion. Which solution will meet these requirements? A. Create an asymmetric customer managed KMS key. Enable automatic key rotation. B. Create a symmetric customer managed KMS key. Disable the envelope encryption option. C. Create a symmetric customer managed KMS key. Enable automatic key rotation. D. Create an asymmetric customer managed KMS key. Disable the envelope encryption option.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/111068-exam-aws-certified-security-specialty-topic-1-question-504-discussion/"
   },
   {
     "question": "A security administrator is setting up a new AWS account. The security administrator wants to secure the data that a company stores in an Amazon S3 bucket. The security administrator also wants to reduce the chance of unintended data exposure and the potential for misconfiguration of objects that are in the S3 bucket. Which solution will meet these requirements with the LEAST operational overhead? A. Configure the S3 Block Public Access feature for the AWS account. B. Configure the S3 Block Public Access feature for all objects that are in the bucket. C. Deactivate ACLs for objects that are in the bucket. D> Use AWS PrivateLink for Amazon S3 to access the bucket.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/111105-exam-aws-certified-security-specialty-topic-1-question-505-discussion/"
   },
   {
     "question": "A company wants to analyze Amazon EC2 performance and utilization data in near real time for anomalies. The information that the company needs to analyze is in application logs. All the EC2 instances currently send logs to Amazon CloudWatch Logs. A security engineer must set up the log aggregation. The security engineer must collect logs from all the company's AWS accounts into a centralized location to facilitate analysis. Which solution will meet this requirement? A. Log in to each account four times a day. Filter the required CloudWatch Logs data. Copy and paste the logs into an Amazon S3 bucket that is in the security engineer's account. B. Set up CloudWatch Logs Insights in each account. Use CloudWatch Logs subscriptions to send the CloudWatch Logs Insights query results to the security engineer's account. C. Set up an AWS Config aggregator to collect AWS configuration data from multiple sources. View the aggregator data from the security engineer's account. D. Set up Amazon CloudWatch cross-account log data sharing with subscriptions in each account. Send the logs to an Amazon Kinesis Data Firehose stream in the security engineer's account.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/111111-exam-aws-certified-security-specialty-topic-1-question-506-discussion/"
   },
   {
     "question": "A security engineer configures Amazon S3 Cross-Region Replication (CRR) for all objects that are in an S3 bucket in the us-east-1 Region. Some objects in this S3 bucket use server-side encryption with AWS KMS keys (SSE-KMS) for encryption at rest. The security engineer creates a destination S3 bucket in the us-west-2 Region. The destination S3 bucket is in the same AWS account as the source S3 bucket. The security engineer also creates a customer managed key in us-west-2 to encrypt objects at rest in the destination S3 bucket. The replication configuration is set to use the key in us-west-2 to encrypt objects in the destination S3 bucket. The security engineer has provided the S3 replication configuration with an IAM role to perform the replication in Amazon S3. After a day, the security engineer notices that no encrypted objects from the source S3 bucket are replicated to the destination S3 bucket. However, all the unencrypted objects are replicated. Which combination of steps should the security engineer take to remediate this issue? (Choose three.) A. Change the replication configuration to use the key in us-east-1 to encrypt the objects that are in the destination S3 bucket. B. Grant the IAM role the kms:Encrypt permission for the key in us-east-1 that encrypts source objects. C. Grant the IAM role the s3:GetObjectVersionForReplication permission for objects that are in the source S3 bucket. D. Grant the IAM role the kms:Decrypt permission for the key in us-east-1 that encrypts source objects. E. Change the key policy of the key in us-east-1 to grant the kms:Decrypt permission to the security engineer’s IAM account. F. Grant the IAM role the kms:Encrypt permission for the key in us-west-2 that encrypts objects that are in the destination S3 bucket.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/111113-exam-aws-certified-security-specialty-topic-1-question-507-discussion/"
   },
   {
     "question": "A company is using an organization in AWS Organizations that contains 100 accounts. The company has configured trusted access for Amazon GuardDuty to AWS Organizations within the management account. The company has designated a member account to be the GuardDuty administrator for the organization. GuardDuty is working properly and reports findings for the organization in the GaurdDuty console. The company wants a SecOps team to receive real-time email alerts from any GuardDuty finding within the organization that is high severity according the GuardDuty severity levels. Which solution will meet these requirements? A. In the management account, create a rule in Amazon EventBridge that will react to a GuardDuty finding that has a high severity level. Configure the rule to notify an Amazon Simple Notification Service (Amazon SNS) topic. Subscribe the SecOps team's email addresses to the SNS topic. B. Configure trusted access for AWS Config within the organization. Create a rule in AWS Config to monitor for any non-archived findings in GuardDuty. Create a rule in Amazon EventBridge that will react if AWS Config detects a compliance change for the AWS Config rule. Configure the EventBridge rule to target an Amazon Simple Notification Service (Amazon SNS) topic. Subscribe the SecOps team's email addresses to the SNS topic. C. In the GuardDuty delegated administrator account, configure a rule in Amazon EventBridge that will react to a GuardDuty finding that has a high severity level. Configure the rule to notify an Amazon Simple Notification Service (Amazon SNS) topic. Subscribe the SecOps team's email addresses to the SNS topic. D. Configure AWS CloudTrail for the organization in the management account. Create a rule in Amazon EventBridge that will run on a ListFindings API call. Configure the rule to notify an Amazon Simple Notification Service (Amazon SNS) topic. Subscribe the SecOps team's email addresses to the SNS topic.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/110541-exam-aws-certified-security-specialty-topic-1-question-508-discussion/"
   },
   {
     "question": "A company is using AWS Organizations. The company wants to restrict AWS usage to the eu-west-1 Region for all accounts under an OU that is named \"development.\" The solution must persist restrictions to existing and new AWS accounts under the development OU. Which solution meets these requirements? A. Include the following SCP on the development OU: B. Include the following SCP on the development account: C. Include the following SCP on the development OU: D. Include the following SCP on the development OU:",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/111218-exam-aws-certified-security-specialty-topic-1-question-509-discussion/"
   }
 ]
