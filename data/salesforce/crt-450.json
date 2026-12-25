@@ -1544,186 +1544,229 @@
   {
     "question": "Refer to the code snippet below: When a Lightning web component is rendered, a list of opportunities that match certain criteria should be retrieved from the database and displayed to the end-user. Which three considerations must the developer implement to make the fetchOpportunities method available within the Lightning web component? (Choose three.) A. The method cannot mutate the result set retrieved from the database. B. The method must be annotated with the @InvocableMethod annotation. C. The method must specify the (cacheable=true) attribute. D. The method must be annotated with the @AuraEnabled annotation. E. The method must specify the (continuation=true) attribute.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/109989-exam-crt-450-topic-1-question-358-discussion/"
   },
   {
     "question": "Universal Containers (UC) is developing a process for their sales teams that requires all sales reps to go through a set of scripted steps with each new customer they create. In the first step of collecting information, UC’s ERP system must be checked via a REST endpoint to see if the customer exists. If the customer exists, the data must be presented to the sales rep in Salesforce. Which two should a developer implement to satisfy the requirements? (Choose two.) A. Trigger B. Flow C. Invocable method D. Future method",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/105533-exam-crt-450-topic-1-question-360-discussion/"
   },
   {
     "question": "Ursa Major Solar has a custom object, ServiceJob_c, with an optional Lookup field to Account called Partner_Service_Provider_c. The TotalJobs_c field on Account tracks the total number of ServiceJob_c records to which a partner service provider Account is related. What is the most efficient way to ensure that the TotalJobs_c field is kept up to date? A. Create an Apex trigger on ServiceJob_c. B. Change TotalJobs_c to a roll-up summary field. C. Create a record-triggered flow on ServiceJob_c. D. Create a schedule-triggered flow on ServiceJob_c.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/113391-exam-crt-450-topic-1-question-362-discussion/"
   },
   {
     "question": "Since Aura application events follow the traditional publish-subscribe model, which method is used to fire an event? A. emit() B. fireEvent() C. fire() D. registerEvent()",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/113392-exam-crt-450-topic-1-question-363-discussion/"
   },
   {
     "question": "If Apex code executes inside the execute() method of an Apex class when implementing the Batchable interface, which two statements are true regarding governor limits? (Choose two.) A. The Apex governor limits are reset for each iteration of the execute() method. B. The Apex governor limits cannot be exceeded due to the asynchronous nature of the transaction. C. The Apex governor limits will use the asynchronous limit levels. D. The Apex governor limits are omitted while calling the constructor of the Apex class.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/343425-exam-crt-450-topic-1-question-364-discussion/"
   },
   {
     "question": "A developer at Universal Containers is tasked with implementing a new Salesforce application that will be maintained completely by their company's Salesforce administrator. Which two options should be considered for building out the business logic layer of the application? (Choose two.) A. Record-Triggered Flows B. Scheduled Jobs C. Invocable Actions D. Validation Rules",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/109401-exam-crt-450-topic-1-question-365-discussion/"
   },
   {
     "question": "A developer wants to improve runtime performance of Apex calls by caching results on the client. What is the most efficient way to implement this and follow best practices? A. Decorate the server-side method with @AuraEnabled(storable=true). B. Set a cookie in the browser for use upon return to the page. C. Call the setStorable() method on the action in the JavaScript client-side code. D. Decorate the server-side method with @AuraEnabled(cacheable=true).",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/104662-exam-crt-450-topic-1-question-366-discussion/"
   },
   {
     "question": "A company wants to implement a new call center process for handling customer service calls. It requires service reps to ask for the caller’s account number before proceeding with the rest of their call script. Following best practices, what is the optimal approach to satisfy this requirement? A. Flow Builder B. Apex trigger C. Einstein Next Best Action D. Approvals",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/104663-exam-crt-450-topic-1-question-367-discussion/"
   },
   {
     "question": "Which annotation should a developer use on an Apex method to make it available to be wired to a property in a Lightning web component? A. @RemoteAction(cacheable=true) B. @AuraEnabled C. @RemoteAction D. @AuraEnabled(cacheable=true)",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/113395-exam-crt-450-topic-1-question-368-discussion/"
   },
   {
     "question": "A custom picklist field, Food_Preference_c, exists on a custom object. The picklist contains the following options: “Vegan”, “Kosher”, “No Preference”. The developer must ensure a value is populated every time a record is created or updated. What is the optimal way to ensure a value is selected every time a record is saved? A. Write an Apex trigger to ensure a value is selected. B. Set “Use the first value in the list as the default value” to True. C. Mark the field as Required on the object’s page layout. D. Mark the field as Required on the field definition.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/104664-exam-crt-450-topic-1-question-369-discussion/"
   },
   {
     "question": "Universal Containers (UC) processes orders in Salesforce in a custom object, Order__c. They also allow sales reps to upload CSV files with thousands of orders at a time. A developer is tasked with integrating orders placed in Salesforce with UC’s enterprise resource planning (ERP) system. After the status for an Order__c is first set to ‘Placed’, the order information must be sent to a REST endpoint in the ERP system that can process one order at a time. What should the developer implement to accomplish this? A. Callout from a Queueable class called from a trigger B. Callout from a Batchable class called from a scheduled job C. Callout from an @future method called from a trigger D. Flow with a callout from an invocable method",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/115810-exam-crt-450-topic-1-question-371-discussion/"
   },
   {
     "question": "Which code statement includes an Apex method named updateAccounts in the class AccountController for use in a Lightning web component? A. import updateAccounts from 'AccountController'; B. import updateAccounts from ‘@salesforce/apex/AccountController.updateAccounts'; C. import updateAccounts from 'AccountController.updateAccounts'; D. import updateAccounts from ‘@salesforce/apex/AccountController’;",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/115811-exam-crt-450-topic-1-question-372-discussion/"
   },
   {
     "question": "Which two statements are true about using the @testSetup annotation in an Apex test class? (Choose two.) A. The @testSetup annotation is not supported when the @isTest(SeeAllData=True) annotation is used. B. Records created in the test setup method cannot be updated in individual test methods. C. A method defined with the @testSetup annotation executes once for each test method in the test class and counts towards system limits. D. In a test setup method, test data is inserted once and made available for all test methods in the test class.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/115812-exam-crt-450-topic-1-question-373-discussion/"
   },
   {
     "question": "A company has a custom object, Sales_Help_Request__c, that has a Lookup relationship to Opportunity. The Sales_Help_Request__c has a number field, Number_of_Hours__c, that represents the amount of time spent on the Sales_Help_Request__c. A developer is tasked with creating a field, Total_Hours__c, on Opportunity that should be the sum of all of the Number_of_Hours__c values for the Sales_Help_Request__c records related to that Opportunity. What should the developer use to implement this? A. A roll-up summary field on the Opportunity object B. A trigger on the Opportunity object C. A record-triggered flow on the Sales_Help_Request__c object D. A roll-up summary field on the Sales_Help_Request__c object",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/117439-exam-crt-450-topic-1-question-374-discussion/"
   },
   {
     "question": "A developer wrote an Apex method to update a list of Contacts and wants to make it available for use by Lightning web components. Which annotation should a developer add to the Apex method to archive this? A. @RemoteAction(cacheable=true) B. @AuraEnabled C. @RemoteAction D. @AuraEnabled(cacheable=true)",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/116339-exam-crt-450-topic-1-question-375-discussion/"
   },
   {
     "question": "Universal Containers has developed custom Apex code and Lightning Components in a Sandbox environment. They need to deploy the code and associated configurations to the Production environment. What is the recommended process for deploying the code and configurations to Production? A. Use Salesforce CLI to deploy the Apex code and Lightning Components. B. Use the Ant Migration Tool to deploy the Apex code and Lightning Components. C. Use a change set to deploy the Apex code and Lightning Components. D. Use the Force.com IDE to deploy the Apex code and Lightning Components.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/146801-exam-crt-450-topic-1-question-377-discussion/"
   },
   {
     "question": "A business implemented a gamification plan to encourage its customers to watch some educational videos. Customers can watch videos over several days, and their progress is recorded. Award points are granted to customers for all completed videos. When the video is marked as completed in Salesforce, an external web service must be called so that points can be awarded to the user. A developer implemented these requirements in the after update trigger by making a call to an external web service. However, a System.CalloutException is occurring. What should the developer do to fix this error? A. Surround the external call with a try-catch block to handle the exception. B. Move the callout to a class that implements Queueable and Database.AllowsCallouts Interfaces. C. Replace the after update trigger with a before insert trigger. D. Write a REST service to integrate with the external web service.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/146642-exam-crt-450-topic-1-question-379-discussion/"
   },
   {
     "question": "A developer created a weather app that contains multiple Lightning web components that are in different DOM trees. One of the components, called Toggle, has a toggle for Fahrenheit or Celsius units. Another component, called Temperature, displays the current temperature in the unit selected in the Toggle component. When a user toggles from Fahrenheit to Celsius or vice versa in the Toggle component, the information must be sent to the Temperature component so the temperature can be converted and displayed. What is the recommended way to accomplish this? A. Create a custom event to handle the communication between components. B. The Toggle component should call a method in the Temperature component. C. Use Lightning Message Service to communicate between the components. D. Use an application event to communicate between the components.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/146643-exam-crt-450-topic-1-question-381-discussion/"
   },
   {
     "question": "Universal Containers is developing a new Lightning web component for their marketing department. They want to ensure that the component is fine tuned and provides a seamless user experience. What are some benefits of using the Lightning Component framework? A. Automatic support for accessibility standards B. Better performance due to client-side rendering C. Easy integration with third-party libraries D. Compatibility with all web browsers",
     "options": {},
-    "most_voted": ""
+    "most_voted": "",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/148222-exam-crt-450-topic-1-question-382-discussion/"
   },
   {
     "question": "Universal Containers tracks customer complaints in a custom object, Complaint__c, that has a Master-detail relationship to the Contact that made the complaint. Which field is needed to display the date of the most recent Complaint__c on the Contact's detail page? A. Roll-up summary field on Contact of the MAX Created Date of a Complaint__c B. Roll-up summary field on Contact of the MIN Created Date of a Complaint__c C. Formula field on Contact of the MAX Created Date of a Complaint__c D. Formula field on Contact of the MIN Created Date of a Complaint__c",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/146645-exam-crt-450-topic-1-question-389-discussion/"
   },
   {
     "question": "A large corporation stores Orders and Line Items in Salesforce for different lines of business. Users are allowed to see Orders across the entire organization, but, for security purposes, should only be able to see the Line Items for Orders in their line of business. Which type of relationship should be used between Line Items and Orders? A. Lookup B. Direct Lookup C. Indirect Lookup D. Master-Detail",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/146764-exam-crt-450-topic-1-question-391-discussion/"
   },
   {
     "question": "A developer wrote Apex code that calls out to an external system using REST API. How should a developer write the test to prove the code is working as intended? A. Write a class that extends WebServiceMock. B. Write a class that implements HTTPCalloutMock. C. Write a class that extends HTTPCalloutMock. D. Write a class that implements WebServiceMock.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/142691-exam-crt-450-topic-1-question-393-discussion/"
   },
   {
     "question": "What is a benefit of developing applications in a multi-tenant environment? A. Enforced unit testing and code coverage best practices B. Access to predefined computing resources C. Unlimited processing power and memory D. Preconfigured storage for big data",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/142630-exam-crt-450-topic-1-question-396-discussion/"
   },
   {
     "question": "Universal Containers wants Opportunities to no longer be editable when it reaches the Closed/Won stage. Which two strategies can a developer use to accomplish this? (Choose two.) A. Use a before-save Apex trigger. B. Use a validation rule. C. Use an automatically launched Approval Process. D. Use an auto-response rule.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/142692-exam-crt-450-topic-1-question-399-discussion/"
   },
   {
     "question": "Consider the following code snippet for a Visualforce page that is launched using a Custom Button on the Account detail page layout. When the Save button is pressed the developer must perform a complex validation that involves multiple objects and, upon success, redirect the user to another Visualforce page. What can the developer use to meet this business requirement? A. Apex trigger B. Validation rule C. Custom controller D. Controller extension",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/302388-exam-crt-450-topic-1-question-401-discussion/"
   },
   {
     "question": "What is a consideration for running a flow in debug mode? A. Clicking Pause allows an element to be replaced in the flow. B. DML operations will be rolled back when the debugging ends. C. Callouts to external systems are not executed when debugging a flow. D. When debugging a schedule-triggered flow, the flow starts only for one record.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/138971-exam-crt-450-topic-1-question-408-discussion/"
   },
   {
     "question": "Which two operations affect the number of times a trigger can fire? (Choose two.) A. Criteria-based sharing calculations B. After-save record-triggered flow C. Roll-up summary fields D. Email messages",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/143685-exam-crt-450-topic-1-question-410-discussion/"
   },
   {
     "question": "A Developer Edition org has five existing accounts. A developer wants to add 10 more accounts for testing purposes. The following code is executed in the Developer Console using the Execute Anonymous window: How many total accounts will be in the org after this code is executed? A. 5 B. 6 C. 10 D. 15",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/143687-exam-crt-450-topic-1-question-411-discussion/"
   },
   {
     "question": "A developer at AW Computing is tasked to create the supporting test class for a programmatic customization that leverages records stored within the custom object, Pricing_Structure__c. AW Computing has a complex pricing structure for each item on the store, spanning more than 500 records. Which two approaches can the developer use to ensure Pricing_Structure__c records are available when the test class is executed? (Choose two.) A. Use the Test.loadTest() method. B. Use the @IsTest(SeeAllData=true) annotation. C. Use a Test Data Factory class. D. Use without sharing on the class declaration.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/142631-exam-crt-450-topic-1-question-414-discussion/"
   },
   {
     "question": "Universal Containers wants a list button to display a Visualforce page that allows users to edit multiple records. Which Visualforce feature supports this requirement? A. Standard Controller with Custom List Controller extension B. Custom List Controller with recordSetVar page attribute C. Standard controller and the recordSetVar page attribute D. Controller Extension and tag",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/143688-exam-crt-450-topic-1-question-415-discussion/"
   },
   {
     "question": "Universal Containers wants to assess the advantages of declarative development versus programmatic customization for specific use cases in its Salesforce implementation. What are two characteristics of declarative development over programmatic customization? (Choose two.) A. Declarative development does not require Apex test classes. B. Declarative development can be done using the Setup menu. C. Declarative code logic does not require maintenance or review. D. Declarative development has higher design limits and query limits.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/143836-exam-crt-450-topic-1-question-418-discussion/"
   },
   {
     "question": "Which Lightning Web Component custom event property settings enable the event to bubble up the containment hierarchy and cross the Shadow DOM boundary? A. bubbles: true, composed: false B. bubbles: true, composed: true C. bubbles: false, composed: false D. bubbles: false, composed: true",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/148209-exam-crt-450-topic-1-question-422-discussion/"
   },
   {
     "question": "A developer created a trigger on a custom object. This custom object also has some dependent pick lists. According to the order of execution rules, which step happens first? A. System validation is run for maximum field lengths. B. The original record is loaded from the database. C. Old values are overwritten with the new record values. D. JavaScript validation is run in the browser.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/148106-exam-crt-450-topic-1-question-423-discussion/"
   },
   {
     "question": "While developing an Apex class with custom search functionality that will be launched from a Lightning Web Component, how can the developer ensure only records accessible to the currently logged in user are displayed? A. Use the WITH SECURITY_ENFORCED clause within the SOQL. B. Use the inherited sharing keyword. C. Use the with sharing keyword. D. Use the without sharing keyword.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/143837-exam-crt-450-topic-1-question-428-discussion/"
   },
   {
     "question": "What are two considerations for running a flow in debug mode? (Choose two.) A. Clicking Pause or executing a Pause element closes the flow and ends debugging. B. DML operations will be rolled back when the debugging ends. C. Input variables of type record cannot be passed into the flow. D. Callouts to external systems are not executed when debugging a flow.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/148105-exam-crt-450-topic-1-question-433-discussion/"
   },
   {
     "question": "How is a controller and extension specified for a custom object named \"Notice\" on a Visualforce page? A. apex:page=Notice extends=\"myControllerExtension\" B. apex:page controller=\"Notice__c\" extensions=\"myControllerExtension\" C. apex:page controllers=\"Notice__c, myControllerExtension\" D. apex:page standardController=\"Notice__c\" extensions=\"myControllerExtension\"",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/148108-exam-crt-450-topic-1-question-434-discussion/"
   },
   {
     "question": "A company decides to implement a new process where every time an Opportunity is created, a follow up Task should be created and assigned to the Opportunity Owner. What is the most efficient way for a developer to implement this? A. Auto-launched flow on Task B. Apex trigger on Task C. Task actions D. Record-triggered flow on Opportunity",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/148047-exam-crt-450-topic-1-question-435-discussion/"
+  },
+  {
+    "question": "A developer needs to allow users to complete a form on an Account record that will create a record for a custom object. The form needs to display different fields depending on the user's job role. The functionality should only be available to a small group of users. Which three things should the developer do to satisfy these requirements? (Choose three.) A. Create a Lightning web component. B. Add a Dynamic Action to the Account Record Page. C. Create a Dynamic Form. D. Create a Custom Permission for the users. E. Add a Dynamic Action to the Users' assigned Page Layouts.",
+    "options": {},
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/salesforce/view/338939-exam-crt-450-topic-1-question-405-discussion/"
   }
 ]
