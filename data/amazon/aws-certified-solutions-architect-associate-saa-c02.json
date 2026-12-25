@@ -4196,486 +4196,583 @@
   {
     "question": "A company runs an AWS Lambda function in private subnets in a VPC. The subnets have a default route to the internet through an Amazon EC2 NAT instance. The Lambda function processes input data and saves its output as an object to Amazon S3. Intermittently, the Lambda function times out while trying to upload the object because of saturated traffic on the NAT instance's network. The company wants to access Amazon S3 without traversing the internet. Which solution will meet these requirements? A. Replace the EC2 NAT instance with an AWS managed NAT gateway. B. Increase the size of the EC2 NAT instance in the VPC to a network optimized instance type. C. Provision a gateway endpoint for Amazon S3 in the VPC. Update the route tables of the subnets accordingly. D. Provision a transit gateway. Place transit gateway attachments in the private subnets where the Lambda function is running.",
     "options": {},
-    "most_voted": ""
+    "most_voted": "",
+    "url": "https://www.examtopics.com/discussions/amazon/view/90064-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-706-discussion/"
   },
   {
     "question": "A solutions architect is helping a company design storage for a high performance computing (HPC) environment that is based on Amazon Linux. The workload stores and processes a large number of engineering drawings that require shared storage. The company needs a solution that can support hundreds of Amazon EC2 instances. The solution also must provide sub-millisecond latencies. Which solution meets these requirements? A. Amazon EC2 instance store B. Amazon Elastic Block Store (Amazon EBS) Provisioned IOPS SSD (io2) C. Amazon Elastic File System (Amazon EFS) D. Amazon FSx for Lustre",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/81422-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-707-discussion/"
   },
   {
     "question": "A company is running a critical business application on an Amazon EC2 instance. The EC2 instance is hosting an Apache web server and a MySQL database server. The application serves static content and dynamic content to end users. The application is experiencing severe availability issues because of heavy user demand. The company needs a solution that resolves the availability issues with the least operational effort and the least change to the application. What should a solutions architect do to meet these requirements? A. Deploy the application and the web server on AWS Fargate. Use a Network Load Balancer to route traffic. Migrate the database to Amazon DynamoDB. B. Create an Amazon Machine Image (AMI) from the current EC2 instance. Create an Auto Scaling group to provide more capacity as needed. Use a Network Load Balancer to route traffic. C. Host static content on Amazon S3. Deploy the application and the web server on AWS Fargate. Use an Application Load Balancer to route traffic. Migrate the database to Amazon Aurora Serverless. D. Host static content on Amazon S3. Deploy the application on EC2 instances that are configured in an Auto Scaling group. Use an Application Load Balancer to route traffic. Migrate the database to Amazon DynamoDB.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/83984-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-708-discussion/"
   },
   {
     "question": "A gaming company uses Amazon DynamoDB to store user information such as geographic location, player data, and leaderboards. The company needs to configure continuous backups to an Amazon S3 bucket with a minimal amount of coding. The backups must not affect availability of the application and must not affect the read capacity units (RCUs) that are defined for the table. Which solution meets these requirements? A. Use an Amazon EMR cluster. Create an Apache Hive job to back up the data to Amazon S3. B. Export the data directly from DynamoDB to Amazon S3 with continuous backups. Turn on point-in-time recovery for the table. C. Configure Amazon DynamoDB Streams. Create an AWS Lambda function to consume the stream and export the data to an Amazon S3 bucket. D. Create an AWS Lambda function to export the data from the database tables to Amazon S3 on a regular basis. Turn on point-in-time recovery for the table.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/81423-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-709-discussion/"
   },
   {
     "question": "A company is building a new dynamic ordering website. The company wants to minimize server maintenance and patching. The website must be highly available and must scale read and write capacity as quickly as possible to meet changes in user demand. Which solution will meet these requirements? A. Host static content in Amazon S3. Host dynamic content by using Amazon API Gateway and AWS Lambda. Use Amazon DynamoDB with on-demand capacity for the database. Configure Amazon CloudFront to deliver the website content. B. Host static content in Amazon S3. Host dynamic content by using Amazon API Gateway and AWS Lambda. Use Amazon Aurora with Aurora Auto Scaling for the database. Configure Amazon CloudFront to deliver the website content. C. Host all the website content on Amazon EC2 instances. Create an Auto Scaling group to scale the EC2 instances. Use an Application Load Balancer to distribute traffic. Use Amazon DynamoDB with provisioned write capacity for the database. D. Host all the website content on Amazon EC2 instances. Create an Auto Scaling group to scale the EC2 instances. Use an Application Load Balancer to distribute traffic. Use Amazon Aurora with Aurora Auto Scaling for the database.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/83067-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-710-discussion/"
   },
   {
     "question": "A company needs to create an Amazon Elastic Kubernetes Service (Amazon EKS) cluster to host a digital media streaming application. The EKS cluster will use a managed node group that is backed by Amazon Elastic Block Store (Amazon EBS) volumes for storage. The company must encrypt all data at rest by using a customer managed key that is stored in AWS Key Management Service (AWS KMS). Which combination of actions will meet this requirement with the LEAST operational overhead? (Choose two.) A. Use a Kubernetes plugin that uses the customer managed key to perform data encryption. B. After creation of the EKS cluster, locate the EBS volumes. Enable encryption by using the customer managed key. C. Enable EBS encryption by default in the AWS Region where the EKS cluster will be created. Select the customer managed key as the default key. D. Create the EKS cluster. Create an IAM role that has a policy that grants permission to the customer managed key. Associate the role with the EKS cluster. E. Store the customer managed key as a Kubernetes secret in the EKS cluster. Use the customer managed key to encrypt the EBS volumes.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/81425-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-711-discussion/"
   },
   {
     "question": "A development team runs monthly resource-intensive tests on its general purpose Amazon RDS for MySQL DB instance with Performance Insights enabled. The testing lasts for 48 hours once a month and is the only process that uses the database. The team wants to reduce the cost of running the tests without reducing the compute and memory attributes of the DB instance. Which solution meets these requirements MOST cost-effectively? A. Stop the DB instance when tests are completed. Restart the DB instance when required. B. Use an Auto Scaling policy with the DB instance to automatically scale when tests are completed. C. Create a snapshot when tests are completed. Terminate the DB instance and restore the snapshot when required. D. Modify the DB instance to a low-capacity instance when tests are completed. Modify the DB instance again when required.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/81427-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-712-discussion/"
   },
   {
     "question": "A company runs its ecommerce application on AWS. Every new order is published as a message in a RabbitMQ queue that runs on an Amazon EC2 instance in a single Availability Zone. These messages are processed by a different application that runs on a separate EC2 instance. This application stores the details in a PostgreSQL database on another EC2 instance. All the EC2 instances are in the same Availability Zone. The company needs to redesign its architecture to provide the highest availability with the least operational overhead. What should a solutions architect do to meet these requirements? A. Migrate the queue to a redundant pair (active/standby) of RabbitMQ instances on Amazon MQ. Create a Multi-AZ Auto Scaling group for EC2 instances that host the application. Create another Multi-AZ Auto Scaling group for EC2 instances that host the PostgreSQL database. B. Migrate the queue to a redundant pair (active/standby) of RabbitMQ instances on Amazon MQ. Create a Multi-AZ Auto Scaling group for EC2 instances that host the application. Migrate the database to run on a Multi-AZ deployment of Amazon RDS for PostgreSQL. C. Create a Multi-AZ Auto Scaling group for EC2 instances that host the RabbitMQ queue. Create another Multi-AZ Auto Scaling group for EC2 instances that host the application. Migrate the database to run on a Multi-AZ deployment of Amazon RDS for PostgreSQL. D. Create a Multi-AZ Auto Scaling group for EC2 instances that host the RabbitMQ queue. Create another Multi-AZ Auto Scaling group for EC2 instances that host the application. Create a third Multi-AZ Auto Scaling group for EC2 instances that host the PostgreSQL database.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/84374-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-714-discussion/"
   },
   {
     "question": "A company is building an application in the AWS Cloud. The application will store data in Amazon S3 buckets in two AWS Regions. The company must use an AWS Key Management Service (AWS KMS) customer managed key to encrypt all data that is stored in the S3 buckets. The data in both S3 buckets must be encrypted and decrypted with the same KMS key. The data and the key must be stored in each of the two Regions. Which solution will meet these requirements with the LEAST operational overhead? A. Create an S3 bucket in each Region. Configure the S3 buckets to use server-side encryption with Amazon S3 managed encryption keys (SSE-S3). Configure replication between the S3 buckets. B. Create a customer managed multi-Region KMS key. Create an S3 bucket in each Region. Configure replication between the S3 buckets. Configure the application to use the KMS key with client-side encryption. C. Create a customer managed KMS key and an S3 bucket in each Region. Configure the S3 buckets to use server-side encryption with Amazon S3 managed encryption keys (SSE-S3). Configure replication between the S3 buckets. D. Create a customer managed KMS key and an S3 bucket in each Region. Configure the S3 buckets to use server-side encryption with AWS KMS keys (SSE- KMS). Configure replication between the S3 buckets.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/81431-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-715-discussion/"
   },
   {
     "question": "A company has an API that receives real-time data from a fleet of monitoring devices. The API stores this data in an Amazon RDS DB instance for later analysis. The amount of data that the monitoring devices send to the API fluctuates. During periods of heavy traffic, the API often returns timeout errors. After an inspection of the logs, the company determines that the database is not capable of processing the volume of write traffic that comes from the API. A solutions architect must minimize the number of connections to the database and must ensure that data is not lost during periods of heavy traffic. Which solution will meet these requirements? A. Increase the size of the DB instance to an instance type that has more available memory. B. Modify the DB instance to be a Multi-AZ DB instance. Configure the application to write to all active RDS DB instances. C. Modify the API to write incoming data to an Amazon Simple Queue Service (Amazon SQS) queue. Use an AWS Lambda function that Amazon SQS invokes to write data from the queue to the database. D. Modify the API to write incoming data to an Amazon Simple Notification Service (Amazon SNS) topic. Use an AWS Lambda function that Amazon SNS invokes to write data from the topic to the database.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/84686-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-716-discussion/"
   },
   {
     "question": "A company is building a shopping application on AWS. The application offers a catalog that changes once each month and needs to scale with traffic volume. The company wants the lowest possible latency from the application. Data from each user's shopping cart needs to be highly available. User session data must be available even if the user is disconnected and reconnects. What should a solutions architect do to ensure that the shopping cart data is preserved at all times? A. Configure an Application Load Balancer to enable the sticky sessions feature (session affinity) for access to the catalog in Amazon Aurora. B. Configure Amazon ElastiCache for Redis to cache catalog data from Amazon DynamoDB and shopping cart data from the userג€™s session. C. Configure Amazon OpenSearch Service (Amazon Elasticsearch Service) to cache catalog data from Amazon DynamoDB and shopping cart data from the user's session. D. Configure an Amazon EC2 instance with Amazon Elastic Block Store (Amazon EBS) storage for the catalog and shopping cart. Configure automated snapshots.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/84375-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-717-discussion/"
   },
   {
     "question": "A company is planning to move its data to an Amazon S3 bucket. The data must be encrypted when it is stored in the S3 bucket. Additionally, the encryption key must be automatically rotated every year. Which solution will meet these requirements with the LEAST operational overhead? A. Move the data to the S3 bucket. Use server-side encryption with Amazon S3 managed encryption keys (SSE-S3). Use the built-in key rotation behavior of SSE-S3 encryption keys. B. Create an AWS Key Management Service (AWS KMS) customer managed key. Enable automatic key rotation. Set the S3 bucket's default encryption behavior to use the customer managed KMS key. Move the data to the S3 bucket. C. Create an AWS Key Management Service (AWS KMS) customer managed key. Set the S3 bucket's default encryption behavior to use the customer managed KMS key Move the data to the S3 bucket. Manually rotate the KMS key every year D. Encrypt the data with customer key material before moving the data to the S3 bucket. Create an AWS Key Management Service (AWS KMS) key without key material. Import the customer key material into the KMS key. Enable automatic key rotation.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/84142-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-718-discussion/"
   },
   {
     "question": "A company is running a web-based game in two Availability Zones in the us-west-2 Region. The web servers use an Application Load Balancer (ALB) in public subnets. The ALB has an SSL certificate from AWS Certificate Manager (ACM) with a custom domain name. The game is written in JavaScript and runs entirely in a user's web browser. The game is increasing in popularity in many countries around the world. The company wants to update the application architecture and optimize costs without compromising performance. What should a solutions architect do to meet these requirements? A. Use Amazon CloudFront and create a global distribution that points to the ALB. Reuse the existing certificate from ACM for the CloudFront distribution. Use Amazon Route 53 to update the application alias to point to the distribution. B. Use AWS CloudFormation to deploy the application stack to AWS Regions near countries where the game is popular. Use ACM to create a new certificate for each application instance. Use Amazon Route 53 with a geolocation routing policy to direct traffic to the local application instance. C. Use Amazon S3 and create an S3 bucket in AWS Regions near countries where the game is popular. Deploy the HTML and JavaScript files to each S3 bucket Use ACM to create a new certificate for each S3 bucket. Use Amazon Route 53 with a geolocation routing policy to direct traffic to the local S3 bucket. D. Use Amazon S3 and create an S3 bucket in us-west-2. Deploy the HTML and JavaScript files to the S3 bucket. Use Amazon CloudFront and create a global distribution with the S3 bucket as the origin. Use ACM to create a new certificate for the distribution. Use Amazon Route 53 to update the application alias to point to the distribution.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/81432-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-721-discussion/"
   },
   {
     "question": "An image-processing company has a web application that users use to upload images. The application uploads the images into an Amazon S3 bucket. The company has set up S3 event notifications to publish the object creation events to an Amazon Simple Queue Service (Amazon SQS) standard queue. The SQS queue serves as the event source for an AWS Lambda function that processes the images and sends the results to users through email. Users report that they are receiving multiple email messages for every uploaded image. A solutions architect determines that SQS messages are invoking the Lambda function more than once, resulting in multiple email messages. What should the solutions architect do to resolve this issue with the LEAST operational overhead? A. Set up long polling in the SQS queue by increasing the ReceiveMessage wait time to 30 seconds. B. Change the SQS standard queue to an SQS FIFO queue. Use the message deduplication ID to discard duplicate messages. C. Increase the visibility timeout in the SQS queue to a value that is greater than the total of the function timeout and the batch window timeout. D. Modify the Lambda function to delete each message from the SQS queue immediately after the message is read before processing.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/83096-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-722-discussion/"
   },
   {
     "question": "A company has a business system that generates hundreds of reports each day. The business system saves the reports to a network share in CSV format. The company needs to store this data in the AWS Cloud in near-real time for analysis. Which solution will meet these requirements with the LEAST administrative overhead? A. Use AWS DataSync to transfer the files to Amazon S3. Create a scheduled task that runs at the end of each day. B. Create an Amazon S3 File Gateway. Update the business system to use a new network share from the S3 File Gateway. C. Use AWS DataSync to transfer the files to Amazon S3. Create an application that uses the DataSync API in the automation workflow. D. Deploy an AWS Transfer for SFTP endpoint. Create a script that checks for new files on the network share and uploads the new files by using SFTP.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/85276-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-723-discussion/"
   },
   {
     "question": "A company wants to run an in-memory database for a latency-sensitive application that runs on Amazon EC2 instances. The application processes more than 100,000 transactions each minute and requires high network throughput. A solutions architect needs to provide a cost-effective network design that minimizes data transfer charges. Which solution meets these requirements? A. Launch all EC2 instances in the same Availability Zone within the same AWS Region. Specify a placement group with cluster strategy when launching EC2 instances. B. Launch all EC2 instances in different Availability Zones within the same AWS Region. Specify a placement group with partition strategy when launching EC2 instances. C. Deploy an Auto Scaling group to launch EC2 instances in different Availability Zones based on a network utilization target. D. Deploy an Auto Scaling group with a step scaling policy to launch EC2 instances in different Availability Zones.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/81434-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-724-discussion/"
   },
   {
     "question": "A company's application is having performance issues. The application is stateful and needs to complete in-memory tasks on Amazon EC2 instances. The company used AWS CloudFormation to deploy infrastructure and used the M5 EC2 instance family. As traffic increased, the application performance degraded. Users are reporting delays when the users attempt to access the application. Which solution will resolve these issues in the MOST operationally efficient way? A. Replace the EC2 instances with T3 EC2 instances that run in an Auto Scaling group. Make the changes by using the AWS Management Console. B. Modify the CloudFormation templates to run the EC2 instances in an Auto Scaling group. Increase the desired capacity and the maximum capacity of the Auto Scaling group manually when an increase is necessary. C. Modify the CloudFormation templates. Replace the EC2 instances with R5 EC2 instances. Use Amazon CloudWatch built-in EC2 memory metrics to track the application performance for future capacity planning. D. Modify the CloudFormation templates. Replace the EC2 instances with R5 EC2 instances. Deploy the Amazon CloudWatch agent on the EC2 instances to generate custom application latency metrics for future capacity planning.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/85602-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-727-discussion/"
   },
   {
     "question": "A company is making a prototype of the infrastructure for its new website by manually provisioning the necessary infrastructure. This infrastructure includes an Auto Scaling group, an Application Load Balancer, and an Amazon RDS database. After the configuration has been thoroughly validated, the company wants the capability to immediately deploy the infrastructure for development and production use in two Availability Zones in an automated fashion. What should a solutions architect recommend to meet these requirements? A. Use AWS Systems Manager to replicate and provision the prototype infrastructure in two Availability Zones. B. Define the infrastructure as a template by using the prototype infrastructure as a guide. Deploy the infrastructure with AWS CloudFormation. C. Use AWS Config to record the inventory of resources that are used in the prototype infrastructure. Use AWS Config to deploy the prototype infrastructure into two Availability Zones. D. Use AWS Elastic Beanstalk and configure it to use an automated reference to the prototype infrastructure to automatically deploy new environments in two Availability Zones.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/87865-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-728-discussion/"
   },
   {
     "question": "A company uses 50 TB of data for reporting. The company wants to move this data from on premises to AWS. A custom application in the company's data center runs a weekly data transformation job. The company plans to pause the application until the data transfer is complete and needs to begin the transfer process as soon as possible. The data center does not have any available network bandwidth for additional workloads. A solutions architect must transfer the data and must configure the transformation job to continue to run in the AWS Cloud. Which solution will meet these requirements with the LEAST operational overhead? A. Use AWS DataSync to move the data. Create a custom transformation job by using AWS Glue. B. Order an AWS Snowcone device to move the data. Deploy the transformation application to the device. C. Order an AWS Snowball Edge Storage Optimized device. Copy the data to the device. Create a custom transformation job by using AWS Glue. D. Order an AWS Snowball Edge Storage Optimized device that includes Amazon EC2 compute. Copy the data to the device. Create a new EC2 instance on AWS to run the transformation application.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/96577-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-729-discussion/"
   },
   {
     "question": "A developer has an application that uses an AWS Lambda function to upload files to Amazon S3 and needs the required permissions to perform the task. The developer already has an IAM user with valid IAM credentials required for Amazon S3. What should a solutions architect do to grant the permissions? A. Add required IAM permissions in the resource policy of the Lambda function. B. Create a signed request using the existing IAM credentials in the Lambda function. C. Create a new IAM user and use the existing IAM credentials in the Lambda function. D. Create an IAM execution role with the required permissions and attach the IAM role to the Lambda function.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/111112-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-730-discussion/"
   },
   {
     "question": "A payment processing company records all voice communication with its customers and stores the audio files in an Amazon S3 bucket. The company needs to capture the text from the audio files. The company must remove from the text any personally identifiable information (PII) that belongs to customers. What should a solutions architect do to meet these requirements? A. Process the audio files by using Amazon Kinesis Video Streams. Use an AWS Lambda function to scan for known PII patterns. B. When an audio file is uploaded to the S3 bucket, invoke an AWS Lambda function to start an Amazon Textract task to analyze the call recordings. C. Configure an Amazon Transcribe transcription job with PII redaction turned on. When an audio file is uploaded to the S3 bucket, invoke an AWS Lambda function to start the transcription job. Store the output in a separate S3 bucket. D. Create an Amazon Connect contact flow that ingests the audio files with transcription turned on. Embed an AWS Lambda function to scan for known PII patterns. Use Amazon EventBridge (Amazon CloudWatch Events) to start the contact flow when an audio file is uploaded to the S3 bucket.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/87927-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-731-discussion/"
   },
   {
     "question": "A company runs a global web application on Amazon EC2 instances behind an Application Load Balancer. The application stores data in Amazon Aurora. The company needs to create a disaster recovery solution and can tolerate up to 30 minutes of downtime and potential data loss. The solution does not need to handle the load when the primary infrastructure is healthy. What should a solutions architect do to meet these requirements? A. Deploy the application with the required infrastructure elements in place. Use Amazon Route 53 to configure active-passive failover. Create an Aurora Replica in a second AWS Region. B. Host a scaled-down deployment of the application in a second AWS Region. Use Amazon Route 53 to configure active-active failover. Create an Aurora Replica in the second Region. C. Replicate the primary infrastructure in a second AWS Region. Use Amazon Route 53 to configure active-active failover. Create an Aurora database that is restored from the latest snapshot. D. Back up data with AWS Backup. Use the backup to create the required infrastructure in a second AWS Region. Use Amazon Route 53 to configure active- passive failover. Create an Aurora second primary instance in the second Region.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/81439-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-732-discussion/"
   },
   {
     "question": "A solutions architect is investigating AWS file storage solutions that can be used with a company's on-premises Linux servers and applications. The company has an existing VPN connection set up between the company's VPC and its on-premises network. Which AWS services should the solutions architect use? (Choose two.) A. AWS Backup B. AWS DataSync C. AWS Snowball Edge D. AWS Storage Gateway E. Amazon Elastic File System (Amazon EFS)",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/84689-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-735-discussion/"
   },
   {
     "question": "A company hosts a two-tier application on Amazon EC2 instances and Amazon RDS. The application's demand varies based on the time of day. The load is minimal after work hours and on weekends. The EC2 instances run in an EC2 Auto Scaling group that is configured with a minimum of two instances and a maximum of five instances. The application must be available at all times, but the company is concerned about overall cost. Which solution meets the availability requirement MOST cost-effectively? A. Use all EC2 Spot Instances. Stop the RDS database when it is not in use. B. Purchase EC2 Instance Savings Plans to cover five EC2 instances. Purchase an RDS Reserved DB Instance. C. Purchase two EC2 Reserved Instances. Use up to three additional EC2 Spot Instances as needed. Stop the RDS database when it is not in use. D. Purchase EC2 Instance Savings Plans to cover two EC2 instances. Use up to three additional EC2 On-Demand Instances as needed. Purchase an RDS Reserved DB Instance.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/81440-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-736-discussion/"
   },
   {
     "question": "A solutions architect must design a highly available infrastructure for a website. The website is powered by Windows web servers that run on Amazon EC2 instances. The solutions architect must implement a solution that can mitigate a large-scale DDoS attack that originates from thousands of IP addresses. Downtime is not acceptable for the website. Which actions should the solutions architect take to protect the website from such an attack? (Choose two.) A. Use AWS Shield Advanced to stop the DDoS attack. B. Configure Amazon GuardDuty to automatically block the attackers. C. Configure the website to use Amazon CloudFront for both static and dynamic content. D. Use an AWS Lambda function to automatically add attacker IP addresses to VPC network ACLs. E. Use EC2 Spot Instances in an Auto Scaling group with a target tracking scaling policy that is set to 80% CPU utilization.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/83890-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-737-discussion/"
   },
   {
     "question": "A solutions architect is designing a customer-facing application for a company. The application's database will have a clearly defined access pattern throughout the year and will have a variable number of reads and writes that depend on the time of year. The company must retain audit records for the database for 7 days. The recovery point objective (RPO) must be less than 5 hours. Which solution meets these requirements? A. Use Amazon DynamoDB with auto scaling Use on-demand backups and Amazon DynamoDB Streams B. Use Amazon Redshift. Configure concurrency scaling. Activate audit logging. Perform database snapshots every 4 hours C. Use Amazon RDS with Provisioned IOPS Activate the database auditing parameter. Perform database snapshots every 5 hours D. Use Amazon Aurora MySQL with auto scaling. Activate the database auditing parameter",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/111115-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-739-discussion/"
   },
   {
     "question": "A company is running a web application on Amazon EC2 instances in an Auto Scaling group. The application uses a database that runs on an Amazon RDS for PostgreSQL DB instance. The application performs slowly as traffic increases, and the database experiences a heavy read load during periods of high traffic. Which actions should a solutions architect take to resolve these performance issues? (Choose two.) A. Enable auto scaling for the DB instance. B. Create a read replica for the DB instance. Configure the application to send read traffic to the read replica. C. Enable Multi-AZ for the DB instance. Configure the application to send read traffic to the standby DB instance. D. Create an Amazon ElastiCache cluster. Configure the application to cache query results in the ElastiCache cluster. E. Configure the Auto Scaling group subnets to ensure that the EC2 instances are provisioned in the same Availability Zone as the DB instance.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/87932-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-740-discussion/"
   },
   {
     "question": "A company runs demonstration environments for its customers on Amazon EC2 instances. Each environment is isolated in its own VPC. The company's operations team needs to be notified when RDP or SSH access to an environment has been established. What should a solutions architect recommend to meet these requirements? A. Configure Amazon CloudWatch Application Insights to create AWS Systems Manager OpsItems when RDP or SSH access is detected. B. Configure the EC2 instances with an IAM instance profile that has an IAM role with the AmazonSSMManagedInstanceCore policy attached. C. Publish VPC flow logs to Amazon CloudWatch Logs. Create required metric filters. Create an Amazon CloudWatch metric alarm with a notification action for when the alarm is in the ALARM state. D. Configure an Amazon EventBridge (Amazon CloudWatch Events) rule to listen for events of type EC2 Instance State-change Notification. Configure an Amazon Simple Notification Service (Amazon SNS) topic as a target. Subscribe the operations team to the topic.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/99382-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-741-discussion/"
   },
   {
     "question": "A company recently created a disaster recovery site in a different AWS Region. The company needs to transfer large amounts of data back and forth between NFS file systems in the two Regions on a periodic basis. Which solution will meet these requirements with the LEAST operational overhead? A. Use AWS DataSync. B. Use AWS Snowball devices. C. Set up an SFTP server on Amazon EC2. D. Use AWS Database Migration Service (AWS DMS).",
     "options": {},
-    "most_voted": ""
+    "most_voted": "",
+    "url": "https://www.examtopics.com/discussions/amazon/view/99381-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-742-discussion/"
   },
   {
     "question": "A company wants to run a gaming application on Amazon EC2 instances that are part of an Auto Seating group in the AWS Cloud. The application will transmit data by using UDP packets. The company wants to ensure that the application can scale out and in as traffic increases and decreases. What should a solutions architect do to meet these requirements? A. Attach a Network Load Balancer to the Auto Scaling group. B. Attach an Application Load Balancer to the Auto Scaling group. C. Deploy an Amazon Route 53 record set with a weighted policy to route traffic appropriately. D. Deploy a NAT instance that is configured with port forwarding to the EC2 instances in the Auto Scaling group.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/98427-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-743-discussion/"
   },
   {
     "question": "A company uses an Amazon S3 bucket as its data lake storage platform. The S3 bucket contains a massive amount of data that is accessed randomly by multiple teams and hundreds of applications. The company wants to reduce the S3 storage costs and provide immediate availability for frequently accessed objects. What is the MOST operationally efficient solution that meets these requirements? A. Create an S3 Lifecycle rule to transition objects to the S3 Intelligent-Tiering storage class. B. Store objects in Amazon S3 Glacier. Use S3 Select to provide applications with access to the data. C. Use data from S3 storage class analysis to create S3 Lifecycle rules to automatically transition objects to the S3 Standard-Infrequent Access (S3 Standard-IA) storage class. D. Transition objects to the S3 Standard-Infrequent Access (S3 Standard-IA) storage class. Create an AWS Lambda function to transition objects to the S3 Standard storage class when they are accessed by an application.",
     "options": {},
-    "most_voted": ""
+    "most_voted": "",
+    "url": "https://www.examtopics.com/discussions/amazon/view/99383-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-744-discussion/"
   },
   {
     "question": "A company is using a SQL database to store movie data that is publicly accessible. The database runs on an Amazon RDS Single-AZ DB instance. A script runs queries at random intervals each day to record the number of new movies that have been added to the database. The script must report a final total during business hours. The company's development team notices that the database performance is inadequate for development tasks when the script is running. A solutions architect must recommend a solution to resolve this issue. Which solution will meet this requirement with the LEAST operational overhead? A. Modify the DB instance to be a Multi-AZ deployment. B. Create a read replica of the database. Configure the script to query only the read replica. C. Instruct the development team to manually export the entries in the database at the end of each day. D. Use Amazon ElastiCache to cache the common queries that the script runs against the database.",
     "options": {},
-    "most_voted": ""
+    "most_voted": "",
+    "url": "https://www.examtopics.com/discussions/amazon/view/99384-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-745-discussion/"
   },
   {
     "question": "An application that is hosted on Amazon EC2 instances needs to access an Amazon S3 bucket. Traffic must not traverse the internet. How should a solutions architect configure access to meet these requirements? A. Create a private hosted zone by using Amazon Route 53. B. Set up a gateway VPC endpoint for Amazon S3 in the VPC. C. Configure the EC2 instances to use a NAT gateway to access the S3 bucket. D. Establish an AWS Site-to-Site VPN connection between the VPC and the S3 bucket.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/84800-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-746-discussion/"
   },
   {
     "question": "A company wants to build a data lake on AWS from data that is stored in an on-premises Oracle relational database. The data lake must receive ongoing updates from the on-premises database. Which solution will meet these requirements with the LEAST operational overhead? A. Use AWS DataSync to transfer the data to Amazon S3. Use AWS Glue to transform the data and integrate the data into a data lake. B. Use AWS Snowball to transfer the data to Amazon S3. Use AWS Batch to transform the data and integrate the data into a data lake. C. Use AWS Database Migration Service (AWS DMS) to transfer the data to Amazon S3. Use AWS Glue to transform the data and integrate the data into a data lake. D. Use an Amazon EC2 instance to transfer the data to Amazon S3. Configure the EC2 instance to transform the data and integrate the data into a data lake.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/99385-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-747-discussion/"
   },
   {
     "question": "A company is deploying a two-tier web application in a VPC. The web tier is using an Amazon EC2 Auto Scaling group with public subnets that span multiple Availability Zones. The database tier consists of Amazon RDS for MySQL DB instance in separate private subnets. The web tier requires access to the database to retrieve product information. The web application is not working as intended. The web application reports that it cannot connect to the database. The database is confirmed to be up and running. All configurations for the network ACLs, security groups, and route tables are still in their default states. What should a solutions architect recommend to fix the application? A. Add an explicit rule to the private subnetג€™s network ACL to allow traffic from the web tierג€™s EC2 instances. B. Add a route in the VPC route table to allow traffic between the web tier's EC2 instances and the database tier. C. Deploy the web tier's EC2 instances and the database tiers RDs instance into two separate VPCs, and configure VPC peering. D. Add an inbound rule to the security group of the database tier's RDS Instance to allow traffic from the web tier's security group.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/81445-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-748-discussion/"
   },
   {
     "question": "A solutions architect needs to implement a solution to reduce a company's storage costs. All the company's data is in the Amazon S3 Standard storage class. The company must keep all data for at least 25 years. Data from the most recent 2 years must be highly available and immediately retrievable. Which solution will meet these requirements? A. Set up an S3 Lifecycle policy to transition objects to S3 Glacier Deep Archive immediately. B. Set up an S3 Lifecycle policy to transition objects to S3 Glacier Deep Archive after 2 years. C. Use S3 Intelligent-Tiering. Activate the archiving option to ensure that data is archived in S3 Glacier Deep Archive. D. Set up an S3 Lifecycle policy to transition objects to S3 One Zone-Infrequent Access (S3 One Zone-IA) immediately and to S3 Glacier Deep Archive after 2 years.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/93188-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-750-discussion/"
   },
   {
     "question": "A company recently migrated its entire IT environment to the AWS Cloud. The company discovers that users are provisioning oversized Amazon EC2 instances and modifying security group rules without using the appropriate change control process. A solutions architect must devise a strategy to track and audit these inventory and configuration changes. Which actions should the solutions architect take to meet these requirements? (Choose two.) A. Enable AWS CloudTrail and use it for auditing. B. Use data lifecycle policies for the Amazon EC2 instances. C. Enable AWS Trusted Advisor and reference the security dashboard. D. Enable AWS Config and create rules for auditing and compliance purposes. E. Restore previous resource configurations with an AWS CloudFormation template.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/81446-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-751-discussion/"
   },
   {
     "question": "A company hosts a multiplayer gaming application on AWS. The company wants the application to read data with sub-millisecond latency and run one-time queries on historical data. Which solution will meet these requirements with the LEAST operational overhead? A. Use Amazon RDS for data that is frequently accessed. Run a periodic custom script to export the data to an Amazon S3 bucket. B. Store the data directly in an Amazon S3 bucket. Implement an S3 Lifecycle policy to move older data to S3 Glacier Deep Archive for long-term storage. Run one-time queries on the data in Amazon S3 by using Amazon Athena. C. Use Amazon DynamoDB with DynamoDB Accelerator (DAX) for data that is frequently accessed. Export the data to an Amazon S3 bucket by using DynamoDB table export. Run one-time queries on the data in Amazon S3 by using Amazon Athena. D. Use Amazon DynamoDB for data that is frequently accessed. Turn on streaming to Amazon Kinesis Data Streams. Use Amazon Kinesis Data Firehose to read the data from Kinesis Data Streams. Store the records in an Amazon S3 bucket.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/111117-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-752-discussion/"
   },
   {
     "question": "A company's web application consists of an Amazon API Gateway API in front of an AWS Lambda function and an Amazon DynamoDB database. The Lambda function handles the business logic, and the DynamoDB table hosts the data. The application uses Amazon Cognito user pools to identify the individual users of the application. A solutions architect needs to update the application so that only users who have a subscription can access premium content. Which solution will meet this requirement with the LEAST operational overhead? A. Enable API caching and throttling on the API Gateway API. B. Set up AWS WAF on the API Gateway API. Create a rule to filter users who have a subscription. C. Apply fine-grained IAM permissions to the premium content in the DynamoDB table. D. Implement API usage plans and API keys to limit the access of users who do not have a subscription.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/85587-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-753-discussion/"
   },
   {
     "question": "A company wants to migrate its existing on-premises monolithic application to AWS. The company wants to keep as much of the front-end code and the backend code as possible. However, the company wants to break the application into smaller applications. A different team will manage each application. The company needs a highly scalable solution that minimizes operational overhead. Which solution will meet these requirements? A. Host the application on AWS Lambda. Integrate the application with Amazon API Gateway. B. Host the application with AWS Amplify. Connect the application to an Amazon API Gateway API that is integrated with AWS Lambda. C. Host the application on Amazon EC2 instances. Set up an Application Load Balancer with EC2 instances in an Auto Scaling group as targets. D. Host the application on Amazon Elastic Container Service (Amazon ECS). Set up an Application Load Balancer with Amazon ECS as the target.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/85590-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-754-discussion/"
   },
   {
     "question": "A gaming company wants to launch a new internet-facing application in multiple AWS Regions. The application will use the TCP and UDP protocols for communication. The company needs to provide high availability and minimum latency for global users. Which combination of actions should a solutions architect take to meet these requirements? (Choose two.) A. Create internal Network Load Balancers in front of the application in each Region. B. Create external Application Load Balancers in front of the application in each Region. C. Create an AWS Global Accelerator accelerator to route traffic to the load balancers in each Region. D. Configure Amazon Route 53 to use a geolocation routing policy to distribute the traffic. E. Configure Amazon CloudFront to handle the traffic and route requests to the application in each Region.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/100868-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-756-discussion/"
   },
   {
     "question": "A company is planning to build a high performance computing (HPC) workload as a service solution that is hosted on AWS. A group of 16 Amazon EC2 Linux instances requires the lowest possible latency for node-to-node communication. The instances also need a shared block device volume for high-performing storage. Which solution will meet these requirements? A. Use a cluster placement group. Attach a single Provisioned IOPS SSD Amazon Elastic Block Store (Amazon EBS) volume to all the instances by using Amazon EBS Multi-Attach. B. Use a cluster placement group. Create shared file systems across the instances by using Amazon Elastic File System (Amazon EFS). C. Use a partition placement group. Create shared file systems across the instances by using Amazon Elastic File System (Amazon EFS). D. Use a spread placement group. Attach a single Provisioned IOPS SSD Amazon Elastic Block Store (Amazon EBS) volume to all the instances by using Amazon EBS Multi-Attach.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/83867-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-757-discussion/"
   },
   {
     "question": "A company needs to keep user transaction data in an Amazon DynamoDB table. The company must retain the data for 7 years. What is the MOST operationally efficient solution that meets these requirements? A. Use DynamoDB point-in-time recovery to back up the table continuously. B. Use AWS Backup to create backup schedules and retention policies for the table. C. Create an on-demand backup of the table by using the DynamoDB console. Store the backup in an Amazon S3 bucket. Set an S3 Lifecycle configuration for the S3 bucket. D. Create an Amazon EventBridge (Amazon CloudWatch Events) rule to invoke an AWS Lambda function. Configure the Lambda function to back up the table and to store the backup in an Amazon S3 bucket. Set an S3 Lifecycle configuration for the S3 bucket.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/83860-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-758-discussion/"
   },
   {
     "question": "A company used an Amazon RDS for MySQL DB instance during application testing. Before terminating the DB instance at the end of the test cycle, a solutions architect created two backups. The solutions architect created the first backup by using the mysqldump utility to create a database dump. The solutions architect created the second backup by enabling the final DB snapshot option on RDS termination. The company is now planning for a new test cycle and wants to create a new DB instance from the most recent backup. The company has chosen a MySQL- compatible edition of Amazon Aurora to host the DB instance. Which solutions will create the new DB instance? (Choose two.) A. Import the RDS snapshot directly into Aurora. B. Upload the RDS snapshot to Amazon S3. Then import the RDS snapshot into Aurora. C. Upload the database dump to Amazon S3. Then import the database dump into Aurora. D. Use AWS Database Migration Service (AWS DMS) to import the RDS snapshot into Aurora. E. Upload the database dump to Amazon S3. Then use AWS Database Migration Service (AWS DMS) to import the database dump into Aurora.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/85313-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-760-discussion/"
   },
   {
     "question": "A company wants to measure the effectiveness of its recent marketing campaigns. The company performs batch processing on .csv files of sales data and stores the results in an Amazon S3 bucket once every hour. The S3 bucket contains petabytes of objects. The company runs one-time queries in Amazon Athena to determine which products are most popular on a particular date for a particular region. Queries sometimes fail or take longer than expected to finish running. Which actions should a solutions architect take to improve the query performance and reliability? (Choose two.) A. Reduce the S3 object sizes to less than 128 MB. B. Partition the data by date and region in Amazon S3. C. Store the files as large, single objects in Amazon S3. D. Use Amazon Kinesis Data Analytics to run the queries as part of the batch processing operation. E. Use an AWS Glue extract, transform, and load (ETL) process to convert the .csv files into Apache Parquet format.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/86458-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-761-discussion/"
   },
   {
     "question": "A company's reporting system delivers hundreds of .csv files to an Amazon S3 bucket each day. The company must convert these files to Apache Parquet format and must store the files in a transformed data bucket. Which solution will meet these requirements with the LEAST development effort? A. Create an Amazon EMR cluster with Apache Spark installed. Write a Spark application to transform the data. Use EMR File System (EMRFS) to write files to the transformed data bucket. B. Create an AWS Glue crawler to discover the data. Create an AWS Glue extract, transform, and load (ETL) job to transform the data. Specify the transformed data bucket in the output step. C. Use AWS Batch to create a job definition with Bash syntax to transform the data and output the data to the transformed data bucket. Use the job definition to submit a job. Specify an array job as the job type. D. Create an AWS Lambda function to transform the data and output the data to the transformed data bucket. Configure an event notification for the S3 bucket. Specify the Lambda function as the destination for the event notification.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/111118-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-762-discussion/"
   },
   {
     "question": "A company is developing an application that provides order shipping statistics for retrieval by a REST API. The company wants to extract the shipping statistics, organize the data into an easy-to-read HTML format, and send the report to several email addresses at the same time every morning. Which combination of steps should a solutions architect take to meet these requirements? (Choose two.) A. Configure the application to send the data to Amazon Kinesis Data Firehose. B. Use Amazon Simple Email Service (Amazon SES) to format the data and to send the report by email. C. Create an Amazon EventBridge (Amazon CloudWatch Events) scheduled event that invokes an AWS Glue job to query the application's API for the data. D. Create an Amazon EventBridge (Amazon CloudWatch Events) scheduled event that invokes an AWS Lambda function to query the application's API for the data. E. Store the application data in Amazon S3. Create an Amazon Simple Notification Service (Amazon SNS) topic as an S3 event destination to send the report by email.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/111186-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-764-discussion/"
   },
   {
     "question": "A company hosts a three-tier ecommerce application on a fleet of Amazon EC2 instances. The instances run in an Auto Scaling group behind an Application Load Balancer (ALB). All ecommerce data is stored in an Amazon RDS for MariaDB Multi-AZ DB instance. The company wants to optimize customer session management during transactions. The application must store session data durably. Which solutions will meet these requirements? (Choose two.) A. Turn on the sticky sessions feature (session affinity) on the ALB. B. Use an Amazon DynamoDB table to store customer session information. C. Deploy an Amazon Cognito user pool to manage user session information. D. Deploy an Amazon ElastiCache for Redis cluster to store customer session information. E. Use AWS Systems Manager Application Manager in the application to manage user session information.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/81486-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-765-discussion/"
   },
   {
     "question": "A company has a serverless website with millions of objects in an Amazon S3 bucket. The company uses the S3 bucket as the origin for an Amazon CloudFront distribution. The company did not set encryption on the S3 bucket before the objects were loaded. A solutions architect needs to enable encryption for all existing objects and for all objects that are added to the S3 bucket in the future. Which solution will meet these requirements with the LEAST amount of effort? A. Create a new S3 bucket. Turn on the default encryption settings for the new S3 bucket. Download all existing objects to temporary local storage. Upload the objects to the new S3 bucket. B. Turn on the default encryption settings for the S3 bucket. Use the S3 Inventory feature to create a .csv file that lists the unencrypted objects. Run an S3 Batch Operations job that uses the copy command to encrypt those objects. C. Create a new encryption key by using AWS Key Management Service (AWS KMS). Change the settings on the S3 bucket to use server-side encryption with AWS KMS managed encryption keys (SSE-KMS). Turn on versioning for the S3 bucket. D. Navigate to Amazon S3 in the AWS Management Console. Browse the S3 bucketג€™s objects. Sort by the encryption field. Select each unencrypted object. Use the Modify button to apply default encryption settings to every unencrypted object in the S3 bucket.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/93042-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-766-discussion/"
   },
   {
     "question": "A company deploys Amazon EC2 instances that run in a VPC. The EC2 instances load source data into Amazon S3 buckets so that the data can be processed in the future. According to compliance laws, the data must not be transmitted over the public internet. Servers in the company's on-premises data center will consume the output from an application that runs on the EC2 instances. Which solution will meet these requirements? A. Deploy an interface VPC endpoint for Amazon EC2. Create an AWS Site-to-Site VPN connection between the company and the VPC. B. Deploy a gateway VPC endpoint for Amazon S3. Set up an AWS Direct Connect connection between the on-premises network and the VPC. C. Set up an AWS Transit Gateway connection from the VPC to the S3 buckets. Create an AWS Site-to-Site VPN connection between the company and the VPC. D. Set up proxy EC2 instances that have routes to NAT gateways. Configure the proxy EC2 instances to fetch S3 data and feed the application instances.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/86208-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-769-discussion/"
   },
   {
     "question": "A company is hosting its website on Amazon S3 and is using Amazon CloudFront to cache content. The company has an upcoming product launch. An employee accidentally published marketing content to the website before the official release of the product. The company needs to remove the marketing content from the website as quickly as possible. Which solution will meet these requirements? A. Deploy the updated version of the website to another S3 bucket. Update the origin for CloudFront. B. Delete the marketing content in the existing S3 bucket. Invalidate the file path in CloudFront. C. Create a new CloudFront cache policy with a low TTL. Associate the new policy with the existing CloudFront distribution. D. Delete the marketing content in the existing S3 bucket. Update the S3 bucket policy to block requests to the file path.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88030-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-770-discussion/"
   },
   {
     "question": "A doctor's office is moving all of its patient data to the AWS Cloud. The office needs to retain all the data indefinitely, but the data is rarely accessed after a year. The data must be immediately available during the first year. However, to minimize cost, the office is willing to wait a day for data that is more than 1 year old to become available. Which combination of actions should a solutions architect take to meet these requirements MOST cost-effectively? (Choose two.) A. Create an Amazon S3 Lifecycle transition rule to move the data to S3 Glacier after a year. B. Create an Amazon S3 Lifecycle transition rule to move the data to S3 Glacier Deep Archive after a year. C. Create an Amazon S3 bucket for the data. Store data in the S3 bucket by using the S3 Glacier storage class. D. Create an Amazon S3 bucket for the data. Store data in the bucket by using the S3 Standard storage class. E. Create an Amazon S3 bucket for the data. Store data in the bucket by using the S3 Intelligent-Tiering storage class.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/82683-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-774-discussion/"
   },
   {
     "question": "A company is running a critical business application on Amazon EC2 instances behind an Application Load Balancer. The EC2 instances run in an Auto Scaling group and access an Amazon RDS DB instance. The design did not pass an operational review because the EC2 instances and the DB instance are all located in a single Availability Zone. A solutions architect must update the design to use a second Availability Zone. Which solution will make the application highly available? A. Provision a subnet in each Availability Zone. Configure the Auto Scaling group to distribute the EC2 instances across both Availability Zones. Configure the DB instance with connections to each network. B. Provision two subnets that extend across both Availability Zones. Configure the Auto Scaling group to distribute the EC2 instances across both Availability Zones. Configure the DB instance with connections to each network. C. Provision a subnet in each Availability Zone. Configure the Auto Scaling group to distribute the EC2 instances across both Availability Zones. Configure the DB instance for Multi-AZ deployment. D. Provision a subnet that extends across both Availability Zones. Configure the Auto Scaling group to distribute the EC2 instances across both Availability Zones. Configure the DB instance for Multi-AZ deployment.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/111189-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-776-discussion/"
   },
   {
     "question": "An image hosting company uploads its large assets to Amazon S3 Standard buckets. The company uses multipart upload in parallel by using S3 APIs and overwrites if the same object is uploaded again. For the first 30 days after upload, the objects will be accessed frequently. The objects will be used less frequently after 30 days, but the access patterns for each object will be inconsistent. The company must optimize its S3 storage costs while maintaining high availability and resiliency of stored assets. Which combination of actions should a solutions architect recommend to meet these requirements? (Choose two.) A. Move assets to S3 Intelligent-Tiering after 30 days. B. Configure an S3 Lifecycle policy to clean up incomplete multipart uploads. C. Configure an S3 Lifecycle policy to clean up expired object delete markers. D. Move assets to S3 Standard-Infrequent Access (S3 Standard-IA) after 30 days. E. Move assets to S3 One Zone-Infrequent Access (S3 One Zone-IA) after 30 days.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/84533-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-777-discussion/"
   },
   {
     "question": "A company needs to move data from an Amazon EC2 instance to an Amazon S3 bucket. The company must ensure that no API calls and no data are routed through public internet routes. Only the EC2 instance can have access to upload data to the S3 bucket. Which solution will meet these requirements? A. Create an interface VPC endpoint for Amazon S3 in the subnet where the EC2 instance is located. Attach a resource policy to the S3 bucket to only allow the EC2 instance's IAM role for access. B. Create a gateway VPC endpoint for Amazon S3 in the Availability Zone where the EC2 instance is located. Attach appropriate security groups to the endpoint. Attach a resource policy to the S3 bucket to only allow the EC2 instance's IAM role for access. C. Run the nslookup tool from inside the EC2 instance to obtain the private IP address of the S3 bucket's service API endpoint. Create a route in the VPC route table to provide the EC2 instance with access to the S3 bucket. Attach a resource policy to the S3 bucket to only allow the EC2 instance's IAM role for access. D. Use the AWS provided, publicly available ip-ranges.json file to obtain the private IP address of the S3 bucket's service API endpoint. Create a route in the VPC route table to provide the EC2 instance with access to the S3 bucket. Attach a resource policy to the S3 bucket to only allow the EC2 instance's IAM role for access.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/83857-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-778-discussion/"
   },
   {
     "question": "A company has a three-tier web application that is deployed on AWS. The web servers are deployed in a public subnet in a VPC. The application servers and database servers are deployed in private subnets in the same VPC. The company has deployed a third-party virtual firewall appliance from AWS Marketplace in an inspection VPC. The appliance is configured with an IP interface that can accept IP packets. A solutions architect needs to integrate the web application with the appliance to inspect all traffic to the application before the traffic reaches the web server. Which solution will meet these requirements with the LEAST operational overhead? A. Create a Network Load Balancer in the public subnet of the application's VPC to route the traffic to the appliance for packet inspection. B. Create an Application Load Balancer in the public subnet of the application's VPC to route the traffic to the appliance for packet inspection. C. Deploy a transit gateway in the inspection VPC. Configure route tables to route the incoming packets through the transit gateway. D. Deploy a Gateway Load Balancer in the inspection VPC. Create a Gateway Load Balancer endpoint to receive the incoming packets and forward the packets to the appliance.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/84543-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-780-discussion/"
   },
   {
     "question": "A company collects data from thousands of remote devices by using a RESTful web services application that runs on an Amazon EC2 instance. The EC2 instance receives the raw data, transforms the raw data, and stores all the data in an Amazon S3 bucket. The number of remote devices will increase into the millions soon. The company needs a highly scalable solution that minimizes operational overhead. Which combination of steps should a solutions architect take to meet these requirements? (Choose two.) A. Use AWS Glue to process the raw data in Amazon S3. B. Use Amazon Route 53 to route traffic to different EC2 instances. C. Add more EC2 instances to accommodate the increasing amount of incoming data. D. Send the raw data to Amazon Simple Queue Service (Amazon SQS). Use EC2 instances to process the data. E. Use Amazon API Gateway to send the raw data to an Amazon Kinesis data stream. Configure Amazon Kinesis Data Firehose to use the data stream as a source to deliver the data to Amazon S3.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/83387-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-781-discussion/"
   },
   {
     "question": "A company is implementing new data retention policies for all databases that run on Amazon RDS DB instances. The company must retain daily backups for a minimum period of 2 years. The backups must be consistent and restorable. Which solution should a solutions architect recommend to meet these requirements? A. Create a backup vault in AWS Backup to retain RDS backups. Create a new backup plan with a daily schedule and an expiration period of 2 years after creation. Assign the RDS DB instances to the backup plan. B. Configure a backup window for the RDS DB instances for daily snapshots. Assign a snapshot retention policy of 2 years to each RDS DB instance. Use Amazon Data Lifecycle Manager (Amazon DLM) to schedule snapshot deletions. C. Configure database transaction logs to be automatically backed up to Amazon CloudWatch Logs with an expiration period of 2 years. D. Configure an AWS Database Migration Service (AWS DMS) replication task. Deploy a replication instance, and configure a change data capture (CDC) task to stream database changes to Amazon S3 as the target. Configure S3 Lifecycle policies to delete the snapshots after 2 years.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/111190-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-782-discussion/"
   },
   {
     "question": "A company wants to create a mobile app that allows users to stream slow-motion video clips on their mobile devices. Currently, the app captures video clips and uploads the video clips in raw format into an Amazon S3 bucket. The app retrieves these video clips directly from the S3 bucket. However, the videos are large in their raw format. Users are experiencing issues with buffering and playback on mobile devices. The company wants to implement solutions to maximize the performance and scalability of the app while minimizing operational overhead. Which combination of solutions will meet these requirements? (Choose two.) A. Deploy Amazon CloudFront for content delivery and caching. B. Use AWS DataSync to replicate the video files across AWS Regions in other S3 buckets. C. Use Amazon Elastic Transcoder to convert the video files to more appropriate formats. D. Deploy an Auto Scaling group of Amazon EC2 instances in Local Zones for content delivery and caching. E. Deploy an Auto Scaling group of Amazon EC2 instances to convert the video files to more appropriate formats.",
     "options": {},
-    "most_voted": ""
+    "most_voted": "",
+    "url": "https://www.examtopics.com/discussions/amazon/view/99458-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-783-discussion/"
   },
   {
     "question": "An online retail company needs to run near-real-time analytics on website traffic to analyze top-selling products across different locations. The product purchase data and the user location details are sent to a third-party application that runs on premises. The application processes the data and moves the data into the company's analytics engine. The company needs to implement a cloud-based solution to make the data available for near-real-time analytics. Which solution will meet these requirements with the LEAST operational overhead? A. Use Amazon Kinesis Data Streams to ingest the data. Use AWS Lambda to transform the data. Configure Lambda to write the data to Amazon Amazon OpenSearch Service (Amazon Elasticsearch Service). B. Configure Amazon Kinesis Data Streams to write the data to an Amazon S3 bucket. Schedule an AWS Glue crawler job to enrich the data and update the AWS Glue Data Catalog. Use Amazon Athena for analytics. C. Configure Amazon Kinesis Data Streams to write the data to an Amazon S3 bucket. Add an Apache Spark job on Amazon EMR to enrich the data in the S3 bucket and write the data to Amazon OpenSearch Service (Amazon Elasticsearch Service). D. Use Amazon Kinesis Data Firehose to ingest the data. Enable Kinesis Data Firehose data transformation with AWS Lambda. Configure Kinesis Data Firehose to write the data to Amazon OpenSearch Service (Amazon Elasticsearch Service).",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/85577-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-784-discussion/"
   },
   {
     "question": "A company is developing a new machine learning (ML) model solution on AWS. The models are developed as independent microservices that fetch approximately 1 GB of model data from Amazon S3 at startup and load the data into memory. Users access the models through an asynchronous API. Users can send a request or a batch of requests and specify where the results should be sent. The company provides models to hundreds of users. The usage patterns for the models are irregular. Some models could be unused for days or weeks. Other models could receive batches of thousands of requests at a time. Which design should a solutions architect recommend to meet these requirements? A. Direct the requests from the API to a Network Load Balancer (NLB). Deploy the models as AWS Lambda functions that are invoked by the NLB. B. Direct the requests from the API to an Application Load Balancer (ALB). Deploy the models as Amazon Elastic Container Service (Amazon ECS) services that read from an Amazon Simple Queue Service (Amazon SQS) queue. Use AWS App Mesh to scale the instances of the ECS cluster based on the SQS queue size. C. Direct the requests from the API into an Amazon Simple Queue Service (Amazon SQS) queue. Deploy the models as AWS Lambda functions that are invoked by SQS events. Use AWS Auto Scaling to increase the number of vCPUs for the Lambda functions based on the SQS queue size. D. Direct the requests from the API into an Amazon Simple Queue Service (Amazon SQS) queue. Deploy the models as Amazon Elastic Container Service (Amazon ECS) services that read from the queue. Enable AWS Auto Scaling on Amazon ECS for both the cluster and copies of the service based on the queue size.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/94564-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-786-discussion/"
   },
   {
     "question": "A company is running a business-critical web application on Amazon EC2 instances behind an Application Load Balancer. The EC2 instances are in an Auto Scaling group. The application uses an Amazon Aurora PostgreSQL database that is deployed in a single Availability Zone. The company wants the application to be highly available with minimum downtime and minimum loss of data. Which solution will meet these requirements with the LEAST operational effort? A. Place the EC2 instances in different AWS Regions. Use Amazon Route 53 health checks to redirect traffic. Use Aurora PostgreSQL Cross-Region Replication. B. Configure the Auto Scaling group to use multiple Availability Zones. Configure the database as Multi-AZ. Configure an Amazon RDS Proxy instance for the database. C. Configure the Auto Scaling group to use one Availability Zone. Generate hourly snapshots of the database. Recover the database from the snapshots in the event of a failure. D. Configure the Auto Scaling group to use multiple AWS Regions. Write the data from the application to Amazon S3. Use S3 Event Notifications to launch an AWS Lambda function to write the data to the database.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/111191-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-787-discussion/"
   },
   {
     "question": "A company hosts a data lake on AWS. The data lake consists of data in Amazon S3 and Amazon RDS for PostgreSQL. The company needs a reporting solution that provides data visualization and includes all the data sources within the data lake. Only the company's management team should have full access to all the visualizations. The rest of the company should have only limited access. Which solution will meet these requirements? A. Create an analysis in Amazon QuickSight. Connect all the data sources and create new datasets. Publish dashboards to visualize the data. Share the dashboards with the appropriate IAM roles. B. Create an analysis in Amazon QuickSight. Connect all the data sources and create new datasets. Publish dashboards to visualize the data. Share the dashboards with the appropriate users and groups. C. Create an AWS Glue table and crawler for the data in Amazon S3. Create an AWS Glue extract, transform, and load (ETL) job to produce reports. Publish the reports to Amazon S3. Use S3 bucket policies to limit access to the reports. D. Create an AWS Glue table and crawler for the data in Amazon S3. Use Amazon Athena Federated Query to access data within Amazon RDS for PostgreSQL. Generate reports by using Amazon Athena. Publish the reports to Amazon S3. Use S3 bucket policies to limit access to the reports.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/99451-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-788-discussion/"
   },
   {
     "question": "A company has an application that places hundreds of .csv files into an Amazon S3 bucket every hour. The files are 1 GB in size. Each time a file is uploaded, the company needs to convert the file to Apache Parquet format and place the output file into an S3 bucket. Which solution will meet these requirements with the LEAST operational overhead? A. Create an AWS Lambda function to download the .csv files, convert the files to Parquet format, and place the output files in an S3 bucket. Invoke the Lambda function for each S3 PUT event. B. Create an Apache Spark job to read the .csv files, convert the files to Parquet format, and place the output files in an S3 bucket. Create an AWS Lambda function for each S3 PUT event to invoke the Spark job. C. Create an AWS Glue table and an AWS Glue crawler for the S3 bucket where the application places the .csv files. Schedule an AWS Lambda function to periodically use Amazon Athena to query the AWS Glue table, convert the query results into Parquet format, and place the output files into an S3 bucket. D. Create an AWS Glue extract, transform, and load (ETL) job to convert the .csv files to Parquet format and place the output files into an S3 bucket. Create an AWS Lambda function for each S3 PUT event to invoke the ETL job.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/83201-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-789-discussion/"
   },
   {
     "question": "A company has an event-driven application that invokes AWS Lambda functions up to 800 times each minute with varying runtimes. The Lambda functions access data that is stored in an Amazon Aurora MySQL DB cluster. The company is noticing connection timeouts as user activity increases. The database shows no signs of being overloaded. CPU, memory, and disk access metrics are all low. Which solution will resolve this issue with the LEAST operational overhead? A. Adjust the size of the Aurora MySQL nodes to handle more connections. Configure retry logic in the Lambda functions for attempts to connect to the database. B. Set up Amazon ElastiCache for Redis to cache commonly read items from the database. Configure the Lambda functions to connect to ElastiCache for reads. C. Add an Aurora Replica as a reader node. Configure the Lambda functions to connect to the reader endpoint of the DB cluster rather than to the writer endpoint. D. Use Amazon RDS Proxy to create a proxy. Set the DB cluster as the target database. Configure the Lambda functions to connect to the proxy rather than to the DB cluster.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/84700-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-790-discussion/"
   },
   {
     "question": "A transaction processing company has weekly scripted batch jobs that run on Amazon EC2 instances. The EC2 instances are in an Auto Scaling group. The number of transactions can vary, but the baseline CPU utilization that is noted on each run is at least 60%. The company needs to provision the capacity 30 minutes before the jobs run. Currently, engineers complete this task by manually modifying the Auto Scaling group parameters. The company does not have the resources to analyze the required capacity trends for the Auto Scaling group counts. The company needs an automated way to modify the Auto Scaling group's desired capacity. Which solution will meet these requirements with the LEAST operational overhead? A. Create a dynamic scaling policy for the Auto Scaling group. Configure the policy to scale based on the CPU utilization metric. Set the target value for the metric to 60%. B. Create a scheduled scaling policy for the Auto Scaling group. Set the appropriate desired capacity, minimum capacity, and maximum capacity. Set the recurrence to weekly. Set the start time to 30 minutes before the batch jobs run. C. Create a predictive scaling policy for the Auto Scaling group. Configure the policy to scale based on forecast. Set the scaling metric to CPU utilization. Set the target value for the metric to 60%. In the policy, set the instances to pre-launch 30 minutes before the jobs run. D. Create an Amazon EventBridge (Amazon CloudWatch Events) event to invoke an AWS Lambda function when the CPU utilization metric value for the Auto Scaling group reaches 60%. Configure the Lambda function to increase the Auto Scaling group's desired capacity and maximum capacity by 20%.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/83336-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-791-discussion/"
   },
   {
     "question": "A space shuttle company that hosts its services on AWS must log performance data for each launch attempt. Each launch produces millions of small pieces of data every second. The total amount of data is terabytes in size. When the data is produced, the company must process the data and make the data available for SQL queries. What should a solutions architect do to meet these requirements? A. Publish the data to an Amazon Kinesis data stream. Create an AWS Lambda function to process each record. Place the data in an Amazon S3 bucket. Use Amazon Athena to query the data. B. Publish the data to an Amazon Kinesis data stream. Create an AWS Lambda function to process each record. Place the data in an Amazon Redshift cluster. Use Amazon Redshift to query the data. C. Publish the data to an Amazon Simple Notification Service (Amazon SNS) topic. Create an AWS Lambda function to process each message. Place the data in an Amazon Aurora database. Use Aurora to query the data. D. Publish the data to an Amazon Simple Queue Service (Amazon SQS) FIFO queue. Create an AWS Lambda function to process each message. Place the data in an Amazon S3 bucket. Use Amazon Athena to query the data.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/86341-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-792-discussion/"
   },
   {
     "question": "An ecommerce company stores terabytes of customer data in the AWS Cloud. The data contains personally identifiable information (PII). The company wants to use the data in three applications. Only one of the applications needs to process the PII. The PII must be removed before the other two applications process the data. Which solution will meet these requirements with the LEAST operational overhead? A. Store the data in an Amazon DynamoDB table. Create a proxy application layer to intercept and process the data that each application requests. B. Store the data in an Amazon S3 bucket. Process and transform the data by using S3 Object Lambda before returning the data to the requesting application. C. Process the data and store the transformed data in three separate Amazon S3 buckets so that each application has its own custom dataset. Point each application to its respective S3 bucket. D. Process the data and store the transformed data in three separate Amazon DynamoDB tables so that each application has its own custom dataset. Point each application to its respective DynamoDB table.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/82685-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-793-discussion/"
   },
   {
     "question": "A hospital wants to create digital copies for its large collection of historical written records. The hospital will continue to add hundreds of new documents each day. The hospital's data team will scan the documents and will upload the documents to the AWS Cloud. A solutions architect must implement a solution to analyze the documents, extract the medical information, and store the documents so that an application can run SQL queries on the data. The solution must maximize scalability and operational efficiency. Which combination of steps should the solutions architect take to meet these requirements? (Choose two.) A. Write the document information to an Amazon EC2 instance that runs a MySQL database. B. Write the document information to an Amazon S3 bucket. Use Amazon Athena to query the data. C. Create an Auto Scaling group of Amazon EC2 instances to run a custom application that processes the scanned files and extracts the medical information. D. Create an AWS Lambda function that runs when new documents are uploaded. Use Amazon Rekognition to convert the documents to raw text. Use Amazon Transcribe Medical to detect and extract relevant medical information from the text. E. Create an AWS Lambda function that runs when new documents are uploaded. Use Amazon Textract to convert the documents to raw text. Use Amazon Comprehend Medical to detect and extract relevant medical information from the text.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/92983-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-794-discussion/"
   },
   {
     "question": "A company is building an application on Amazon EC2 instances. The application generates temporary transactional data. The application requires access to Amazon Elastic Block Store (Amazon EBS) data storage that can provide configurable and consistent IOPS. Which solution meets these requirements? A. Provision EC2 instances with a Throughput Optimized HDD (st1) EBS root volume and a Cold HDD (sc1) EBS data volume. B. Provision EC2 instances with a Throughput Optimized HDD (st1) EBS volume that will serve as the root volume and the data volume. C. Provision EC2 instances with a General Purpose SSD (gp3) EBS root volume and a Provisioned IOPS SSD (io2) EBS data volume. D. Provision EC2 instances with a General Purpose SSD (gp3) EBS root volume. Configure the application to store its data in an Amazon S3 bucket.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/83282-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-795-discussion/"
   },
   {
     "question": "A company runs an application that receives data from thousands of geographically dispersed remote devices that use UDP. The application processes the data immediately and sends a message back to the device if necessary. No data is stored. The company needs a solution that minimizes latency for the data transmission from the devices. The solution also must provide rapid failover to another AWS Region. Which solution will meet these requirements? A. Configure an Amazon Route 53 failover routing policy. Create a Network Load Balancer (NLB) in each of the two Regions. Configure the NLB to invoke an AWS Lambda function to process the data. B. Use AWS Global Accelerator. Create a Network Load Balancer (NLB) in each of the two Regions as an endpoint. Create an Amazon Elastic Container Service (Amazon ECS) cluster with the Fargate launch type. Create an ECS service on the cluster. Set the ECS service as the target for the NLB. Process the data in Amazon ECS. C. Use AWS Global Accelerator. Create an Application Load Balancer (ALB) in each of the two Regions as an endpoint. Create an Amazon Elastic Container Service (Amazon ECS) cluster with the Fargate launch type. Create an ECS service on the cluster. Set the ECS service as the target for the ALB. Process the data in Amazon ECS. D. Configure an Amazon Route 53 failover routing policy. Create an Application Load Balancer (ALB) in each of the two Regions. Create an Amazon Elastic Container Service (Amazon ECS) cluster with the Fargate launch type. Create an ECS service on the cluster. Set the ECS service as the target for the ALB. Process the data in Amazon ECS.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/81503-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-796-discussion/"
   },
   {
     "question": "A company's application integrates with multiple software-as-a-service (SaaS) sources for data collection. The company runs Amazon EC2 instances to receive the data and to upload the data to an Amazon S3 bucket for analysis. The same EC2 instance that receives and uploads the data also sends a notification to the user when an upload is complete. The company has noticed slow application performance and wants to improve the performance as much as possible. Which solution will meet these requirements with the LEAST operational overhead? A. Create an Auto Scaling group so that EC2 instances can scale out. Configure an S3 event notification to send events to an Amazon Simple Notification Service (Amazon SNS) topic when the upload to the S3 bucket is complete. B. Create an Amazon AppFlow flow to transfer data between each SaaS source and the S3 bucket. Configure an S3 event notification to send events to an Amazon Simple Notification Service (Amazon SNS) topic when the upload to the S3 bucket is complete. C. Create an Amazon EventBridge (Amazon CloudWatch Events) rule for each SaaS source to send output data. Configure the S3 bucket as the rule's target. Create a second EventBridge (CloudWatch Events) rule to send events when the upload to the S3 bucket is complete. Configure an Amazon Simple Notification Service (Amazon SNS) topic as the second rule's target. D. Create a Docker container to use instead of an EC2 instance. Host the containerized application on Amazon Elastic Container Service (Amazon ECS). Configure Amazon CloudWatch Container Insights to send events to an Amazon Simple Notification Service (Amazon SNS) topic when the upload to the S3 bucket is complete.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/81504-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-797-discussion/"
   },
   {
     "question": "A rapidly growing global ecommerce company is hosting its web application on AWS. The web application includes static content and dynamic content. The website stores online transaction processing (OLTP) data in an Amazon RDS database. The website's users are experiencing slow page loads. Which combination of actions should a solutions architect take to resolve this issue? (Choose two.) A. Configure an Amazon Redshift cluster. B. Set up an Amazon CloudFront distribution. C. Host the dynamic web content in Amazon S3. D. Create a read replica for the RDS DB instance. E. Configure a Multi-AZ deployment for the RDS DB instance.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/96830-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-798-discussion/"
   },
   {
     "question": "A media company collects and analyzes user activity data on premises. The company wants to migrate this capability to AWS. The user activity data store will continue to grow and will be petabytes in size. The company needs to build a highly available data ingestion solution that facilitates on-demand analytics of existing data and new data with SQL. Which solution will meet these requirements with the LEAST operational overhead? A. Send activity data to an Amazon Kinesis data stream. Configure the stream to deliver the data to an Amazon S3 bucket. B. Send activity data to an Amazon Kinesis Data Firehose delivery stream. Configure the stream to deliver the data to an Amazon Redshift cluster. C. Place activity data in an Amazon S3 bucket. Configure Amazon S3 to run an AWS Lambda function on the data as the data arrives in the S3 bucket. D. Create an ingestion service on Amazon EC2 instances that are spread across multiple Availability Zones. Configure the service to forward data to an Amazon RDS Multi-AZ database.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/83853-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-799-discussion/"
   },
   {
     "question": "A company produces batch data that comes from different databases. The company also produces live stream data from network sensors and application APIs. The company needs to consolidate all the data into one place for business analytics. The company needs to process the incoming data and then stage the data in different Amazon S3 buckets. Teams will later run one-time queries and import the data into a business intelligence tool to show key performance indicators (KPIs). Which combination of steps will meet these requirements with the LEAST operational overhead? (Choose two.) A. Use Amazon Athena for one-time queries. Use Amazon QuickSight to create dashboards for KPIs. B. Use Amazon Kinesis Data Analytics for one-time queries. Use Amazon QuickSight to create dashboards for KPIs. C. Create custom AWS Lambda functions to move the individual records from the databases to an Amazon Redshift cluster. D. Use an AWS Glue extract, transform, and load (ETL) job to convert the data into JSON format. Load the data into multiple Amazon OpenSearch Service (Amazon Elasticsearch Service) clusters. E. Use blueprints in AWS Lake Formation to identify the data that can be ingested into a data lake. Use AWS Glue to crawl the source, extract the data, and load the data into Amazon S3 in Apache Parquet format.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/94130-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-800-discussion/"
   },
   {
     "question": "A company is developing a marketing communications service that targets mobile app users. The company needs to send confirmation messages with Short Message Service (SMS) to its users. The users must be able to reply to the SMS messages. The company must store the responses for a year for analysis. What should a solutions architect do to meet these requirements? A. Create an Amazon Connect contact flow to send the SMS messages. Use AWS Lambda to process the responses. B. Build an Amazon Pinpoint journey. Configure Amazon Pinpoint to send events to an Amazon Kinesis data stream for analysis and archiving. C. Use Amazon Simple Queue Service (Amazon SQS) to distribute the SMS messages. Use AWS Lambda to process the responses. D. Create an Amazon Simple Notification Service (Amazon SNS) FIFO topic. Subscribe an Amazon Kinesis data stream to the SNS topic for analysis and archiving.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/81507-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-801-discussion/"
   },
   {
     "question": "A company wants to migrate its on-premises application to AWS. The application produces output files that vary in size from tens of gigabytes to hundreds of terabytes. The application data must be stored in a standard file system structure. The company wants a solution that scales automatically, is highly available, and requires minimum operational overhead. Which solution will meet these requirements? A. Migrate the application to run as containers on Amazon Elastic Container Service (Amazon ECS). Use Amazon S3 for storage. B. Migrate the application to run as containers on Amazon Elastic Kubernetes Service (Amazon EKS). Use Amazon Elastic Block Store (Amazon EBS) for storage. C. Migrate the application to Amazon EC2 instances in a Multi-AZ Auto Scaling group. Use Amazon Elastic File System (Amazon EFS) for storage. D. Migrate the application to Amazon EC2 instances in a Multi-AZ Auto Scaling group. Use Amazon Elastic Block Store (Amazon EBS) for storage.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/84147-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-802-discussion/"
   },
   {
     "question": "A company's ecommerce website has unpredictable traffic and uses AWS Lambda functions to directly access a private Amazon RDS for PostgreSQL DB instance. The company wants to maintain predictable database performance and ensure that the Lambda invocations do not overload the database with too many connections. What should a solutions architect do to meet these requirements? A. Point the client driver at an RDS custom endpoint. Deploy the Lambda functions inside a VPC. B. Point the client driver at an RDS proxy endpoint. Deploy the Lambda functions inside a VPC. C. Point the client driver at an RDS custom endpoint. Deploy the Lambda functions outside a VPC. D. Point the client driver at an RDS proxy endpoint. Deploy the Lambda functions outside a VPC.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/84160-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-803-discussion/"
   },
   {
     "question": "A company wants to establish connectivity between its on-premises data center and AWS for an existing workload. The workload runs on Amazon EC2 instances in two VPCs in different AWS Regions. The VPCs need to communicate with each other. The company needs to provide connectivity from its data center to both VPCs. The solution must support a bandwidth of 600 Mbps to the data center. Which solution will meet these requirements? A. Set up an AWS Site-to-Site VPN connection between the data center and one VPC. Create a VPC peering connection between the VPCs. B. Set up an AWS Site-to-Site VPN connection between the data center and each VPC. Create a VPC peering connection between the VPCs. C. Set up an AWS Direct Connect connection between the data center and one VPC. Create a VPC peering connection between the VPCs. D. Create a transit gateway. Attach both VPCs to the transit gateway. Create an AWS Site-to-Site VPN tunnel to the transit gateway.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/84247-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-804-discussion/"
   },
   {
     "question": "A company uses a popular content management system (CMS) for its corporate website. However, the required patching and maintenance are burdensome. The company is redesigning its website and wants a new solution. The website will be updated four times a year and does not need to have any dynamic content available. The solution must provide high scalability and enhanced security. Which combination of changes will meet these requirements with the LEAST operational overhead? (Choose two.) A. Configure Amazon CloudFront in front of the website to use HTTPS functionality. B. Deploy an AWS WAF web ACL in front of the website to provide HTTPS functionality. C. Create and deploy an AWS Lambda function to manage and serve the website content. D. Create the new website and an Amazon S3 bucket. Deploy the website on the S3 bucket with static website hosting enabled. E. Create the new website. Deploy the website by using an Auto Scaling group of Amazon EC2 instances behind an Application Load Balancer.",
     "options": {},
-    "most_voted": ""
+    "most_voted": "",
+    "url": "https://www.examtopics.com/discussions/amazon/view/88416-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-805-discussion/"
   },
   {
     "question": "A company needs to store contract documents. A contract lasts for 5 years. During the 5-year period, the company must ensure that the documents cannot be overwritten or deleted. The company needs to encrypt the documents at rest and rotate the encryption keys automatically every year. Which combination of steps should a solutions architect take to meet these requirements with the LEAST operational overhead? (Choose two.) A. Store the documents in Amazon S3. Use S3 Object Lock in governance mode. B. Store the documents in Amazon S3. Use S3 Object Lock in compliance mode. C. Use server-side encryption with Amazon S3 managed encryption keys (SSE-S3). Configure key rotation. D. Use server-side encryption with AWS Key Management Service (AWS KMS) customer managed keys. Configure key rotation. E. Use server-side encryption with AWS Key Management Service (AWS KMS) customer provided (imported) keys. Configure key rotation.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/81524-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-806-discussion/"
   },
   {
     "question": "A company stores data in an Amazon Aurora PostgreSQL DB cluster. The company must store all the data for 5 years and must delete all the data after 5 years. The company also must indefinitely keep audit logs of actions that are performed within the database. Currently, the company has automated backups configured for Aurora. Which combination of steps should a solutions architect take to meet these requirements? (Choose two.) A. Take a manual snapshot of the DB cluster. B. Create a lifecycle policy for the automated backups. C. Configure automated backup retention for 5 years. D. Configure an Amazon CloudWatch Logs export for the DB cluster. E. Use AWS Backup to take the backups and to keep the backups for 5 years.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/81525-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-807-discussion/"
   },
   {
     "question": "A company hosts an application on AWS. The application uses AWS Lambda functions and stores data in Amazon DynamoDB tables. The Lambda functions are connected to a VPC that does not have internet access. The traffic to access DynamoDB must not travel across the internet. The application must have write access to only specific DynamoDB tables. Which combination of steps should a solutions architect take to meet these requirements? (Choose two.) A. Attach a VPC endpoint policy for DynamoDB to allow write access to only the specific DynamoDB tables. B. Attach a security group to the interface VPC endpoint to allow write access to only the specific DynamoDB tables. C. Create a resource-based IAM policy to grant write access to only the specific DynamoDB tables. Attach the policy to the DynamoDB tables. D. Create a gateway VPC endpoint for DynamoDB that is associated with the Lambda VPC. Ensure that the Lambda execution role can access the gateway VPC endpoint. E. Create an interface VPC endpoint for DynamoDB that is associated with the Lambda VPC. Ensure that the Lambda execution role can access the interface VPC endpoint.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/81528-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-808-discussion/"
   },
   {
     "question": "A company has migrated an application to Amazon EC2 Linux instances. One of these EC2 instances runs several 1-hour tasks on a schedule. These tasks were written by different teams and have no common programming language. The company is concerned about performance and scalability while these tasks run on a single instance. A solutions architect needs to implement a solution to resolve these concerns. Which solution will meet these requirements with the LEAST operational overhead? A. Use AWS Batch to run the tasks as jobs. Schedule the jobs by using Amazon EventBridge (Amazon CloudWatch Events). B. Convert the EC2 instance to a container. Use AWS App Runner to create the container on demand to run the tasks as jobs. C. Copy the tasks into AWS Lambda functions. Schedule the Lambda functions by using Amazon EventBridge (Amazon CloudWatch Events). D. Create an Amazon Machine Image (AMI) of the EC2 instance that runs the tasks. Create an Auto Scaling group with the AMI to run multiple copies of the instance.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/84704-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-809-discussion/"
   },
   {
     "question": "A company is deploying a new public web application to AWS. The application will run behind an Application Load Balancer (ALB). The application needs to be encrypted at the edge with an SSUTLS certificate that is issued by an external certificate authority (CA). The certificate must be rotated each year before the certificate expires. What should a solutions architect do to meet these requirements? A. Use AWS Certificate Manager (ACM) to issue an SSUTLS certificate. Apply the certificate to the ALB. Use the managed renewal feature to automatically rotate the certificate. B. Use AWS Certificate Manager (ACM) to issue an SSUTLS certificate. Import the key material from the certificate. Apply the certificate to the ALB. C. Use the managed renewal feature to automatically rotate the certificate. Use AWS Certificate Manager (ACM) Private Certificate Authority to issue an SSUTLS certificate from the root CA. Apply the certificate to the ALB. Use the managed renewal feature to automatically rotate the certificate. D. Use AWS Certificate Manager (ACM) to import an SSUTLS certificate. Apply the certificate to the ALB. Use Amazon EventBridge (Amazon CloudWatch Events) to send a notification when the certificate is nearing expiration. Rotate the certificate manually.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/98425-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-810-discussion/"
   },
   {
     "question": "A company wants to create an audio version of its product manual. The product manual contains custom product names and abbreviations. The product manual is divided into sections. Which solution will meet these requirements with the LEAST operational overhead? A. Use Amazon Polly. Build custom lexicons for the product names and abbreviations. Use the StartSpeechSynthesisTask API operation for each section of the product manual. B. Use Amazon Polly. Build custom Speech Synthesis Markup Language (SSML) for the product names and abbreviations. Use the StartDocumentTextDetection API operation for each section of the product manual. C. Use Amazon Textract. Build custom Speech Synthesis Markup Language (SSML) for the product names and abbreviations. Use the StartDocumentTextDetection API operation for each section of the product manual. D. Use Amazon Textract. Build custom lexicons for the product names and abbreviations. Use the StartTranscriptionJob API operation for each section of the product manual.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/85914-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-811-discussion/"
   },
   {
     "question": "A research company runs experiments that are powered by a simulation application and a visualization application. The simulation application runs on Linux and outputs intermediate data to an NFS share every 5 minutes. The visualization application is a Windows desktop application that displays the simulation output and requires an SMB file system. The company maintains two synchronized file systems. This strategy is causing data duplication and inefficient resource usage. The company needs to migrate the applications to AWS without making code changes to either application. Which solution will meet these requirements? A. Migrate both applications to AWS Lambda. Create an Amazon S3 bucket to exchange data between the applications. B. Migrate both applications to Amazon Elastic Container Service (Amazon ECS). Configure Amazon FSx File Gateway for storage. C. Migrate the simulation application to Linux Amazon EC2 instances. Migrate the visualization application to Windows EC2 instances. Configure Amazon Simple Queue Service (Amazon SQS) to exchange data between the applications. D. Migrate the simulation application to Linux Amazon EC2 instances. Migrate the visualization application to Windows EC2 instances. Configure Amazon FSx for NetApp ONTAP for storage.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/81530-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-812-discussion/"
   },
   {
     "question": "A rapidly growing ecommerce company is running its workloads in a single AWS Region. A solutions architect must create a disaster recovery (DR) strategy that includes a different AWS Region. The company wants its database to be up to date in the DR Region with the least possible latency. The remaining infrastructure in the DR Region needs to run at reduced capacity and must be able to scale up if necessary. Which solution will meet these requirements with the LOWEST recovery time objective (RTO)? A. Use an Amazon Aurora global database with a pilot light deployment. B. Use an Amazon Aurora global database with a warm standby deployment. C. Use an Amazon RDS Multi-AZ DB instance with a pilot light deployment. D. Use an Amazon RDS Multi-AZ DB instance with a warm standby deployment.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/81531-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-813-discussion/"
   },
   {
     "question": "A company wants to manage Amazon Machine Images (AMIs). The company currently copies AMIs to the same AWS Region where the AMIs were created. The company needs to design an application that captures AWS API calls and sends alerts whenever the Amazon EC2 CreateImage API operation is called within the company's account. Which solution will meet these requirements with the LEAST operational overhead? A. Create an AWS Lambda function to query AWS CloudTrail logs and to send an alert when a CreateImage API call is detected. B. Configure AWS CloudTrail with an Amazon Simple Notification Service (Amazon SNS) notification that occurs when updated logs are sent to Amazon S3. Use Amazon Athena to create a new table and to query on Createlmage when an API call is detected. C. Create an Amazon EventBridge (Amazon CloudWatch Events) rule for the CreateImage API call. Configure the target as an Amazon Simple Notification Service (Amazon SNS) topic to send an alert when a Createlmage API call is detected. D. Configure an Amazon Simple Queue Service (Amazon SQS) FIFO queue as a target for AWS CloudTrail logs. Create an AWS Lambda function to send an alert to an Amazon Simple Notification Service (Amazon SNS) topic when a CreateImage API call is detected.",
     "options": {},
-    "most_voted": "C"
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/amazon/view/82701-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-814-discussion/"
   },
   {
     "question": "A company needs to store data in Amazon S3 and must prevent the data from being changed. The company wants new objects that are uploaded to Amazon S3 to remain unchangeable for a nonspecific amount of time until the company decides to modify the objects. Only specific users in the company's AWS account can have the ability to delete the objects. What should a solutions architect do to meet these requirements? A. Create an S3 Glacier vault. Apply a write-once, read-many (WORM) vault lock policy to the objects. B. Create an S3 bucket with S3 Object Lock enabled. Enable versioning. Set a retention period of 100 years. Use governance mode as the S3 bucket's default retention mode for new objects. C. Create an S3 bucket. Use AWS CloudTrail to track any S3 API events that modify the objects. Upon notification, restore the modified objects from any backup versions that the company has. D. Create an S3 bucket with S3 Object Lock enabled. Enable versioning. Add a legal hold to the objects. Add the s3:PutObjectLegalHold permission to the IAM policies of users who need to delete the objects.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/81532-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-815-discussion/"
   },
   {
     "question": "A company has a web application that is based on Java and PHP. The company plans to move the application from on premises to AWS. The company needs the ability to test new site features frequently. The company also needs a highly available and managed solution that requires minimum operational overhead. Which solution will meet these requirements? A. Create an Amazon S3 bucket. Enable static web hosting on the S3 bucket. Upload the static content to the S3 bucket. Use AWS Lambda to process all dynamic content. B. Deploy the web application to an AWS Elastic Beanstalk environment. Use URL swapping to switch between multiple Elastic Beanstalk environments for feature testing. C. Deploy the web application to Amazon EC2 instances that are configured with Java and PHP. Use Auto Scaling groups and an Application Load Balancer to manage the website's availability. D. Containerize the web application. Deploy the web application to Amazon EC2 instances. Use the AWS Load Balancer Controller to dynamically route traffic between containers that contain the new site features for testing.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/81534-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-816-discussion/"
   },
   {
     "question": "A company has an ordering application that stores customer information in Amazon RDS for MySQL. During regular business hours, employees run one-time queries for reporting purposes. Timeouts are occurring during order processing because the reporting queries are taking a long time to run. The company needs to eliminate the timeouts without preventing employees from performing queries. What should a solutions architect do to meet these requirements? A. Create a read replica. Move reporting queries to the read replica. B. Create a read replica. Distribute the ordering application to the primary DB instance and the read replica. C. Migrate the ordering application to Amazon DynamoDB with on-demand capacity. D. Schedule the reporting queries for non-peak hours.",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/81535-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-817-discussion/"
   },
   {
     "question": "A gaming company has a web application that displays scores. The application runs on Amazon EC2 instances behind an Application Load Balancer. The application stores data in an Amazon RDS for MySQL database. Users are starting to experience long delays and interruptions that are caused by database read performance. The company wants to improve the user experience while minimizing changes to the application's architecture. What should a solutions architect do to meet these requirements? A. Use Amazon ElastiCache in front of the database B. Use RDS Proxy between the application and the database C. Migrate the application from EC2 instances to AWS Lambda D. Migrate the database from Amazon RDS for MySQL to Amazon DynamoDB",
     "options": {},
-    "most_voted": "A"
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/amazon/view/86219-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-818-discussion/"
   },
   {
     "question": "The customers of a finance company request appointments with financial advisors by sending text messages. A web application that runs on Amazon EC2 instances accepts the appointment requests. The text messages are published to an Amazon Simple Queue Service (Amazon SQS) queue through the web application. Another application that runs on EC2 instances then sends meeting invitations and meeting confirmation email messages to the customers. After successful scheduling, this application stores the meeting information in an Amazon DynamoDB database. As the company expands, customers report that their meeting invitations are taking longer to arrive. What should a solutions architect recommend to resolve this issue? A. Add a DynamoDB Accelerator (DAX) cluster in front of the DynamoDB database. B. Add an Amazon API Gateway API in front of the web application that accepts the appointment requests. C. Add an Amazon CloudFront distribution. Set the origin as the web application that accepts the appointment requests. D. Add an Auto Scaling group for the application that sends meeting invitations. Configure the Auto Scaling group to scale based on the depth of the SQS queue.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/82696-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-819-discussion/"
   },
   {
     "question": "A company has an Amazon S3 data lake that is governed by AWS Lake Formation. The company wants to create a visualization in Amazon QuickSight by joining the data in the data lake with operational data that is stored in an Amazon Aurora MySQL database. The company wants to enforce column-level authorization so that the company's marketing team can access only a subset of columns in the database. Which solution will meet these requirements with the LEAST operational overhead? A. Use Amazon EMR to ingest the data directly from the database to the QuickSight SPICE engine. Include only the required columns. B. Use AWS Glue Studio to ingest the data from the database to the S3 data lake. Attach an IAM policy to the QuickSight users to enforce column-level access control. Use Amazon S3 as the data source in QuickSight. C. Use AWS Glue Elastic Views to create a materialized view for the database in Amazon S3. Create an S3 bucket policy to enforce column-level access control for the QuickSight users. Use Amazon S3 as the data source in QuickSight. D. Use a Lake Formation blueprint to ingest the data from the database to the S3 data lake. Use Lake Formation to enforce column-level access control for the QuickSight users. Use Amazon Athena as the data source in QuickSight.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/80865-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-820-discussion/"
   },
   {
     "question": "A company is preparing a new data platform that will ingest real-time streaming data from multiple sources. The company needs to transform the data before writing the data to Amazon S3. The company needs the ability to use SQL to query the transformed data. Which solutions will meet these requirements? (Choose two.) A. Use Amazon Kinesis Data Streams to stream the data. Use Amazon Kinesis Data Analytics to transform the data. Use Amazon Kinesis Data Firehose to write the data to Amazon S3. Use Amazon Athena to query the transformed data from Amazon S3. B. Use Amazon Managed Streaming for Apache Kafka (Amazon MSK) to stream the data. Use AWS Glue to transform the data and to write the data to Amazon S3. Use Amazon Athena to query the transformed data from Amazon S3. C. Use AWS Database Migration Service (AWS DMS) to ingest the data. Use Amazon EMR to transform the data and to write the data to Amazon S3. Use Amazon Athena to query the transformed data from Amazon S3. D. Use Amazon Managed Streaming for Apache Kafka (Amazon MSK) to stream the data. Use Amazon Kinesis Data Analytics to transform the data and to write the data to Amazon S3. Use the Amazon RDS query editor to query the transformed data from Amazon S3. E. Use Amazon Kinesis Data Streams to stream the data. Use AWS Glue to transform the data. Use Amazon Kinesis Data Firehose to write the data to Amazon S3. Use the Amazon RDS query editor to query the transformed data from Amazon S3.",
     "options": {},
-    "most_voted": "B"
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/amazon/view/83786-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-821-discussion/"
   },
   {
     "question": "A company runs a web application on Amazon EC2 instances in multiple Availability Zones. The EC2 instances are in private subnets. A solutions architect implements an internet-facing Application Load Balancer (ALB) and specifies the EC2 instances as the target group. However, the internet traffic is not reaching the EC2 instances. How should the solutions architect reconfigure the architecture to resolve this issue? A. Replace the ALB with a Network Load Balancer. Configure a NAT gateway in a public subnet to allow internet traffic. B. Move the EC2 instances to public subnets. Add a rule to the EC2 instances' security groups to allow outbound traffic to 0.0 0 0/0. C. Update the route tables for the EC2 instances' subnets to send 0.0.0 0/0 traffic through the Internet gateway route. Add a rule to the EC2 instances' security groups to allow outbound traffic to 0 0.0.0/0. D. Create public subnets in each Availability Zone. Associate the public subnets with the ALB. Update the route tables for the public subnets with a route to the private subnets.",
     "options": {},
-    "most_voted": "D"
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/amazon/view/80859-exam-aws-certified-solutions-architect-associate-saa-c02-topic-1-question-822-discussion/"
   }
 ]
