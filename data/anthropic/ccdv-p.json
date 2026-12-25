@@ -1,0 +1,14 @@
+[
+  {
+    "question": "You are a senior software engineer at Horizon Crest Hospitality. The company operates a guest concierge agent across its properties in Lisbon, Osaka, and Vancouver, with property-level configuration and a shared platform team. The concierge answers property questions, coordinates requests with booking and housekeeping tools, and must stay within tight latency and cost budgets in every region. A contractor proposes rebuilding the concierge agent as a supervisor with four parallel subagents, one for each tool category. The current single agent with the full toolset answers a routine property question in four seconds. Traffic analysis shows that nine of ten guest requests resolve through one or two dependent tool calls. What should you recommend? A. Stay with the single agent and reserve parallel subagents for requests with independent subtasks. B. Route each guest request to a dedicated subagent through a trained request classifier. C. Adopt the supervisor design with four parallel subagents for every guest request. D. Split the toolset across two sequential agents that hand each request between them.",
+    "options": {},
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/443008-exam-ccdv-p-topic-1-question-1-discussion/"
+  },
+  {
+    "question": "You are a senior software engineer at DriveSphere Mobility. The company operates an owner-support agent that reads vehicle manuals, warranty documents, and inbound owner messages, and can open service tickets and send responses. Inbound content is untrusted, the agent holds tool access with real side effects, and your team owns its guardrail stack and adversarial testing. A ticket-triage turn produces one assistant message with two tool_use blocks a warranty lookup and a service-history lookup. The integration returns the warranty result in one user message, then sends the service-history result in a second user message once that call completes. Traces from the following week show the agent now issues one tool call at a time, and triage turns take longer. What should you do? A. Add a system prompt line that tells the agent to plan its tool calls before acting. B. Disable parallel tool calls on the triage route. C. Execute both lookups concurrently and return the two results in a single user message. D. Shorten the descriptions of the two lookup tools.",
+    "options": {},
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/443190-exam-ccdv-p-topic-1-question-3-discussion/"
+  }
+]
