@@ -328,5 +328,59 @@
     "options": {},
     "most_voted": "D",
     "url": "https://www.examtopics.com/discussions/google/view/316162-exam-professional-security-operations-engineer-topic-1-question-82-discussion/"
+  },
+  {
+    "question": "You are ingesting and parsing logs from an SSO provider and an on-premises appliance using Google Security Operations (SecOps). Users are tagged as \"restricted” by an internal process. Restrictions last five days from the most recent flagging time. You need to create a rule to detect when restricted users log into the appliance. Your solution must be quickly implemented and easily maintained. What should you do? A. Use a Google SecOps SOAR global context value to store a list of flagged users with their corresponding time to live values. Use a SOAR job to dynamically build and deploy a new version of the detection rule with the updated list of flagged users. B. Store the identifiers of the flagged users in the detection rule logic. Actively monitor for newly flagged users, and add them to the detection rule logic. C. Ingest the user flags as custom enrichment data using a feed. Use a multi-event detection rule to find logins from users flagged in the entity graph. D. Store the flagged users in a data table column with their corresponding time to live values in a second column. Use row-based comparisons in your detection rule.",
+    "options": {},
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/google/view/316113-exam-professional-security-operations-engineer-topic-1-question-67-discussion/"
+  },
+  {
+    "question": "You are managing the integration of Security Command Center (SCC) with downstream tooling. You need to pull security findings from SCC and import those findings as part of Google Security Operations (SecOps) SOAR actions. You need to configure the connection between SCC and Google SecOps. What should you do? A. Install the Google Rapid Response integration from the Google SecOps Marketplace. Gather information about the findings from the appropriate server. B. Install the SCC integration from the Google SecOps Marketplace. Grant the SCC API the appropriate IAM roles to integrate with the Google SecOps instance. Configure this integration using a generated API key scoped to the SCC API. C. Create a Pub/Sub topic with a NotificationConfig object and a push subscription for the desired finding types. Grant the Google SecOps service account the appropriate IAM roles to read from this subscription. D. Create a Pub/Sub topic with a NotificationConfig object and a push subscription for the desired finding types. Create a new Google SecOps service account in the Google Cloud project, and grant this service account the appropriate IAM roles to read from this subscription. Export the credentials from IAM and import the credentials into Google SecOps SOAR.",
+    "options": {},
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/google/view/316142-exam-professional-security-operations-engineer-topic-1-question-78-discussion/"
+  },
+  {
+    "question": "You are writing a Google Security Operations (SecOps) SOAR playbook that uses the VirusTotal v3 integration to look up a URL that was reported by a threat hunter in an email. You need to use the results to make a preliminary recommendation on the maliciousness of the URL and set the severity of the alert based on the output. What should you do? (Choose two.) A. Create a widget that translates the JSON output to a severity score. B. Use the number of detections from the response JSON in a conditional statement to set the severity. C. Verify that the response is accurate by manually checking the URL in VirusTotal D. Pass the response back to the SIEM. E. Use a conditional statement to determine whether to treat the URL as suspicious or benign.",
+    "options": {},
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/google/view/316120-exam-professional-security-operations-engineer-topic-1-question-88-discussion/"
+  },
+  {
+    "question": "You are implementing Google Security Operations (SecOps) for your organization. Your organization has their own threat intelligence feed that has been ingested to Google SecOps by using a native integration with a Malware Information Sharing Platform (MISP). You are working on the following detection rule to leverage the command and control (C2) indicators that were ingested into the entity graph. What code should you add in the detection rule to filter for the domain IOCs? A. $ioc.graph.metadata.entity_type = \"DOMAIN_NAME\" $ioc.graph.metadata.source_type = \"ENTITY_CONTEXT\" B. $ioc.graph.metadata.entity_type = \"DOMAIN_NAME\" $ioc.graph.metadata.source_type = \"GLOBAL_CONTEXT\" C. $ioc.graph.metadata.entity_type = \"DOMAIN_NAME\" $ioc.graph.metadata.source_type = \"DERIVED_CONTEXT\" D. $ioc.graph.metadata.entity_type = \"DOMAIN_NAME\" $ioc.graph.metadata.source_type = \"SOURCE_TYPE_UNSPECIFIED\"",
+    "options": {},
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/google/view/316114-exam-professional-security-operations-engineer-topic-1-question-113-discussion/"
+  },
+  {
+    "question": "You are responsible for monitoring the ingestion of critical Windows server logs to Google Security Operations (SecOps) by using the Bindplane agent. You want to receive an immediate notification when no logs have been ingested for over 30 minutes. You want to use the most efficient notification solution. What should you do? A. Create a new YARA-L rule in Google SecOps SIEM to detect the absence of logs from the server within a 30-minute window. B. Configure a Bindplane agent to send a heartbeat signal to Google SecOps every 15 minutes, and create an alert if two heartbeats are missed. C. Create a new alert policy in Cloud Monitoring that triggers a notification based on the absence of logs from the server's hostname. D. Configure the Windows server to send an email notification if there is an error in the Bindplane process.",
+    "options": {},
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/google/view/316150-exam-professional-security-operations-engineer-topic-1-question-116-discussion/"
+  },
+  {
+    "question": "You are building a detection rule in Google Security Operations (SecOps) to alert on requests to potentially malicious domains. You are planning to use the logs from your network detection and response (NDR) solution but you need to reduce noise and narrow the scope of detections. You want to minimize cost and deploy the solution quickly. What should you do? A. Ingest logs from a domain monitoring service, and build a multi-event rule that correlates the domains found in your NDR logs with your domain monitoring data. B. Build a Google SecOps SOAR playbook that enriches domain entities in alerts with VirusTotal information and auto-closes cases when no domains are classified as malicious. C. Build a multi-event rule that correlates the domains found in your NDR logs with WHOIS context in the entity graph and sets the risk score based on domain creation time. D. Ingest logs from your threat intelligence platform (TIP), and build a multi-event rule that correlates the domains found in your NDR logs with your threat intelligence data.",
+    "options": {},
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/google/view/316127-exam-professional-security-operations-engineer-topic-1-question-124-discussion/"
+  },
+  {
+    "question": "Your company uses Google-managed images on Compute Engine VM instances extensively and has deployed Security Command Center Enterprise (SCCE) at the organization level Due to a recent increase in vulnerability exploits, you want to improve visibility into operating system (OS) risks for all VMs in your organization. You want to use managed services to enhance security detection capabilities related to these vulnerabilities using minimal effort. What should you do? A. Enable VM Manager across your projects, and allow VM Manager to write findings to SCCE. B. Enable Virtual Machine Threat Detection in SCCE, and allow it to generate findings. C. Set up Google Open Source Vulnerability (OSV)-Scanner to scan all Compute Engine VMs. Configure a Google Security Operations (SecOps) forwarder to write logs to your Google SecOps instance. D. Create a custom Security Health Analytics (SHA) scanner to check the sourceImage of the compute disk. Check for matches in a vulnerability database.",
+    "options": {},
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/google/view/316153-exam-professional-security-operations-engineer-topic-1-question-127-discussion/"
+  },
+  {
+    "question": "You work at a financial services company. You need to detect in near real-time when a Cloud Run functions service agent modifies the IAM policy of an Artifact Registry repository. You plan to use Security Command Center (SCC). You want to follow the Google-recommended approach. What should you do? A. Create a custom Security Health Analytics (SHA) detector that scans Artifact Registry repositories for IAM policy changes. When a change is detected identify the principal that made the change. B. Configure a Cloud Logging log sink to export all IAM policy changes to BigQuery, and create a custom dashboard in SCC to visualize the data. C. Use Event Threat Detection in SCC with a custom unexpected Cloud API call rule that detects when a specified principal calls a method against a resource. D. Implement a Cloud Run function that is triggered by IAM policy changes within the project and sends an alert to SCC using the Security Command Center API.",
+    "options": {},
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/google/view/316160-exam-professional-security-operations-engineer-topic-1-question-128-discussion/"
+  },
+  {
+    "question": "Your organization has recently experienced an increase in security incidents. You need to create a near real-time visualization of activity within the last hour for users and assets that have triggered alerts, categorized by the highest risk scores. What should you do? A. Navigate to the Alerts & IOCs panel in Google Security Operations (SecOps). Set the showing time to the last hour, and sort by risk score. B. Create a dashboard to display all alerts from the last hour, broken down by entity type and sorted by risk score. C. Navigate to the Risk Analytics dashboard in Google Security Operations (SecOps). Sort the entities by normalized change. D. Create a report using the events table in the BigQuery export that shows all alerts over the last hour broken out by entity type and ordered by risk score.",
+    "options": {},
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/google/view/402771-exam-professional-security-operations-engineer-topic-1-question-132-discussion/"
   }
 ]
