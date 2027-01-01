@@ -796,5 +796,17 @@
     "options": {},
     "most_voted": "B",
     "url": "https://www.examtopics.com/discussions/anthropic/view/436496-exam-ccar-f-topic-1-question-137-discussion/"
+  },
+  {
+    "question": "You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives. Your automated review CI jobs take 18 seconds to initialize before Claude begins analyzing code. Profiling reveals the delay comes from auto-discovery of hooks, MCP servers, plugins, skills, and multiple nested CLAUDE.md files throughout your monorepo. You need to cut startup time while ensuring reviews still enforce your team’s coding standards, which are documented in your root-level CLAUDE.md file. What is the most effective approach? A. Run with --bare mode and pass --append-system-prompt-file ./CLAUDE.md to explicitly load your project standards while skipping all auto-discovery. B. Replace the default prompt entirely using --system-prompt-file ./CLAUDE.md, which bypasses default prompt assembly and loads only your project rules. C. Keep the default initialization and add --exclude-dynamic-system-prompt-sections to reduce per-machine prompt variability and improve prompt cache hit rates across runners. D. Run with --bare mode and specify all review criteria directly in the -p prompt argument for each CI invocation, without referencing any external files.",
+    "options": {},
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/434546-exam-ccar-f-topic-1-question-33-discussion/"
+  },
+  {
+    "question": "You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems. Monitoring shows 12% of extractions fail Pydantic validation with specific errors like “expected float for quantity, got ‘2 to 3’”. Retrying these requests without modification produces identical failures. What’s the most effective approach to recover from these validation failures? A. Implement a secondary pipeline using a larger model tier to reprocess documents that fail validation B. Set temperature to 0 to eliminate output variability and ensure consistent formatting C. Pre-process source documents to standardize problematic formats before sending them for extraction D. Send a follow-up request including the validation error, asking the model to correct its output",
+    "options": {},
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/anthropic/view/435719-exam-ccar-f-topic-1-question-68-discussion/"
   }
 ]
