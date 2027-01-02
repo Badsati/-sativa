@@ -526,5 +526,29 @@
     "options": {},
     "most_voted": "B",
     "url": "https://www.examtopics.com/discussions/databricks/view/384546-exam-certified-machine-learning-professional-topic-1-question-159-discussion/"
+  },
+  {
+    "question": "A data scientist has developed and logged a Spark ML random forest model model, and then they ended their Spark session and terminated their cluster. After starting a new cluster, they want to review the featureImportances of the original model object. Which lines of code can be used to restore the model object so that featureImportances is available? A. client.list_artifacts(run_id)[\"feature-importances.csv\"] B. mlflow.spark.load_model(model_uri) C. mlflow.load_model(model_uri) D. client.pyfunc.load_model(model_uri)",
+    "options": {},
+    "most_voted": "B",
+    "url": "https://www.examtopics.com/discussions/databricks/view/387579-exam-certified-machine-learning-professional-topic-1-question-90-discussion/"
+  },
+  {
+    "question": "A data scientist is building a model to predict which communication channel (Phone, SMS, Email, or Post) is most likely to be effective for a given customer. Which model type is suited to this task? A. Linear Regression B. ARIMA C. Logistic Regression D. Softmax Classifier",
+    "options": {},
+    "most_voted": "D",
+    "url": "https://www.examtopics.com/discussions/databricks/view/387559-exam-certified-machine-learning-professional-topic-1-question-113-discussion/"
+  },
+  {
+    "question": "A Data Scientist is building a predictive maintenance model for a fleet of vehicles. They have two tables in their feature store: 1. A sensor_readings feature table with IoT data (e.g., engine_temp, oil_pressure) streamed continuously. This is a time-series table with vehicle_id as a primary key and ts as a timestamp key. 2. A maintenance_logs ground truth table that records when a vehicle component failed. This table includes vehicle_id and the exact failure_ts timestamp. The goal is to create a training dataset by joining sensor_readings to maintenance_logs to train a model that predicts failures. They want to join the feature data with the ground truth data to ensure point-in-time correctness and prevent data leakage during model training. Which approach will do this? A. Perform an inner join on vehicle_id and select the sensor reading with the timestamp that is closest to the failure_ts, whether it occurred before or after the failure. B. Join the tables on vehicle_id and then manually filter to only include sensor readings that were recorded in the hour immediately preceding the failure_ts. C. Perform an “AS OF” join, using the failure_ts from the maintenance logs to look up the latest sensor reading values that were recorded at or before that specific timestamp. D. For each failure, calculate the average of all sensor readings for that vehicle on the day of the failure and join that to the maintenance_logs table.",
+    "options": {},
+    "most_voted": "C",
+    "url": "https://www.examtopics.com/discussions/databricks/view/387555-exam-certified-machine-learning-professional-topic-1-question-118-discussion/"
+  },
+  {
+    "question": "A Data Scientist has created a sales forecasting model, named sales-forecasting. The model is deployed to a model serving endpoint with a schema. They need to invoke this model using Python and would prefer to use a SDK function to make the request. Which method suits these requirements? A. Import the MLflow Deployments class and use the predict method and provide the endpoint and input parameters. B. Use the built in ai_query function and provide the endpoints and request parameters. C. Import the MLflow Deployments class and use the ai_query method and provide the endpoints and request parameters. D. Make an API request to the MODEL_VERSION_URI and provide the dataframe_split as the request parameter.",
+    "options": {},
+    "most_voted": "A",
+    "url": "https://www.examtopics.com/discussions/databricks/view/387545-exam-certified-machine-learning-professional-topic-1-question-128-discussion/"
   }
 ]
